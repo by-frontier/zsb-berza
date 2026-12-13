@@ -1,5 +1,5 @@
 {
-  "updated": "13.12.2026 19:58",
+  "updated": "13.12.2026 21:18",
   "dealers": {
     "ah5": [
       {
@@ -14,7 +14,7 @@
         "id": "zs",
         "name": "Zlatni Standard",
         "sell": 71219,
-        "buy": 66168,
+        "buy": 66169,
         "stale": false,
         "unavailable": false
       },
@@ -83,8 +83,8 @@
       {
         "id": "zs",
         "name": "Zlatni Standard",
-        "sell": 427501,
-        "buy": 406724,
+        "sell": 427504,
+        "buy": 406726,
         "stale": false,
         "unavailable": false
       },
