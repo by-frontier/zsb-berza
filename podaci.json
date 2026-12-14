@@ -1,5 +1,5 @@
 {
-  "updated": "14.12.2026 10:30",
+  "updated": "14.12.2026 12:46",
   "dealers": {
     "ah5": [
       {
@@ -13,16 +13,16 @@
       {
         "id": "zs",
         "name": "Zlatni Standard",
-        "sell": 70580,
-        "buy": 65577,
+        "sell": 70586,
+        "buy": 65580,
         "stale": false,
         "unavailable": false
       },
       {
         "id": "tavex",
         "name": "Tavex",
-        "sell": 70950,
-        "buy": 67416,
+        "sell": 70900,
+        "buy": 67372,
         "stale": false,
         "unavailable": false
       },
@@ -48,16 +48,16 @@
       {
         "id": "zs",
         "name": "Zlatni Standard",
-        "sell": 137914,
-        "buy": 129855,
+        "sell": 137874,
+        "buy": 129813,
         "stale": false,
         "unavailable": false
       },
       {
         "id": "tavex",
         "name": "Tavex",
-        "sell": 138266,
-        "buy": 132107,
+        "sell": 138168,
+        "buy": 132022,
         "stale": false,
         "unavailable": false
       },
@@ -83,16 +83,16 @@
       {
         "id": "zs",
         "name": "Zlatni Standard",
-        "sell": 423669,
-        "buy": 403088,
+        "sell": 423545,
+        "buy": 402955,
         "stale": false,
         "unavailable": false
       },
       {
         "id": "tavex",
         "name": "Tavex",
-        "sell": 408068,
-        "buy": 408068,
+        "sell": 407805,
+        "buy": 407805,
         "stale": false,
         "unavailable": false
       },
@@ -127,7 +127,7 @@
       {
         "id": "tavex",
         "name": "Tavex",
-        "sell": 6982,
+        "sell": 6983,
         "buy": 5017,
         "stale": false,
         "unavailable": false
@@ -167,13 +167,19 @@
     }
   },
   "spot": {
-    "xau": 3692.94,
-    "xag": 42.89,
+    "xau": 3689.11,
+    "xag": 42.85,
     "eurUsd": 1.0788,
     "eurRsd": 117.75,
     "usdRsd": 109.15
   },
   "news": [
+    {
+      "title": "India November Trade Deficit Hits Record High, Imports Surge",
+      "source": "Bloomberg",
+      "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOTVRCdUdiVUNkVGZ6S1lvRjIzMXNuMmZDMjRGYmdrWUlBWm1ydmUxYmQ1SURqTE9RQVJiRGdOa3lQeWEtQzB0V3ZPS0xnVmRRRWI5d3ZlMGt0V2lrMzJfXzlXbkVQRWFnakYwanFibmtQZW5PU0VCTW1qZ1NwdkpQLU1yNGpuOF9XS0RYRUNnNkpzZXNQbFd6R2Y3SDk1cUVnQ1hIeGkwNHBkay0zT3laR25Paw?oc=5",
+      "time": "11:39"
+    },
     {
       "title": "It’s Never Mattered More That Gold Can’t Be Hacked",
       "source": "Bloomberg",
@@ -197,12 +203,6 @@
       "source": "Bloomberg",
       "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPbE9EalBwZmJGdDZmaUs4dWFYcWFqM2pQLTJXaXVrV3JYSTNHb01ULTZoRTA3MmwyU282cUR6YnRrVzNjQ05EbWZvcnZJcHBlMTVkUXV0bWJvSmN1ekdNZ3FVSnR2WFpPOFJ1aEoxeVV4UkhBTTFnUTQtSWxhcEI5eFJXYkl6QzBFcGhsU2RwMjRhVzk1dEh0V3FjN3FyOVNmOWR4Mzh5TlNlYWdkVGhOT2xWckFzZw?oc=5",
       "time": "20:54"
-    },
-    {
-      "title": "Indian Mutual Fund Investors Turned to Gold Amid November’s Stock Rally",
-      "source": "Bloomberg",
-      "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxPMXlfckllWkFvbzZiUUpFVzIwOWFKcTdiV0NkY2QycGNWWXFNdG90cTl3NzJJZUw2UnR0TWQzWDVrZkM3alYxdFJCY1BpX2thZEdxX1YyTHRKTEhXNTZ3dUNvSHYtcnl3d2ctYVNGWmJBUFpYd0dzUUFlNlJrbVBTVWFweElWRWVDR3hsM1F0Ny11eVhJME85ZWoyRWtvcTJuRUY5SllfV0F6SHRRVkg1NmFsb1gxREhVdUJPUQ?oc=5",
-      "time": "02:30"
     },
     {
       "title": "Golds Holds Gain as Traders Assess Fed Signals on Rate Hikes",
