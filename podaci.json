@@ -1,5 +1,5 @@
 {
-  "updated": "14.12.2026 18:27",
+  "updated": "14.12.2026 20:13",
   "dealers": {
     "ah5": [
       {
@@ -15,14 +15,14 @@
         "name": "Zlatni Standard",
         "sell": 70101,
         "buy": 65130,
-        "stale": false,
+        "stale": true,
         "unavailable": false
       },
       {
         "id": "tavex",
         "name": "Tavex",
-        "sell": 70507,
-        "buy": 66994,
+        "sell": 70607,
+        "buy": 67090,
         "stale": false,
         "unavailable": false
       },
@@ -50,14 +50,14 @@
         "name": "Zlatni Standard",
         "sell": 136978,
         "buy": 128971,
-        "stale": false,
+        "stale": true,
         "unavailable": false
       },
       {
         "id": "tavex",
         "name": "Tavex",
-        "sell": 137403,
-        "buy": 131281,
+        "sell": 137597,
+        "buy": 131469,
         "stale": false,
         "unavailable": false
       },
@@ -85,14 +85,14 @@
         "name": "Zlatni Standard",
         "sell": 420795,
         "buy": 400342,
-        "stale": false,
+        "stale": true,
         "unavailable": false
       },
       {
         "id": "tavex",
         "name": "Tavex",
-        "sell": 405516,
-        "buy": 405516,
+        "sell": 406096,
+        "buy": 406096,
         "stale": false,
         "unavailable": false
       },
@@ -127,8 +127,8 @@
       {
         "id": "tavex",
         "name": "Tavex",
-        "sell": 6836,
-        "buy": 4913,
+        "sell": 6876,
+        "buy": 4938,
         "stale": false,
         "unavailable": false
       },
@@ -167,8 +167,8 @@
     }
   },
   "spot": {
-    "xau": 3658.61,
-    "xag": 41.81,
+    "xau": 3663.41,
+    "xag": 41.99,
     "eurUsd": 1.0788,
     "eurRsd": 117.75,
     "usdRsd": 109.15
