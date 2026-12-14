@@ -1,5 +1,5 @@
 {
-  "updated": "14.12.2026 20:13",
+  "updated": "14.12.2026 22:07",
   "dealers": {
     "ah5": [
       {
@@ -13,16 +13,16 @@
       {
         "id": "zs",
         "name": "Zlatni Standard",
-        "sell": 70101,
-        "buy": 65130,
-        "stale": true,
+        "sell": 70159,
+        "buy": 65184,
+        "stale": false,
         "unavailable": false
       },
       {
         "id": "tavex",
         "name": "Tavex",
-        "sell": 70607,
-        "buy": 67090,
+        "sell": 70544,
+        "buy": 67033,
         "stale": false,
         "unavailable": false
       },
@@ -48,16 +48,16 @@
       {
         "id": "zs",
         "name": "Zlatni Standard",
-        "sell": 136978,
-        "buy": 128971,
-        "stale": true,
+        "sell": 137091,
+        "buy": 129077,
+        "stale": false,
         "unavailable": false
       },
       {
         "id": "tavex",
         "name": "Tavex",
-        "sell": 137597,
-        "buy": 131469,
+        "sell": 137474,
+        "buy": 131357,
         "stale": false,
         "unavailable": false
       },
@@ -83,16 +83,16 @@
       {
         "id": "zs",
         "name": "Zlatni Standard",
-        "sell": 420795,
-        "buy": 400342,
-        "stale": true,
+        "sell": 421141,
+        "buy": 400671,
+        "stale": false,
         "unavailable": false
       },
       {
         "id": "tavex",
         "name": "Tavex",
-        "sell": 406096,
-        "buy": 406096,
+        "sell": 405751,
+        "buy": 405751,
         "stale": false,
         "unavailable": false
       },
@@ -127,8 +127,8 @@
       {
         "id": "tavex",
         "name": "Tavex",
-        "sell": 6876,
-        "buy": 4938,
+        "sell": 6852,
+        "buy": 4924,
         "stale": false,
         "unavailable": false
       },
@@ -167,8 +167,8 @@
     }
   },
   "spot": {
-    "xau": 3663.41,
-    "xag": 41.99,
+    "xau": 3663.2,
+    "xag": 41.91,
     "eurUsd": 1.0788,
     "eurRsd": 117.75,
     "usdRsd": 109.15
@@ -179,6 +179,12 @@
       "source": "Bloomberg",
       "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOTVRCdUdiVUNkVGZ6S1lvRjIzMXNuMmZDMjRGYmdrWUlBWm1ydmUxYmQ1SURqTE9RQVJiRGdOa3lQeWEtQzB0V3ZPS0xnVmRRRWI5d3ZlMGt0V2lrMzJfXzlXbkVQRWFnakYwanFibmtQZW5PU0VCTW1qZ1NwdkpQLU1yNGpuOF9XS0RYRUNnNkpzZXNQbFd6R2Y3SDk1cUVnQ1hIeGkwNHBkay0zT3laR25Paw?oc=5",
       "time": "11:39"
+    },
+    {
+      "title": "Kazakh Central Bank to Slow Gold Sales Pace as Rebound Forecast",
+      "source": "Bloomberg",
+      "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOUlpYeGh1cmNGOGI3cXpnSmE5d1M4UU1jRzliekF3Zmk5WGU4cWhSbWZxUEZ1NDFuaWJYTUJId0taSVRwYWtnSmgxYWMzZFFTbUZDNzliQkszZEF4eGt4NkNDZnR2b3Q0N0F5RDVIRnBLbEFvckwxNXYwUk5mWVlaa29NanJ6QnNRYmtvTjVVR1FCWkZrMDFYbXpSLWVKdTVMdk5SR2s2cWN5Z083bUg1d2U2dzM?oc=5",
+      "time": "15:20"
     },
     {
       "title": "It’s Never Mattered More That Gold Can’t Be Hacked",
@@ -203,12 +209,6 @@
       "source": "Bloomberg",
       "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPbE9EalBwZmJGdDZmaUs4dWFYcWFqM2pQLTJXaXVrV3JYSTNHb01ULTZoRTA3MmwyU282cUR6YnRrVzNjQ05EbWZvcnZJcHBlMTVkUXV0bWJvSmN1ekdNZ3FVSnR2WFpPOFJ1aEoxeVV4UkhBTTFnUTQtSWxhcEI5eFJXYkl6QzBFcGhsU2RwMjRhVzk1dEh0V3FjN3FyOVNmOWR4Mzh5TlNlYWdkVGhOT2xWckFzZw?oc=5",
       "time": "20:54"
-    },
-    {
-      "title": "Indian Mutual Fund Investors Turned to Gold Amid November’s Stock Rally",
-      "source": "Bloomberg",
-      "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxPMXlfckllWkFvbzZiUUpFVzIwOWFKcTdiV0NkY2QycGNWWXFNdG90cTl3NzJJZUw2UnR0TWQzWDVrZkM3alYxdFJCY1BpX2thZEdxX1YyTHRKTEhXNTZ3dUNvSHYtcnl3d2ctYVNGWmJBUFpYd0dzUUFlNlJrbVBTVWFweElWRWVDR3hsM1F0Ny11eVhJME85ZWoyRWtvcTJuRUY5SllfV0F6SHRRVkg1NmFsb1gxREhVdUJPUQ?oc=5",
-      "time": "02:30"
     }
   ]
 }
