@@ -1,5 +1,5 @@
 {
-  "updated": "13.12.2026 21:18",
+  "updated": "14.12.2026 10:30",
   "dealers": {
     "ah5": [
       {
@@ -13,16 +13,16 @@
       {
         "id": "zs",
         "name": "Zlatni Standard",
-        "sell": 71219,
-        "buy": 66169,
+        "sell": 70580,
+        "buy": 65577,
         "stale": false,
         "unavailable": false
       },
       {
         "id": "tavex",
         "name": "Tavex",
-        "sell": 71758,
-        "buy": 67943,
+        "sell": 70950,
+        "buy": 67416,
         "stale": false,
         "unavailable": false
       },
@@ -48,16 +48,16 @@
       {
         "id": "zs",
         "name": "Zlatni Standard",
-        "sell": 139162,
-        "buy": 131027,
+        "sell": 137914,
+        "buy": 129855,
         "stale": false,
         "unavailable": false
       },
       {
         "id": "tavex",
         "name": "Tavex",
-        "sell": 139840,
-        "buy": 133141,
+        "sell": 138266,
+        "buy": 132107,
         "stale": false,
         "unavailable": false
       },
@@ -83,16 +83,16 @@
       {
         "id": "zs",
         "name": "Zlatni Standard",
-        "sell": 427504,
-        "buy": 406726,
+        "sell": 423669,
+        "buy": 403088,
         "stale": false,
         "unavailable": false
       },
       {
         "id": "tavex",
         "name": "Tavex",
-        "sell": 411261,
-        "buy": 411261,
+        "sell": 408068,
+        "buy": 408068,
         "stale": false,
         "unavailable": false
       },
@@ -127,8 +127,8 @@
       {
         "id": "tavex",
         "name": "Tavex",
-        "sell": 7129,
-        "buy": 5115,
+        "sell": 6982,
+        "buy": 5017,
         "stale": false,
         "unavailable": false
       },
@@ -167,11 +167,11 @@
     }
   },
   "spot": {
-    "xau": 3731.42,
-    "xag": 43.85,
-    "eurUsd": 1.0796,
-    "eurRsd": 117.73,
-    "usdRsd": 109.05
+    "xau": 3692.94,
+    "xag": 42.89,
+    "eurUsd": 1.0788,
+    "eurRsd": 117.75,
+    "usdRsd": 109.15
   },
   "news": [
     {
