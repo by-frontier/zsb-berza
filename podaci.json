@@ -1,5 +1,5 @@
 {
-  "updated": "14.12.2026 12:46",
+  "updated": "14.12.2026 14:40",
   "dealers": {
     "ah5": [
       {
@@ -13,16 +13,16 @@
       {
         "id": "zs",
         "name": "Zlatni Standard",
-        "sell": 70586,
-        "buy": 65580,
+        "sell": 71010,
+        "buy": 65974,
         "stale": false,
         "unavailable": false
       },
       {
         "id": "tavex",
         "name": "Tavex",
-        "sell": 70900,
-        "buy": 67372,
+        "sell": 71313,
+        "buy": 67771,
         "stale": false,
         "unavailable": false
       },
@@ -48,16 +48,16 @@
       {
         "id": "zs",
         "name": "Zlatni Standard",
-        "sell": 137874,
-        "buy": 129813,
+        "sell": 138754,
+        "buy": 130642,
         "stale": false,
         "unavailable": false
       },
       {
         "id": "tavex",
         "name": "Tavex",
-        "sell": 138168,
-        "buy": 132022,
+        "sell": 138973,
+        "buy": 132804,
         "stale": false,
         "unavailable": false
       },
@@ -83,16 +83,16 @@
       {
         "id": "zs",
         "name": "Zlatni Standard",
-        "sell": 423545,
-        "buy": 402955,
+        "sell": 426250,
+        "buy": 405529,
         "stale": false,
         "unavailable": false
       },
       {
         "id": "tavex",
         "name": "Tavex",
-        "sell": 407805,
-        "buy": 407805,
+        "sell": 410221,
+        "buy": 410221,
         "stale": false,
         "unavailable": false
       },
@@ -127,8 +127,8 @@
       {
         "id": "tavex",
         "name": "Tavex",
-        "sell": 6983,
-        "buy": 5017,
+        "sell": 7037,
+        "buy": 5056,
         "stale": false,
         "unavailable": false
       },
@@ -167,8 +167,8 @@
     }
   },
   "spot": {
-    "xau": 3689.11,
-    "xag": 42.85,
+    "xau": 3709.48,
+    "xag": 43.17,
     "eurUsd": 1.0788,
     "eurRsd": 117.75,
     "usdRsd": 109.15
@@ -205,10 +205,10 @@
       "time": "20:54"
     },
     {
-      "title": "Golds Holds Gain as Traders Assess Fed Signals on Rate Hikes",
+      "title": "Indian Mutual Fund Investors Turned to Gold Amid November’s Stock Rally",
       "source": "Bloomberg",
-      "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOWXdONVdHb1JiaFhoc2FORllYVGFmRmpaVTd6YXBqbkVHY19wY3hNQ3NQWS1nb3R0VERkN29TNkJMa0dJcXVUV0lWYXpHMEFfLXdxTlJhWFIyamlldjNVSmFLenhhODJRNkp5OExJREh6QTN4cEVRUHVTVHZ1TVRHb0QwTXc1R3k5c3plSFhYSVdWcmhNaUhTS0daczhKRjdkckZuVVduanRWZDZ0ZVQ3MA?oc=5",
-      "time": "20:38"
+      "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxPMXlfckllWkFvbzZiUUpFVzIwOWFKcTdiV0NkY2QycGNWWXFNdG90cTl3NzJJZUw2UnR0TWQzWDVrZkM3alYxdFJCY1BpX2thZEdxX1YyTHRKTEhXNTZ3dUNvSHYtcnl3d2ctYVNGWmJBUFpYd0dzUUFlNlJrbVBTVWFweElWRWVDR3hsM1F0Ny11eVhJME85ZWoyRWtvcTJuRUY5SllfV0F6SHRRVkg1NmFsb1gxREhVdUJPUQ?oc=5",
+      "time": "02:30"
     }
   ]
 }
