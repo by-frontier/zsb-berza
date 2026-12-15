@@ -11,8 +11,16 @@ from bs4 import BeautifulSoup
 
 PODACI_PATH = Path("podaci.json")
 HEADERS = {
-    "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/125.0 Safari/537.36"
+    "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/125.0 Safari/537.36",
+    "Accept-Language": "sr-RS,sr;q=0.9,en;q=0.8",
 }
+
+
+def _clean_text(html_str: str) -> str:
+    soup = BeautifulSoup(html_str, "html.parser")
+    for tag in soup(["script", "style", "noscript"]):
+        tag.decompose()
+    return soup.get_text(" ", strip=True)
 
 
 def _to_int_rsd(raw: str) -> int | None:
@@ -29,14 +37,15 @@ def fetch_tavex_product(url: str, min_val: int, max_val: int) -> tuple[int, int]
     try:
         r = requests.get(url, headers=HEADERS, timeout=15)
         if not r.ok:
+            print(f"[tavex] HTTP {r.status_code} for {url}")
             return None
-        text = BeautifulSoup(r.text, "html.parser").get_text(" ", strip=True)
+        text = _clean_text(r.text)
 
         sell_v = None
         for pat in (
-            r"1\s*-\s*4\.?\s*[-–:]?\s*([\d.\s]+)\s*din",
-            r"Vrednost proizvoda\s*\(1\s*kom\.?\)\s*[:\-]?\s*([\d.\s]+)\s*(?:din|RSD)",
-            r"Prodajemo\s*1\+\s*([\d.\s]+)\s*din",
+            r"1\s*[-–]\s*4\s*(?:kom\.?|komada)?\s*[-–:]?\s*([\d.\s]+(?:,\d{2})?)\s*(?:dinara|din|RSD)",
+            r"Vrednost proizvoda\s*\(1\s*kom\.?\)\s*[:\-]?\s*([\d.\s]+(?:,\d{2})?)\s*(?:dinara|din|RSD)",
+            r"Prodajemo\s*(?:1\+|1\s*kom)?\s*[:\-]?\s*([\d.\s]+(?:,\d{2})?)\s*(?:dinara|din|RSD)",
         ):
             m = re.search(pat, text, re.I)
             if m:
@@ -47,8 +56,8 @@ def fetch_tavex_product(url: str, min_val: int, max_val: int) -> tuple[int, int]
 
         buy_v = None
         for pat in (
-            r"Kupujemo\s*[:\-]?\s*([\d.\s]+)\s*din",
-            r"Otkupna cena\s*[:\-]?\s*([\d.\s]+)\s*(?:din|RSD)",
+            r"Kupujemo\s*[:\-]?\s*([\d.\s]+(?:,\d{2})?)\s*(?:dinara|din|RSD)",
+            r"Otkupna cena\s*[:\-]?\s*([\d.\s]+(?:,\d{2})?)\s*(?:dinara|din|RSD)",
         ):
             m = re.search(pat, text, re.I)
             if m:
@@ -59,8 +68,9 @@ def fetch_tavex_product(url: str, min_val: int, max_val: int) -> tuple[int, int]
 
         if sell_v and buy_v and sell_v >= buy_v:
             return sell_v, buy_v
-    except Exception:
-        pass
+        print(f"[tavex] parse miss {url}: sell={sell_v}, buy={buy_v}")
+    except Exception as exc:
+        print(f"[tavex] error {url}: {exc}")
     return None
 
 
@@ -69,14 +79,15 @@ def fetch_zlatni_standard_product(url: str, min_val: int, max_val: int) -> tuple
     try:
         r = requests.get(url, headers=HEADERS, timeout=15)
         if not r.ok:
+            print(f"[zs] HTTP {r.status_code} for {url}")
             return None
-        text = BeautifulSoup(r.text, "html.parser").get_text(" ", strip=True)
+        text = _clean_text(r.text)
 
         sell_v = None
         for pat in (
-            r"Spot\s*/\s*Lager\s*Prodajna\s*Cena\s*[:\-]?\s*([\d.\s]+(?:,\d{2})?)\s*(?:dinara|din|RSD)",
-            r"Lager osnovica\s*[:\-]?\s*([\d.\s]+(?:,\d{2})?)\s*(?:dinara|din|RSD)",
-            r"([\d.]+)\s*dinara\s*(?=SMART otkup|Lager|Dodaj u korpu)",
+            r"Spot\s*/\s*Lager\s*(?:Prodajna\s*)?Cena\s*[:\-]?\s*([\d.\s]+(?:,\d{2})?)\s*(?:dinara|din|RSD)",
+            r"Lager\s*osnovica\s*[:\-]?\s*([\d.\s]+(?:,\d{2})?)\s*(?:dinara|din|RSD)",
+            r"([\d.]+(?:,\d{2})?)\s*(?:dinara|din|RSD)\s*(?=SMART otkup|Lager|Dodaj u korpu)",
         ):
             m = re.search(pat, text, re.I)
             if m:
@@ -86,25 +97,27 @@ def fetch_zlatni_standard_product(url: str, min_val: int, max_val: int) -> tuple
                     break
 
         buy_v = None
-        m_buy = re.search(
+        for pat in (
             r"INSTANT\s*otkup\s*[:\-]?\s*([\d.\s]+(?:,\d{2})?)\s*(?:dinara|din|RSD)",
-            text,
-            re.I,
-        )
-        if m_buy:
-            cand = _to_int_rsd(m_buy.group(1))
-            if cand and min_val <= cand <= max_val:
-                buy_v = cand
+            r"Otkupna\s*cena\s*[:\-]?\s*([\d.\s]+(?:,\d{2})?)\s*(?:dinara|din|RSD)",
+        ):
+            m_buy = re.search(pat, text, re.I)
+            if m_buy:
+                cand = _to_int_rsd(m_buy.group(1))
+                if cand and min_val <= cand <= max_val:
+                    buy_v = cand
+                    break
 
         if sell_v and buy_v and sell_v >= buy_v:
             return sell_v, buy_v
-    except Exception:
-        pass
+        print(f"[zs] parse miss {url}: sell={sell_v}, buy={buy_v}")
+    except Exception as exc:
+        print(f"[zs] error {url}: {exc}")
     return None
 
 
 def fetch_gaga_all() -> dict[str, tuple[int, int]]:
-    """Parse each Gaga product card independently without relying on neighbor product order."""
+    """Parse each Gaga product card independently even if title spans multiple tags."""
     out: dict[str, tuple[int, int]] = {}
     try:
         r = requests.get(
@@ -113,48 +126,56 @@ def fetch_gaga_all() -> dict[str, tuple[int, int]]:
             timeout=15,
         )
         if not r.ok:
+            print(f"[gaga] HTTP {r.status_code}")
             return out
         soup = BeautifulSoup(r.text, "html.parser")
+        for tag in soup(["script", "style", "noscript"]):
+            tag.decompose()
 
         specs = {
-            "ah5": (re.compile(r"Argor\s*Heraeus\s*poluga\s*5\s*g\b", re.I), 45000, 140000),
-            "ah10": (re.compile(r"Argor\s*Heraeus\s*poluga\s*10\s*g\b", re.I), 90000, 260000),
-            "ah1oz": (re.compile(r"Argor\s*Heraeus\s*poluga\s*1\s*unca\b", re.I), 260000, 750000),
+            "ah5": (re.compile(r"Argor\s*[-–]?\s*Heraeus\s*poluga\s*5\s*g\b", re.I), 45000, 140000),
+            "ah10": (re.compile(r"Argor\s*[-–]?\s*Heraeus\s*poluga\s*10\s*g\b", re.I), 90000, 260000),
+            "ah1oz": (re.compile(r"Argor\s*[-–]?\s*Heraeus\s*poluga\s*1\s*unca\b", re.I), 260000, 750000),
             "phil1oz": (re.compile(r"Bečka\s*Filharmonija\s*srebro\s*1\s*oz\b", re.I), 3500, 25000),
         }
 
+        containers = soup.find_all(["article", "div", "section", "li", "tr"])
         for key, (title_re, lo_b, hi_b) in specs.items():
-            heading = soup.find(string=title_re)
-            if not heading:
-                continue
-            card = heading.find_parent(["article", "div", "section", "li"])
-            # Walk up until the container includes both a sell price and "Otkupljujemo za"
-            for _ in range(5):
-                if not card:
-                    break
-                card_txt = card.get_text(" ", strip=True)
-                if "Otkupljujemo za" in card_txt:
-                    break
-                card = card.find_parent(["article", "div", "section", "li"])
-            if not card:
+            best_chunk = None
+            best_len = 10**9
+            for el in containers:
+                txt = el.get_text(" ", strip=True)
+                if len(txt) < 20 or len(txt) > 1200:
+                    continue
+                if title_re.search(txt) and "Otkupljujemo" in txt:
+                    if len(txt) < best_len:
+                        best_len = len(txt)
+                        best_chunk = txt
+            if not best_chunk:
+                print(f"[gaga] card miss for {key}")
                 continue
 
-            chunk = card.get_text(" ", strip=True)
-            # Only look at the slice starting at this product's title up to the next "Otkupljujemo za: ... RSD"
-            m_title = title_re.search(chunk)
-            if m_title:
-                chunk = chunk[m_title.start():]
-            m_buy = re.search(r"Otkupljujemo za:\s*([\d.\s]+)\s*RSD", chunk, re.I)
+            m_title = title_re.search(best_chunk)
+            chunk = best_chunk[m_title.start():] if m_title else best_chunk
+            m_buy = re.search(r"Otkupljujemo(?:\s*za)?\s*[:\-]?\s*([\d.\s]+(?:,\d{2})?)\s*(?:RSD|din)", chunk, re.I)
             if not m_buy:
+                print(f"[gaga] buy miss for {key}")
                 continue
             buy_v = _to_int_rsd(m_buy.group(1))
             before_buy = chunk[:m_buy.start()]
-            sell_matches = re.findall(r"([\d.]+)\s*RSD", before_buy, re.I)
-            sell_v = _to_int_rsd(sell_matches[-1]) if sell_matches else None
+            sell_matches = re.findall(r"([\d.\s]+(?:,\d{2})?)\s*(?:RSD|din)", before_buy, re.I)
+            sell_v = None
+            for raw_s in reversed(sell_matches):
+                cand = _to_int_rsd(raw_s)
+                if cand and lo_b <= cand <= hi_b:
+                    sell_v = cand
+                    break
             if sell_v and buy_v and lo_b <= sell_v <= hi_b and lo_b <= buy_v <= hi_b and sell_v >= buy_v:
                 out[key] = (sell_v, buy_v)
-    except Exception:
-        pass
+            else:
+                print(f"[gaga] range miss for {key}: sell={sell_v}, buy={buy_v}")
+    except Exception as exc:
+        print(f"[gaga] error: {exc}")
     return out
 
 
@@ -343,6 +364,28 @@ def main():
         prev_spot = data.get("spot") if isinstance(data.get("spot"), dict) else {}
         prev_spot.update(spot)
         data["spot"] = prev_spot
+
+    now_dt = datetime.now(ZoneInfo("Europe/Belgrade"))
+    xau_val = (data.get("spot") or {}).get("xau")
+    xag_val = (data.get("spot") or {}).get("xag")
+    if isinstance(xau_val, (int, float)) and isinstance(xag_val, (int, float)):
+        hist = data.get("history") if isinstance(data.get("history"), dict) else {}
+        hourly = hist.get("hourly") if isinstance(hist.get("hourly"), list) else []
+        daily = hist.get("daily") if isinstance(hist.get("daily"), list) else []
+
+        hour_key = now_dt.strftime("%Y-%m-%dT%H:00")
+        hourly = [p for p in hourly if isinstance(p, dict) and p.get("ts") != hour_key]
+        hourly.append({"ts": hour_key, "xau": round(float(xau_val), 2), "xag": round(float(xag_val), 2)})
+        hourly.sort(key=lambda p: str(p.get("ts", "")))
+        hourly = hourly[-72:]
+
+        day_key = now_dt.strftime("%Y-%m-%d")
+        daily = [p for p in daily if isinstance(p, dict) and p.get("date") != day_key]
+        daily.append({"date": day_key, "xau": round(float(xau_val), 2), "xag": round(float(xag_val), 2)})
+        daily.sort(key=lambda p: str(p.get("date", "")))
+        daily = daily[-35:]
+
+        data["history"] = {"hourly": hourly, "daily": daily}
 
     news_items = fetch_market_news()
     if news_items:
