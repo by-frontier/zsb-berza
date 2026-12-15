@@ -1589,7 +1589,7 @@
         <div class="text-center space-y-1 pb-2.5 border-b border-slate-800/75">
           <h3 id="unified3gTitle" class="text-lg font-bold text-white tracking-tight">Zlato (XAU)</h3>
           <div id="unified3gSubtitle" class="text-xs font-semibold uppercase tracking-wider text-amber-300/90">TROGODIŠNJI GRAFIK</div>
-          <div id="unified3gRangeLabel" class="text-[11px] font-medium text-slate-400">36 mesečnih tačaka (Jan 2024 – Dec 2026) · $/oz</div>
+          <div id="unified3gRangeLabel" class="text-[11px] font-medium text-slate-400">36 mesečnih tačaka (Jan 2024 – Dec 2026) · Mesečno zatvaranje (Monthly Close) · $/oz</div>
           <div class="pt-1 flex items-center justify-center gap-1.5">
             <button type="button" data-3g-horizon="36" class="chart-3g-horizon-btn px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-400/20 text-amber-200 border border-amber-400/50 transition">3G</button>
             <button type="button" data-3g-horizon="24" class="chart-3g-horizon-btn px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-slate-900/70 text-slate-400 border border-slate-700/60 hover:text-white transition">2G</button>
@@ -2231,7 +2231,7 @@
       const endMo = SR_MON[storedEnd % 12].toLowerCase();
       window._zsiBase3gRangeText = `36 mesečnih tačaka (${startMo} ${startYr} – ${endMo} ${endYr})`;
       const ul = document.getElementById('unified3gRangeLabel');
-      if (ul) ul.textContent = `${window._zsiBase3gRangeText} · $/oz`;
+      if (ul) ul.textContent = `${window._zsiBase3gRangeText} · Mesečno zatvaranje (Monthly Close) · $/oz`;
     }
     syncRolling36Months();
 
@@ -3013,15 +3013,142 @@
       return labels;
     }
 
-    function buildXagRangeSeries(rangeKey) {
-      const eurUsd = parseFloat(document.getElementById('eurUsd').value) || 1.084;
-      const curOz = parseFloat(document.getElementById('xagCurrent').value) || 45.62;
-      const prevOz = parseFloat(document.getElementById('xagPrev').value) || 45.30;
-      const conv = (v) => toXagDisplayVal(v, eurUsd);
+    const RANGE_HISTORY_KEY = 'zsb_range_history_v1';
+
+    function loadRangeHistory() {
+      try {
+        const raw = localStorage.getItem(RANGE_HISTORY_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          return {
+            hourly: Array.isArray(parsed.hourly) ? parsed.hourly : [],
+            daily: Array.isArray(parsed.daily) ? parsed.daily : []
+          };
+        }
+      } catch (e) {}
+      return { hourly: [], daily: [] };
+    }
+
+    function saveRangeHistory(hist) {
+      try {
+        localStorage.setItem(RANGE_HISTORY_KEY, JSON.stringify({
+          hourly: (hist.hourly || []).slice(-72),
+          daily: (hist.daily || []).slice(-35)
+        }));
+      } catch (e) {}
+    }
+
+    function mergePodaciRangeHistory(incoming) {
+      if (!incoming || typeof incoming !== 'object') return;
+      const cur = loadRangeHistory();
+      const hMap = new Map();
+      (Array.isArray(incoming.hourly) ? incoming.hourly : []).forEach((p) => {
+        if (p && p.ts && Number.isFinite(Number(p.xau)) && Number.isFinite(Number(p.xag))) {
+          hMap.set(String(p.ts), { ts: String(p.ts), xau: Number(p.xau), xag: Number(p.xag) });
+        }
+      });
+      cur.hourly.forEach((p) => {
+        if (p && p.ts && !hMap.has(String(p.ts)) && Number.isFinite(Number(p.xau)) && Number.isFinite(Number(p.xag))) {
+          hMap.set(String(p.ts), { ts: String(p.ts), xau: Number(p.xau), xag: Number(p.xag) });
+        }
+      });
+      const dMap = new Map();
+      (Array.isArray(incoming.daily) ? incoming.daily : []).forEach((p) => {
+        if (p && p.date && Number.isFinite(Number(p.xau)) && Number.isFinite(Number(p.xag))) {
+          dMap.set(String(p.date), { date: String(p.date), xau: Number(p.xau), xag: Number(p.xag) });
+        }
+      });
+      cur.daily.forEach((p) => {
+        if (p && p.date && !dMap.has(String(p.date)) && Number.isFinite(Number(p.xau)) && Number.isFinite(Number(p.xag))) {
+          dMap.set(String(p.date), { date: String(p.date), xau: Number(p.xau), xag: Number(p.xag) });
+        }
+      });
+      const merged = {
+        hourly: Array.from(hMap.values()).sort((a, b) => a.ts.localeCompare(b.ts)).slice(-72),
+        daily: Array.from(dMap.values()).sort((a, b) => a.date.localeCompare(b.date)).slice(-35)
+      };
+      saveRangeHistory(merged);
+    }
+
+    function recordLiveRangePoint(xauVal, xagVal) {
+      const xauOk = Number.isFinite(xauVal) && xauVal > 0;
+      const xagOk = Number.isFinite(xagVal) && xagVal > 0;
+      if (!xauOk && !xagOk) return;
+      const hist = loadRangeHistory();
+      const now = new Date();
+      const pad = (n) => String(n).padStart(2, '0');
+      const dayKey = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
+      const hourKey = `${dayKey}T${pad(now.getHours())}:00`;
+
+      const lastH = hist.hourly[hist.hourly.length - 1];
+      const fallbackXau = xauOk ? Number(xauVal.toFixed(2)) : (lastH ? lastH.xau : NaN);
+      const fallbackXag = xagOk ? Number(xagVal.toFixed(2)) : (lastH ? lastH.xag : NaN);
+      if (Number.isFinite(fallbackXau) && Number.isFinite(fallbackXag)) {
+        hist.hourly = hist.hourly.filter((p) => p && p.ts !== hourKey);
+        hist.hourly.push({ ts: hourKey, xau: fallbackXau, xag: fallbackXag });
+        hist.hourly.sort((a, b) => a.ts.localeCompare(b.ts));
+        hist.daily = hist.daily.filter((p) => p && p.date !== dayKey);
+        hist.daily.push({ date: dayKey, xau: fallbackXau, xag: fallbackXag });
+        hist.daily.sort((a, b) => a.date.localeCompare(b.date));
+        saveRangeHistory(hist);
+      }
+    }
+
+    function formatShortMonthLabel(lbl) {
+      const parts = String(lbl || '').trim().split(/\s+/);
+      if (parts.length === 2 && /^\d{2}$/.test(parts[1])) {
+        return `${parts[0]} '${parts[1]}`;
+      }
+      return lbl;
+    }
+
+    function downsamplePoints(arr, maxLen) {
+      if (arr.length <= maxLen) return arr;
+      const out = [];
+      const step = (arr.length - 1) / (maxLen - 1);
+      for (let i = 0; i < maxLen; i++) {
+        out.push(arr[Math.round(i * step)]);
+      }
+      return out;
+    }
+
+    function buildHybridRangeSeries(metal, rangeKey, curOz, prevOz, conv) {
+      const isXau = metal === 'xau';
+      const hist = loadRangeHistory();
+      const now = Date.now();
+      const pad = (n) => String(n).padStart(2, '0');
+      const nowD = new Date(now);
+      const nowLabel = `Sad (${pad(nowD.getHours())}:${pad(nowD.getMinutes())})`;
 
       if (rangeKey === '1d') {
+        const cutoff = now - 28 * 3600 * 1000;
+        const pts = (hist.hourly || []).filter((p) => {
+          const t = Date.parse(p.ts);
+          return Number.isFinite(t) && t >= cutoff && Number.isFinite(p[metal]);
+        });
+        if (pts.length >= 3) {
+          const sampled = downsamplePoints(pts, 15);
+          const labels = sampled.map((p) => {
+            const d = new Date(p.ts);
+            const isYesterday = d.getDate() !== nowD.getDate() || d.getMonth() !== nowD.getMonth();
+            return isYesterday ? `Juče ${pad(d.getHours())}:00` : `${pad(d.getHours())}:00`;
+          });
+          const vals = sampled.map((p) => p[metal]);
+          labels.push(nowLabel);
+          vals.push(curOz);
+          return { labels, data: vals.map(conv) };
+        }
         const labels = buildRolling24hLabels();
-        const pts = [
+        const fPts = isXau ? [
+          prevOz,
+          prevOz * 0.92 + curOz * 0.08 - 1.8,
+          prevOz * 0.72 + curOz * 0.28 + 1.4,
+          prevOz * 0.50 + curOz * 0.50 - 2.1,
+          prevOz * 0.30 + curOz * 0.70 + 1.6,
+          prevOz * 0.15 + curOz * 0.85 - 0.8,
+          prevOz * 0.06 + curOz * 0.94 + 0.5,
+          curOz
+        ] : [
           prevOz,
           prevOz * 0.92 + curOz * 0.08 - 0.05,
           prevOz * 0.72 + curOz * 0.28 + 0.04,
@@ -3031,37 +3158,100 @@
           prevOz * 0.06 + curOz * 0.94 + 0.02,
           curOz
         ];
-        return { labels, data: pts.map(conv) };
+        return { labels, data: fPts.map(conv) };
       }
+
       if (rangeKey === '3d') {
+        const cutoff = now - 76 * 3600 * 1000;
+        const pts = (hist.hourly || []).filter((p) => {
+          const t = Date.parse(p.ts);
+          return Number.isFinite(t) && t >= cutoff && Number.isFinite(p[metal]);
+        });
+        if (pts.length >= 4) {
+          const sampled = downsamplePoints(pts, 15);
+          const labels = sampled.map((p) => {
+            const d = new Date(p.ts);
+            return `${pad(d.getDate())}.${pad(d.getMonth() + 1)} ${pad(d.getHours())}:00`;
+          });
+          const vals = sampled.map((p) => p[metal]);
+          labels.push('Sad');
+          vals.push(curOz);
+          return { labels, data: vals.map(conv) };
+        }
         const labels = ['-3d', '-2d 12h', '-2d', '-1d 12h', '-1d', '-12h', 'Sad'];
-        const base = prevOz * 0.988;
-        const pts = [base, base + 0.22, prevOz - 0.31, prevOz - 0.09, prevOz, (prevOz + curOz) / 2 + 0.12, curOz];
-        return { labels, data: pts.map(conv) };
+        const base = prevOz * (isXau ? 0.994 : 0.988);
+        const fPts = isXau
+          ? [base, base + 6.5, prevOz - 8.2, prevOz - 2.1, prevOz, (prevOz + curOz) / 2 + 2.4, curOz]
+          : [base, base + 0.22, prevOz - 0.31, prevOz - 0.09, prevOz, (prevOz + curOz) / 2 + 0.12, curOz];
+        return { labels, data: fPts.map(conv) };
       }
+
       if (rangeKey === '1w') {
+        const cutoff = now - 8 * 86400 * 1000;
+        const pts = (hist.daily || []).filter((p) => {
+          const t = Date.parse(p.date);
+          return Number.isFinite(t) && t >= cutoff && Number.isFinite(p[metal]);
+        });
+        if (pts.length >= 3) {
+          const labels = pts.map((p) => {
+            const [, m, d] = p.date.split('-');
+            return `${d}.${m}.`;
+          });
+          const vals = pts.map((p) => p[metal]);
+          const todayKey = `${nowD.getFullYear()}-${pad(nowD.getMonth() + 1)}-${pad(nowD.getDate())}`;
+          if (pts[pts.length - 1].date === todayKey) {
+            labels[labels.length - 1] = 'Danas';
+            vals[vals.length - 1] = curOz;
+          } else {
+            labels.push('Danas');
+            vals.push(curOz);
+          }
+          return { labels, data: vals.map(conv) };
+        }
         const labels = ['-6d', '-5d', '-4d', '-3d', '-2d', 'Juče', 'Danas'];
-        const pts = [44.15, 44.62, 44.89, 45.30, 45.42, prevOz, curOz];
-        return { labels, data: pts.map(conv) };
+        const fPts = isXau
+          ? [3742.5, 3756.2, 3748.9, 3761.53, 3770.4, prevOz, curOz]
+          : [44.15, 44.62, 44.89, 45.30, 45.42, prevOz, curOz];
+        return { labels, data: fPts.map(conv) };
       }
+
       if (rangeKey === '1m') {
+        const cutoff = now - 32 * 86400 * 1000;
+        const pts = (hist.daily || []).filter((p) => {
+          const t = Date.parse(p.date);
+          return Number.isFinite(t) && t >= cutoff && Number.isFinite(p[metal]);
+        });
+        if (pts.length >= 5) {
+          const sampled = downsamplePoints(pts, 14);
+          const labels = sampled.map((p) => {
+            const [, m, d] = p.date.split('-');
+            return `${d}.${m}.`;
+          });
+          const vals = sampled.map((p) => p[metal]);
+          labels[labels.length - 1] = 'Danas';
+          vals[vals.length - 1] = curOz;
+          return { labels, data: vals.map(conv) };
+        }
         const labels = ['-4 ned', '-3 ned', '-2 ned', '-10d', '-5d', 'Juče', 'Danas'];
-        const pts = [47.40, 46.85, 46.10, 45.75, 45.30, prevOz, curOz];
-        return { labels, data: pts.map(conv) };
+        const fPts = isXau
+          ? [3629.36, 3684.2, 3718.5, 3749.0, 3761.53, prevOz, curOz]
+          : [47.40, 46.85, 46.10, 45.75, 45.30, prevOz, curOz];
+        return { labels, data: fPts.map(conv) };
       }
-      if (rangeKey === '3m') {
-        const labels = ['Sep 26', 'Okt 26', 'Nov 26', 'Poč. dec', 'Danas'];
-        const pts = [64.47, 57.42, 47.40, 45.30, curOz];
-        return { labels, data: pts.map(conv) };
-      }
-      if (rangeKey === '6m') {
-        const labels = ['Jul 26', 'Avg 26', 'Sep 26', 'Okt 26', 'Nov 26', 'Dec 26'];
-        const pts = [58.60, 65.40, 64.47, 57.42, 47.40, curOz];
-        return { labels, data: pts.map(conv) };
-      }
-      const labels = MONTH_LABELS.slice(-12);
-      const pts = [...SILVER_HISTORY.slice(-12, -1), curOz];
+
+      const histArr = isXau ? GOLD_HISTORY : SILVER_HISTORY;
+      const sliceCount = rangeKey === '3m' ? 4 : (rangeKey === '6m' ? 6 : 12);
+      const labels = MONTH_LABELS.slice(-sliceCount).map(formatShortMonthLabel);
+      const pts = [...histArr.slice(-sliceCount, -1), curOz];
       return { labels, data: pts.map(conv) };
+    }
+
+    function buildXagRangeSeries(rangeKey) {
+      const eurUsd = parseFloat(document.getElementById('eurUsd').value) || 1.084;
+      const curOz = parseFloat(document.getElementById('xagCurrent').value) || 45.62;
+      const prevOz = parseFloat(document.getElementById('xagPrev').value) || 45.30;
+      const conv = (v) => toXagDisplayVal(v, eurUsd);
+      return buildHybridRangeSeries('xag', rangeKey, curOz, prevOz, conv);
     }
 
     function renderXagRangeChart() {
@@ -3154,50 +3344,7 @@
       const curOz = parseFloat(document.getElementById('xauCurrent').value) || 3781.81;
       const prevOz = parseFloat(document.getElementById('xauPrev').value) || 3780.72;
       const conv = (v) => toXauDisplayVal(v, eurUsd);
-
-      if (rangeKey === '1d') {
-        const labels = buildRolling24hLabels();
-        const pts = [
-          prevOz,
-          prevOz * 0.92 + curOz * 0.08 - 1.8,
-          prevOz * 0.72 + curOz * 0.28 + 1.4,
-          prevOz * 0.50 + curOz * 0.50 - 2.1,
-          prevOz * 0.30 + curOz * 0.70 + 1.6,
-          prevOz * 0.15 + curOz * 0.85 - 0.8,
-          prevOz * 0.06 + curOz * 0.94 + 0.5,
-          curOz
-        ];
-        return { labels, data: pts.map(conv) };
-      }
-      if (rangeKey === '3d') {
-        const labels = ['-3d', '-2d 12h', '-2d', '-1d 12h', '-1d', '-12h', 'Sad'];
-        const base = prevOz * 0.994;
-        const pts = [base, base + 6.5, prevOz - 8.2, prevOz - 2.1, prevOz, (prevOz + curOz) / 2 + 2.4, curOz];
-        return { labels, data: pts.map(conv) };
-      }
-      if (rangeKey === '1w') {
-        const labels = ['-6d', '-5d', '-4d', '-3d', '-2d', 'Juče', 'Danas'];
-        const pts = [3742.5, 3756.2, 3748.9, 3761.53, 3770.4, prevOz, curOz];
-        return { labels, data: pts.map(conv) };
-      }
-      if (rangeKey === '1m') {
-        const labels = ['-4 ned', '-3 ned', '-2 ned', '-10d', '-5d', 'Juče', 'Danas'];
-        const pts = [3629.36, 3684.2, 3718.5, 3749.0, 3761.53, prevOz, curOz];
-        return { labels, data: pts.map(conv) };
-      }
-      if (rangeKey === '3m') {
-        const labels = ['Sep 26', 'Okt 26', 'Nov 26', 'Poč. dec', 'Danas'];
-        const pts = [4324.72, 3875.28, 3629.36, 3761.53, curOz];
-        return { labels, data: pts.map(conv) };
-      }
-      if (rangeKey === '6m') {
-        const labels = ['Jul 26', 'Avg 26', 'Sep 26', 'Okt 26', 'Nov 26', 'Dec 26'];
-        const pts = [4073.92, 4409.89, 4324.72, 3875.28, 3629.36, curOz];
-        return { labels, data: pts.map(conv) };
-      }
-      const labels = MONTH_LABELS.slice(-12);
-      const pts = [...GOLD_HISTORY.slice(-12, -1), curOz];
-      return { labels, data: pts.map(conv) };
+      return buildHybridRangeSeries('xau', rangeKey, curOz, prevOz, conv);
     }
 
     const RANGE_LABELS_SR = {
@@ -3491,7 +3638,7 @@
       const isXagActive = typeof active3gMetal !== 'undefined' && active3gMetal === 'xag';
       const activeMode = isXagActive ? xag3gUnitMode : xau3gUnitMode;
       if (subEl) subEl.textContent = meta.title;
-      if (ul) ul.textContent = `${meta.countText} · ${activeMode === 'eur_g' ? '€/g' : '$/oz'}`;
+      if (ul) ul.textContent = `${meta.countText} · Mesečno zatvaranje (Monthly Close) · ${activeMode === 'eur_g' ? '€/g' : '$/oz'}`;
 
       if (Number.isFinite(xauAvg)) {
         const val = to3gDisplay(xauAvg, xau3gUnitMode);
@@ -5311,6 +5458,7 @@
             document.getElementById('usdRsd').value = usdRsdVal.toFixed(2);
           }
         }
+        try { recordLiveRangePoint(xauPrice, xagPrice); } catch (e) {}
         try { recalculateAll(); } catch (e) { console.error(e); }
         try { saveState(); } catch (e) { console.error(e); }
         try {
@@ -5378,8 +5526,8 @@
       const statusEl = document.getElementById('dealerSyncStatus');
       let lastUpdated = '';
       try { lastUpdated = localStorage.getItem(PODACI_UPDATED_KEY) || ''; } catch (e) {}
-      if (statusEl) {
-        statusEl.textContent = lastUpdated || getLastDealerSlotStr();
+      if (statusEl && lastUpdated) {
+        statusEl.textContent = lastUpdated;
       }
     }
 
@@ -5703,11 +5851,22 @@
               DEALER_DATA[prodKey] = baseList.map((baseRow) => {
                 const match = incoming.find((r) => r && r.id === baseRow.id);
                 if (!match) return { ...baseRow };
+                if (match.unavailable) {
+                  return {
+                    ...baseRow,
+                    ...match,
+                    sell: null,
+                    buy: null,
+                    stale: false,
+                    unavailable: true
+                  };
+                }
                 const sell = Number(match.sell);
                 const buy = Number(match.buy);
                 return {
                   ...baseRow,
                   ...match,
+                  unavailable: false,
                   sell: Number.isFinite(sell) && sell > 0 ? sell : baseRow.sell,
                   buy: Number.isFinite(buy) && buy > 0 ? buy : baseRow.buy
                 };
@@ -5734,6 +5893,11 @@
         if (parsed && (parsed.fed || parsed.forecasts)) {
           applyMacroData(parsed);
           try { localStorage.setItem(MACRO_STORAGE_KEY, JSON.stringify({ fed: parsed.fed, forecasts: parsed.forecasts })); } catch (e) {}
+        }
+        if (parsed && parsed.history) {
+          mergePodaciRangeHistory(parsed.history);
+          try { renderXauRangeChart(); } catch (e) {}
+          try { renderXagRangeChart(); } catch (e) {}
         }
         return true;
       } catch (e) {
@@ -5844,7 +6008,7 @@
     fetchRepoPodaciJson().then((ok) => {
       if (!ok) syncDealersIfNewDay(true);
     });
-    setInterval(fetchLivePrices, 3600000);
+    setInterval(() => { fetchLivePrices(); fetchRepoPodaciJson(); }, 3600000);
     if ('serviceWorker' in navigator && window.location.protocol && window.location.protocol.startsWith('http')) {
       navigator.serviceWorker.register('./sw.js').catch(() => {});
     }
