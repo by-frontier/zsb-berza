@@ -1,28 +1,28 @@
 {
-  "updated": "15.12.2026 13:20",
+  "updated": "15.12.2026 15:45",
   "dealers": {
     "ah5": [
       {
         "id": "gaga",
         "name": "Gaga",
-        "sell": 70364,
-        "buy": 65282,
+        "sell": 69878,
+        "buy": 64804,
         "stale": false,
         "unavailable": false
       },
       {
         "id": "zs",
         "name": "Zlatni Standard",
-        "sell": 71012,
-        "buy": 65975,
+        "sell": 70457,
+        "buy": 65460,
         "stale": false,
         "unavailable": false
       },
       {
         "id": "tavex",
         "name": "Tavex",
-        "sell": 71327,
-        "buy": 67778,
+        "sell": 70921,
+        "buy": 67392,
         "stale": false,
         "unavailable": false
       },
@@ -40,24 +40,24 @@
       {
         "id": "gaga",
         "name": "Gaga",
-        "sell": 136441,
-        "buy": 130565,
+        "sell": 135470,
+        "buy": 129609,
         "stale": false,
         "unavailable": false
       },
       {
         "id": "zs",
         "name": "Zlatni Standard",
-        "sell": 138758,
-        "buy": 130643,
+        "sell": 137674,
+        "buy": 129624,
         "stale": false,
         "unavailable": false
       },
       {
         "id": "tavex",
         "name": "Tavex",
-        "sell": 139001,
-        "buy": 132818,
+        "sell": 138209,
+        "buy": 132061,
         "stale": false,
         "unavailable": false
       },
@@ -75,16 +75,16 @@
       {
         "id": "gaga",
         "name": "Gaga",
-        "sell": 421188,
-        "buy": 406102,
+        "sell": 418167,
+        "buy": 403129,
         "stale": false,
         "unavailable": false
       },
       {
         "id": "zs",
         "name": "Zlatni Standard",
-        "sell": 426263,
-        "buy": 405534,
+        "sell": 422931,
+        "buy": 402370,
         "stale": false,
         "unavailable": false
       },
@@ -93,7 +93,7 @@
         "name": "Tavex",
         "sell": 410264,
         "buy": 410264,
-        "stale": false,
+        "stale": true,
         "unavailable": false
       },
       {
@@ -110,8 +110,8 @@
       {
         "id": "gaga",
         "name": "Gaga",
-        "sell": 6516,
-        "buy": 4685,
+        "sell": 6494,
+        "buy": 4667,
         "stale": false,
         "unavailable": false
       },
@@ -127,8 +127,8 @@
       {
         "id": "tavex",
         "name": "Tavex",
-        "sell": 6976,
-        "buy": 5013,
+        "sell": 6952,
+        "buy": 4993,
         "stale": false,
         "unavailable": false
       },
@@ -167,18 +167,24 @@
     }
   },
   "spot": {
-    "xau": 3700.02,
-    "xag": 42.67,
+    "xau": 3682.31,
+    "xag": 42.59,
     "eurUsd": 1.0754,
     "eurRsd": 117.78,
     "usdRsd": 109.52
   },
   "news": [
     {
+      "title": "Tether’s $27 Billion Gold and Bitcoin Bets in Focus After Rout",
+      "source": "Bloomberg",
+      "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPbWxTSlpVYzZfYzZGbkY5a0VaTlJGNVR6c1gwc0xlR3JxZ1hRbkNSa29qYzRYQVh5X3JEVnVvUnBIdGliUDg3dnNna3RYYS1pNkFjeEIxVFI2YnRYWm5kendlOWtMVktWLW5GdDgtQkkzYXFOWTdMeVpwTEpVbzZjODFUeGNjdEtYRjdDTGptREMxM0xPalJ5RHBYdElyOVFJNVRQb3h5ZE5HSnIzZnZBT0ZuNUo2ZlU?oc=5",
+      "time": "11:17"
+    },
+    {
       "title": "RBA Sold About 36 Tons of Gold, a Bit Under Half of Holdings",
       "source": "Bloomberg",
       "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNZGw2SUFKTFNRcVV3YjlWdmdRT1hIWFB3X0ZybG1uVl9oSEd0V1hMbG1wek9ucm1RS2pTUUZXNWFXYkh5MFlhZ1NtLUdGM1c5a3RQUU4tLXc4OV9MaTd4MnBCVDlnbHRqRms0a1A0MUxoMk41Q0NLcG10NTUyUDNqOXR2ZFBqbHFpdEdTSU1PWWhIWU55eDNqNzRXWHlxZC1yb3BjTjBUd0JyaHdxeTFz?oc=5",
-      "time": "03:11"
+      "time": "11:46"
     },
     {
       "title": "Gold Holds Drop on Buoyant Dollar and Bets for More Rate Hikes",
@@ -203,12 +209,6 @@
       "source": "Bloomberg",
       "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPME51LVU4S3Myb2lkTklzdDNac2tpeVpDUVlQa2hXU1hLcHpaU3pQb1E3WEg4bXcyNThCQ29PMF9tdk5salJ5RVZhR2hBeC1JWkxlSW9kYXptdTdKdEczbW5TbmxZdVA4U1NRdDNpaXVFZ2pFNzA4M1ZROWRDN2gzeVRXWWgxcE9mLXJ6czVaelBpdWNSWllCWVVaOERWa2ZxdFEtUkxIczc5ekE?oc=5",
       "time": "18:05"
-    },
-    {
-      "title": "India November Trade Deficit Hits Record High, Imports Surge",
-      "source": "Bloomberg",
-      "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOTVRCdUdiVUNkVGZ6S1lvRjIzMXNuMmZDMjRGYmdrWUlBWm1ydmUxYmQ1SURqTE9RQVJiRGdOa3lQeWEtQzB0V3ZPS0xnVmRRRWI5d3ZlMGt0V2lrMzJfXzlXbkVQRWFnakYwanFibmtQZW5PU0VCTW1qZ1NwdkpQLU1yNGpuOF9XS0RYRUNnNkpzZXNQbFd6R2Y3SDk1cUVnQ1hIeGkwNHBkay0zT3laR25Paw?oc=5",
-      "time": "11:39"
     }
   ],
   "history": {
@@ -217,13 +217,18 @@
         "ts": "2026-12-15T13:00",
         "xau": 3700.02,
         "xag": 42.67
+      },
+      {
+        "ts": "2026-12-15T15:00",
+        "xau": 3682.31,
+        "xag": 42.59
       }
     ],
     "daily": [
       {
         "date": "2026-12-15",
-        "xau": 3700.02,
-        "xag": 42.67
+        "xau": 3682.31,
+        "xag": 42.59
       }
     ]
   }
