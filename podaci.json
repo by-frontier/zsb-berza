@@ -1,5 +1,5 @@
 {
-  "updated": "15.12.2026 09:56",
+  "updated": "15.12.2026 11:37",
   "dealers": {
     "ah5": [
       {
@@ -13,16 +13,16 @@
       {
         "id": "zs",
         "name": "Zlatni Standard",
-        "sell": 70902,
-        "buy": 65873,
+        "sell": 70952,
+        "buy": 65918,
         "stale": false,
         "unavailable": false
       },
       {
         "id": "tavex",
         "name": "Tavex",
-        "sell": 71263,
-        "buy": 67722,
+        "sell": 71303,
+        "buy": 67750,
         "stale": false,
         "unavailable": false
       },
@@ -48,16 +48,16 @@
       {
         "id": "zs",
         "name": "Zlatni Standard",
-        "sell": 138542,
-        "buy": 130441,
+        "sell": 138641,
+        "buy": 130530,
         "stale": false,
         "unavailable": false
       },
       {
         "id": "tavex",
         "name": "Tavex",
-        "sell": 138876,
-        "buy": 132708,
+        "sell": 138954,
+        "buy": 132762,
         "stale": false,
         "unavailable": false
       },
@@ -83,16 +83,16 @@
       {
         "id": "zs",
         "name": "Zlatni Standard",
-        "sell": 425599,
-        "buy": 404906,
+        "sell": 425901,
+        "buy": 405183,
         "stale": false,
         "unavailable": false
       },
       {
         "id": "tavex",
         "name": "Tavex",
-        "sell": 409923,
-        "buy": 409923,
+        "sell": 410092,
+        "buy": 410092,
         "stale": false,
         "unavailable": false
       },
@@ -127,8 +127,8 @@
       {
         "id": "tavex",
         "name": "Tavex",
-        "sell": 6976,
-        "buy": 5013,
+        "sell": 6998,
+        "buy": 5026,
         "stale": false,
         "unavailable": false
       },
@@ -167,8 +167,8 @@
     }
   },
   "spot": {
-    "xau": 3700.63,
-    "xag": 42.75,
+    "xau": 3701.39,
+    "xag": 42.79,
     "eurUsd": 1.0754,
     "eurRsd": 117.78,
     "usdRsd": 109.52
@@ -187,6 +187,12 @@
       "time": "04:14"
     },
     {
+      "title": "Indian Push to Mine More Gold Fails as Auctioned Blocks Sit Idle",
+      "source": "Bloomberg",
+      "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPTkozcmRIQ05XeEQ1U1dNamJXSk5PcXFHbjM2aFdtMUh3aFg2OERUelFhaFlVNVI0SS1ENjd4YkJtNkRnQ0RKYWNkYU9fZmdCU0VFT2ZmM1JVRDdqVE1VWm9fTDFaSUVKbUZUY05QRHQtb3dYMlpNN1VPSHFOWEh6ZDJuOUtTTFI1emN3UnVhdExlWGZiX3pIbloybkEwNzJkeXl5ZWtIUmU?oc=5",
+      "time": "06:35"
+    },
+    {
       "title": "Kazakh Central Bank to Slow Gold Sales Pace as Rebound Forecast",
       "source": "Bloomberg",
       "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOUlpYeGh1cmNGOGI3cXpnSmE5d1M4UU1jRzliekF3Zmk5WGU4cWhSbWZxUEZ1NDFuaWJYTUJId0taSVRwYWtnSmgxYWMzZFFTbUZDNzliQkszZEF4eGt4NkNDZnR2b3Q0N0F5RDVIRnBLbEFvckwxNXYwUk5mWVlaa29NanJ6QnNRYmtvTjVVR1FCWkZrMDFYbXpSLWVKdTVMdk5SR2s2cWN5Z083bUg1d2U2dzM?oc=5",
@@ -203,12 +209,6 @@
       "source": "Bloomberg",
       "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOTVRCdUdiVUNkVGZ6S1lvRjIzMXNuMmZDMjRGYmdrWUlBWm1ydmUxYmQ1SURqTE9RQVJiRGdOa3lQeWEtQzB0V3ZPS0xnVmRRRWI5d3ZlMGt0V2lrMzJfXzlXbkVQRWFnakYwanFibmtQZW5PU0VCTW1qZ1NwdkpQLU1yNGpuOF9XS0RYRUNnNkpzZXNQbFd6R2Y3SDk1cUVnQ1hIeGkwNHBkay0zT3laR25Paw?oc=5",
       "time": "11:39"
-    },
-    {
-      "title": "It’s Never Mattered More That Gold Can’t Be Hacked",
-      "source": "Bloomberg",
-      "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOSnhEMUFEejVWa3FvWjgzdGpDcG1HZWxJeGFzZmtvTTNONU1kNlNHMjBkVG5lTFBWa09aUTVMZmtLN3VldDd2aWo4TVl6aF9JeGlWU3g1XzZLaVZMQ2RDZ05mSHB3VDZzdlNjZnZjNnd5RjUzVUtzMVEzOHVhZmZOQmRSUjZXVXNCWDJzZG1EUU5JUXplbGZtUXlaNHpGcTNzWUFz?oc=5",
-      "time": "13:42"
     }
   ]
 }
