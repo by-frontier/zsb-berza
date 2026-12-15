@@ -1,12 +1,12 @@
 {
-  "updated": "15.12.2026 15:45",
+  "updated": "15.12.2026 17:29",
   "dealers": {
     "ah5": [
       {
         "id": "gaga",
         "name": "Gaga",
-        "sell": 69878,
-        "buy": 64804,
+        "sell": 70167,
+        "buy": 65107,
         "stale": false,
         "unavailable": false
       },
@@ -15,14 +15,14 @@
         "name": "Zlatni Standard",
         "sell": 70457,
         "buy": 65460,
-        "stale": false,
+        "stale": true,
         "unavailable": false
       },
       {
         "id": "tavex",
         "name": "Tavex",
-        "sell": 70921,
-        "buy": 67392,
+        "sell": 71101,
+        "buy": 67564,
         "stale": false,
         "unavailable": false
       },
@@ -40,8 +40,8 @@
       {
         "id": "gaga",
         "name": "Gaga",
-        "sell": 135470,
-        "buy": 129609,
+        "sell": 136047,
+        "buy": 130215,
         "stale": false,
         "unavailable": false
       },
@@ -50,14 +50,14 @@
         "name": "Zlatni Standard",
         "sell": 137674,
         "buy": 129624,
-        "stale": false,
+        "stale": true,
         "unavailable": false
       },
       {
         "id": "tavex",
         "name": "Tavex",
-        "sell": 138209,
-        "buy": 132061,
+        "sell": 138561,
+        "buy": 132398,
         "stale": false,
         "unavailable": false
       },
@@ -75,8 +75,8 @@
       {
         "id": "gaga",
         "name": "Gaga",
-        "sell": 418167,
-        "buy": 403129,
+        "sell": 419961,
+        "buy": 405013,
         "stale": false,
         "unavailable": false
       },
@@ -85,15 +85,15 @@
         "name": "Zlatni Standard",
         "sell": 422931,
         "buy": 402370,
-        "stale": false,
+        "stale": true,
         "unavailable": false
       },
       {
         "id": "tavex",
         "name": "Tavex",
-        "sell": 410264,
-        "buy": 410264,
-        "stale": true,
+        "sell": 408965,
+        "buy": 408965,
+        "stale": false,
         "unavailable": false
       },
       {
@@ -110,8 +110,8 @@
       {
         "id": "gaga",
         "name": "Gaga",
-        "sell": 6494,
-        "buy": 4667,
+        "sell": 6539,
+        "buy": 4710,
         "stale": false,
         "unavailable": false
       },
@@ -127,8 +127,8 @@
       {
         "id": "tavex",
         "name": "Tavex",
-        "sell": 6952,
-        "buy": 4993,
+        "sell": 7018,
+        "buy": 5043,
         "stale": false,
         "unavailable": false
       },
@@ -167,8 +167,8 @@
     }
   },
   "spot": {
-    "xau": 3682.31,
-    "xag": 42.59,
+    "xau": 3699.73,
+    "xag": 43.06,
     "eurUsd": 1.0754,
     "eurRsd": 117.78,
     "usdRsd": 109.52
@@ -193,16 +193,16 @@
       "time": "04:14"
     },
     {
-      "title": "Indian Push to Mine More Gold Fails as Auctioned Blocks Sit Idle",
-      "source": "Bloomberg",
-      "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPTkozcmRIQ05XeEQ1U1dNamJXSk5PcXFHbjM2aFdtMUh3aFg2OERUelFhaFlVNVI0SS1ENjd4YkJtNkRnQ0RKYWNkYU9fZmdCU0VFT2ZmM1JVRDdqVE1VWm9fTDFaSUVKbUZUY05QRHQtb3dYMlpNN1VPSHFOWEh6ZDJuOUtTTFI1emN3UnVhdExlWGZiX3pIbloybkEwNzJkeXl5ZWtIUmU?oc=5",
-      "time": "06:35"
-    },
-    {
       "title": "Kazakh Central Bank to Slow Gold Sales Pace as Rebound Forecast",
       "source": "Bloomberg",
       "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOUlpYeGh1cmNGOGI3cXpnSmE5d1M4UU1jRzliekF3Zmk5WGU4cWhSbWZxUEZ1NDFuaWJYTUJId0taSVRwYWtnSmgxYWMzZFFTbUZDNzliQkszZEF4eGt4NkNDZnR2b3Q0N0F5RDVIRnBLbEFvckwxNXYwUk5mWVlaa29NanJ6QnNRYmtvTjVVR1FCWkZrMDFYbXpSLWVKdTVMdk5SR2s2cWN5Z083bUg1d2U2dzM?oc=5",
       "time": "15:20"
+    },
+    {
+      "title": "Indian Push to Mine More Gold Fails as Auctioned Blocks Sit Idle",
+      "source": "Bloomberg",
+      "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPTkozcmRIQ05XeEQ1U1dNamJXSk5PcXFHbjM2aFdtMUh3aFg2OERUelFhaFlVNVI0SS1ENjd4YkJtNkRnQ0RKYWNkYU9fZmdCU0VFT2ZmM1JVRDdqVE1VWm9fTDFaSUVKbUZUY05QRHQtb3dYMlpNN1VPSHFOWEh6ZDJuOUtTTFI1emN3UnVhdExlWGZiX3pIbloybkEwNzJkeXl5ZWtIUmU?oc=5",
+      "time": "06:35"
     },
     {
       "title": "Venezuela’s Gold Mines Draw UK-Indian Group to the Table",
@@ -222,13 +222,18 @@
         "ts": "2026-12-15T15:00",
         "xau": 3682.31,
         "xag": 42.59
+      },
+      {
+        "ts": "2026-12-15T17:00",
+        "xau": 3699.73,
+        "xag": 43.06
       }
     ],
     "daily": [
       {
         "date": "2026-12-15",
-        "xau": 3682.31,
-        "xag": 42.59
+        "xau": 3699.73,
+        "xag": 43.06
       }
     ]
   }
