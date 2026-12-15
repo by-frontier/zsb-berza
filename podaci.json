@@ -1,5 +1,5 @@
 {
-  "updated": "14.12.2026 22:07",
+  "updated": "15.12.2026 09:56",
   "dealers": {
     "ah5": [
       {
@@ -13,16 +13,16 @@
       {
         "id": "zs",
         "name": "Zlatni Standard",
-        "sell": 70159,
-        "buy": 65184,
+        "sell": 70902,
+        "buy": 65873,
         "stale": false,
         "unavailable": false
       },
       {
         "id": "tavex",
         "name": "Tavex",
-        "sell": 70544,
-        "buy": 67033,
+        "sell": 71263,
+        "buy": 67722,
         "stale": false,
         "unavailable": false
       },
@@ -48,16 +48,16 @@
       {
         "id": "zs",
         "name": "Zlatni Standard",
-        "sell": 137091,
-        "buy": 129077,
+        "sell": 138542,
+        "buy": 130441,
         "stale": false,
         "unavailable": false
       },
       {
         "id": "tavex",
         "name": "Tavex",
-        "sell": 137474,
-        "buy": 131357,
+        "sell": 138876,
+        "buy": 132708,
         "stale": false,
         "unavailable": false
       },
@@ -83,16 +83,16 @@
       {
         "id": "zs",
         "name": "Zlatni Standard",
-        "sell": 421141,
-        "buy": 400671,
+        "sell": 425599,
+        "buy": 404906,
         "stale": false,
         "unavailable": false
       },
       {
         "id": "tavex",
         "name": "Tavex",
-        "sell": 405751,
-        "buy": 405751,
+        "sell": 409923,
+        "buy": 409923,
         "stale": false,
         "unavailable": false
       },
@@ -127,8 +127,8 @@
       {
         "id": "tavex",
         "name": "Tavex",
-        "sell": 6852,
-        "buy": 4924,
+        "sell": 6976,
+        "buy": 5013,
         "stale": false,
         "unavailable": false
       },
@@ -167,18 +167,24 @@
     }
   },
   "spot": {
-    "xau": 3663.2,
-    "xag": 41.91,
-    "eurUsd": 1.0788,
-    "eurRsd": 117.75,
-    "usdRsd": 109.15
+    "xau": 3700.63,
+    "xag": 42.75,
+    "eurUsd": 1.0754,
+    "eurRsd": 117.78,
+    "usdRsd": 109.52
   },
   "news": [
     {
-      "title": "India November Trade Deficit Hits Record High, Imports Surge",
+      "title": "RBA Sold About 36 Tons of Gold, a Bit Under Half of Holdings",
       "source": "Bloomberg",
-      "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOTVRCdUdiVUNkVGZ6S1lvRjIzMXNuMmZDMjRGYmdrWUlBWm1ydmUxYmQ1SURqTE9RQVJiRGdOa3lQeWEtQzB0V3ZPS0xnVmRRRWI5d3ZlMGt0V2lrMzJfXzlXbkVQRWFnakYwanFibmtQZW5PU0VCTW1qZ1NwdkpQLU1yNGpuOF9XS0RYRUNnNkpzZXNQbFd6R2Y3SDk1cUVnQ1hIeGkwNHBkay0zT3laR25Paw?oc=5",
-      "time": "11:39"
+      "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNZGw2SUFKTFNRcVV3YjlWdmdRT1hIWFB3X0ZybG1uVl9oSEd0V1hMbG1wek9ucm1RS2pTUUZXNWFXYkh5MFlhZ1NtLUdGM1c5a3RQUU4tLXc4OV9MaTd4MnBCVDlnbHRqRms0a1A0MUxoMk41Q0NLcG10NTUyUDNqOXR2ZFBqbHFpdEdTSU1PWWhIWU55eDNqNzRXWHlxZC1yb3BjTjBUd0JyaHdxeTFz?oc=5",
+      "time": "03:11"
+    },
+    {
+      "title": "Gold Holds Drop on Buoyant Dollar and Bets for More Rate Hikes",
+      "source": "Bloomberg",
+      "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNWU12VWUxZ3ozTWVtckJWWThVNWJQbXdYTERrQUNUdHZJMFNZTnd2Q1gwNFhESE5LQlNqMlBybUZOaXAwRzZubXo4bDZfdERweUhsNmdOTFd0MUVvSFNfeExqSFlVcmVrS0doNkh4QjJBeXpuaHkySnFUSGZMTTdvVWFnTnI3Z0o2alktLV9sQnIwTUdfWlFLMzZlbkxwWi1idDRvZFhTYXlMOFZLQXQ2cUlyRQ?oc=5",
+      "time": "04:14"
     },
     {
       "title": "Kazakh Central Bank to Slow Gold Sales Pace as Rebound Forecast",
@@ -187,28 +193,22 @@
       "time": "15:20"
     },
     {
+      "title": "Venezuela’s Gold Mines Draw UK-Indian Group to the Table",
+      "source": "Bloomberg",
+      "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPME51LVU4S3Myb2lkTklzdDNac2tpeVpDUVlQa2hXU1hLcHpaU3pQb1E3WEg4bXcyNThCQ29PMF9tdk5salJ5RVZhR2hBeC1JWkxlSW9kYXptdTdKdEczbW5TbmxZdVA4U1NRdDNpaXVFZ2pFNzA4M1ZROWRDN2gzeVRXWWgxcE9mLXJ6czVaelBpdWNSWllCWVVaOERWa2ZxdFEtUkxIczc5ekE?oc=5",
+      "time": "18:05"
+    },
+    {
+      "title": "India November Trade Deficit Hits Record High, Imports Surge",
+      "source": "Bloomberg",
+      "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOTVRCdUdiVUNkVGZ6S1lvRjIzMXNuMmZDMjRGYmdrWUlBWm1ydmUxYmQ1SURqTE9RQVJiRGdOa3lQeWEtQzB0V3ZPS0xnVmRRRWI5d3ZlMGt0V2lrMzJfXzlXbkVQRWFnakYwanFibmtQZW5PU0VCTW1qZ1NwdkpQLU1yNGpuOF9XS0RYRUNnNkpzZXNQbFd6R2Y3SDk1cUVnQ1hIeGkwNHBkay0zT3laR25Paw?oc=5",
+      "time": "11:39"
+    },
+    {
       "title": "It’s Never Mattered More That Gold Can’t Be Hacked",
       "source": "Bloomberg",
       "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOSnhEMUFEejVWa3FvWjgzdGpDcG1HZWxJeGFzZmtvTTNONU1kNlNHMjBkVG5lTFBWa09aUTVMZmtLN3VldDd2aWo4TVl6aF9JeGlWU3g1XzZLaVZMQ2RDZ05mSHB3VDZzdlNjZnZjNnd5RjUzVUtzMVEzOHVhZmZOQmRSUjZXVXNCWDJzZG1EUU5JUXplbGZtUXlaNHpGcTNzWUFz?oc=5",
       "time": "13:42"
-    },
-    {
-      "title": "Gold Reserve Sues Abu Dhabi Royal’s Firm Over Venezuela Mine",
-      "source": "Bloomberg",
-      "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNMjJ0RlloVF92ajluSktrTUUwRktpWU95b3ZEQ3dta2xpMTl1OHpLLTNFeWJ3dDBjQjAzcGsyMlBMM3F5THprV2laSVpCOXY2dG9GUzYzeXlwMzdpXzVfNzlVR3JmZUpJUnVMMGR6ODVvcFhlcVhwSEdYdDRHXzRSajQ5Q2dzd2VudERUSndpd2c1SHEzb3FNR2JwdWdJZjVnWS1kMGRpX2pHWXVfd3R1Yw?oc=5",
-      "time": "22:30"
-    },
-    {
-      "title": "Texas Buys $500 Million of Gold Bars With Rainy Day Fund",
-      "source": "Bloomberg",
-      "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOU1BXaVRIUVQ5TDg4THQxRTFaZWdmNlZzZ0w2Zmp3ZVVpaVpOTm5icjlhZmxzdlRRdUJSRnJmLU1oSjRJOHBXQU1OaHBBdElTSFkycWRBYjFTdGlsRGpTcTU1UzhsVGIwMWN5aTVTOEVlOUFSYUxTbk92SFVZd3NWTThSMjdrSDBBeTZMTV92MEJGUU1wSG1HRWt3RnpOa1VfMW9jcC1DNlQzZw?oc=5",
-      "time": "13:51"
-    },
-    {
-      "title": "Gold Holds Decline as Stubborn US Inflation Fuels Rate-Hike Bets",
-      "source": "Bloomberg",
-      "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPbE9EalBwZmJGdDZmaUs4dWFYcWFqM2pQLTJXaXVrV3JYSTNHb01ULTZoRTA3MmwyU282cUR6YnRrVzNjQ05EbWZvcnZJcHBlMTVkUXV0bWJvSmN1ekdNZ3FVSnR2WFpPOFJ1aEoxeVV4UkhBTTFnUTQtSWxhcEI5eFJXYkl6QzBFcGhsU2RwMjRhVzk1dEh0V3FjN3FyOVNmOWR4Mzh5TlNlYWdkVGhOT2xWckFzZw?oc=5",
-      "time": "20:54"
     }
   ]
 }
