@@ -3102,6 +3102,12 @@
       return lbl;
     }
 
+    function parseLocalTs(str) {
+      const m = String(str || '').trim().match(/^(\d{4})-(\d{2})-(\d{2})(?:T(\d{2}):(\d{2}))?/);
+      if (!m) return null;
+      return new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]), Number(m[4] || 0), Number(m[5] || 0), 0);
+    }
+
     function downsamplePoints(arr, maxLen) {
       if (arr.length <= maxLen) return arr;
       const out = [];
@@ -3118,22 +3124,25 @@
       const now = Date.now();
       const pad = (n) => String(n).padStart(2, '0');
       const nowD = new Date(now);
+      const curHourKey = `${nowD.getFullYear()}-${pad(nowD.getMonth() + 1)}-${pad(nowD.getDate())}T${pad(nowD.getHours())}:00`;
       const nowLabel = `Sad (${pad(nowD.getHours())}:${pad(nowD.getMinutes())})`;
 
       if (rangeKey === '1d') {
         const cutoff = now - 28 * 3600 * 1000;
-        const pts = (hist.hourly || []).filter((p) => {
-          const t = Date.parse(p.ts);
-          return Number.isFinite(t) && t >= cutoff && Number.isFinite(p[metal]);
-        });
-        if (pts.length >= 3) {
-          const sampled = downsamplePoints(pts, 15);
+        const pts = (hist.hourly || []).map((p) => {
+          const d = parseLocalTs(p && p.ts);
+          const v = p ? Number(p[metal]) : NaN;
+          return d && Number.isFinite(v) && d.getTime() >= cutoff ? { ts: p.ts, d, t: d.getTime(), v } : null;
+        }).filter(Boolean).sort((a, b) => a.t - b.t);
+        const spanOk = pts.length >= 6 && (pts[pts.length - 1].t - pts[0].t) >= 18 * 3600 * 1000;
+        if (spanOk) {
+          const pastPts = pts.filter((p) => p.ts !== curHourKey);
+          const sampled = downsamplePoints(pastPts, 15);
           const labels = sampled.map((p) => {
-            const d = new Date(p.ts);
-            const isYesterday = d.getDate() !== nowD.getDate() || d.getMonth() !== nowD.getMonth();
-            return isYesterday ? `Juče ${pad(d.getHours())}:00` : `${pad(d.getHours())}:00`;
+            const isYesterday = p.d.getDate() !== nowD.getDate() || p.d.getMonth() !== nowD.getMonth();
+            return isYesterday ? `Juče ${pad(p.d.getHours())}:00` : `${pad(p.d.getHours())}:00`;
           });
-          const vals = sampled.map((p) => p[metal]);
+          const vals = sampled.map((p) => p.v);
           labels.push(nowLabel);
           vals.push(curOz);
           return { labels, data: vals.map(conv) };
@@ -3163,17 +3172,17 @@
 
       if (rangeKey === '3d') {
         const cutoff = now - 76 * 3600 * 1000;
-        const pts = (hist.hourly || []).filter((p) => {
-          const t = Date.parse(p.ts);
-          return Number.isFinite(t) && t >= cutoff && Number.isFinite(p[metal]);
-        });
-        if (pts.length >= 4) {
-          const sampled = downsamplePoints(pts, 15);
-          const labels = sampled.map((p) => {
-            const d = new Date(p.ts);
-            return `${pad(d.getDate())}.${pad(d.getMonth() + 1)} ${pad(d.getHours())}:00`;
-          });
-          const vals = sampled.map((p) => p[metal]);
+        const pts = (hist.hourly || []).map((p) => {
+          const d = parseLocalTs(p && p.ts);
+          const v = p ? Number(p[metal]) : NaN;
+          return d && Number.isFinite(v) && d.getTime() >= cutoff ? { ts: p.ts, d, t: d.getTime(), v } : null;
+        }).filter(Boolean).sort((a, b) => a.t - b.t);
+        const spanOk = pts.length >= 8 && (pts[pts.length - 1].t - pts[0].t) >= 48 * 3600 * 1000;
+        if (spanOk) {
+          const pastPts = pts.filter((p) => p.ts !== curHourKey);
+          const sampled = downsamplePoints(pastPts, 15);
+          const labels = sampled.map((p) => `${pad(p.d.getDate())}.${pad(p.d.getMonth() + 1)} ${pad(p.d.getHours())}:00`);
+          const vals = sampled.map((p) => p.v);
           labels.push('Sad');
           vals.push(curOz);
           return { labels, data: vals.map(conv) };
@@ -3188,16 +3197,18 @@
 
       if (rangeKey === '1w') {
         const cutoff = now - 8 * 86400 * 1000;
-        const pts = (hist.daily || []).filter((p) => {
-          const t = Date.parse(p.date);
-          return Number.isFinite(t) && t >= cutoff && Number.isFinite(p[metal]);
-        });
-        if (pts.length >= 3) {
+        const pts = (hist.daily || []).map((p) => {
+          const d = parseLocalTs(p && p.date);
+          const v = p ? Number(p[metal]) : NaN;
+          return d && Number.isFinite(v) && d.getTime() >= cutoff ? { date: p.date, d, t: d.getTime(), v } : null;
+        }).filter(Boolean).sort((a, b) => a.t - b.t);
+        const spanOk = pts.length >= 5 && (pts[pts.length - 1].t - pts[0].t) >= 4 * 86400 * 1000;
+        if (spanOk) {
           const labels = pts.map((p) => {
             const [, m, d] = p.date.split('-');
             return `${d}.${m}.`;
           });
-          const vals = pts.map((p) => p[metal]);
+          const vals = pts.map((p) => p.v);
           const todayKey = `${nowD.getFullYear()}-${pad(nowD.getMonth() + 1)}-${pad(nowD.getDate())}`;
           if (pts[pts.length - 1].date === todayKey) {
             labels[labels.length - 1] = 'Danas';
@@ -3217,17 +3228,19 @@
 
       if (rangeKey === '1m') {
         const cutoff = now - 32 * 86400 * 1000;
-        const pts = (hist.daily || []).filter((p) => {
-          const t = Date.parse(p.date);
-          return Number.isFinite(t) && t >= cutoff && Number.isFinite(p[metal]);
-        });
-        if (pts.length >= 5) {
+        const pts = (hist.daily || []).map((p) => {
+          const d = parseLocalTs(p && p.date);
+          const v = p ? Number(p[metal]) : NaN;
+          return d && Number.isFinite(v) && d.getTime() >= cutoff ? { date: p.date, d, t: d.getTime(), v } : null;
+        }).filter(Boolean).sort((a, b) => a.t - b.t);
+        const spanOk = pts.length >= 15 && (pts[pts.length - 1].t - pts[0].t) >= 20 * 86400 * 1000;
+        if (spanOk) {
           const sampled = downsamplePoints(pts, 14);
           const labels = sampled.map((p) => {
             const [, m, d] = p.date.split('-');
             return `${d}.${m}.`;
           });
-          const vals = sampled.map((p) => p[metal]);
+          const vals = sampled.map((p) => p.v);
           labels[labels.length - 1] = 'Danas';
           vals[vals.length - 1] = curOz;
           return { labels, data: vals.map(conv) };
