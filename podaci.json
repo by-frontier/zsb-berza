@@ -1,20 +1,20 @@
 {
-  "updated": "15.12.2026 13:14",
+  "updated": "15.12.2026 13:19",
   "dealers": {
     "ah5": [
       {
         "id": "gaga",
         "name": "Gaga",
-        "sell": 70325,
-        "buy": 65268,
+        "sell": 70364,
+        "buy": 65282,
         "stale": false,
         "unavailable": false
       },
       {
         "id": "zs",
         "name": "Zlatni Standard",
-        "sell": 70968,
-        "buy": 65935,
+        "sell": 71001,
+        "buy": 65965,
         "stale": false,
         "unavailable": false
       },
@@ -40,16 +40,16 @@
       {
         "id": "gaga",
         "name": "Gaga",
-        "sell": 136364,
-        "buy": 130536,
+        "sell": 136441,
+        "buy": 130565,
         "stale": false,
         "unavailable": false
       },
       {
         "id": "zs",
         "name": "Zlatni Standard",
-        "sell": 138671,
-        "buy": 130563,
+        "sell": 138737,
+        "buy": 130625,
         "stale": false,
         "unavailable": false
       },
@@ -75,16 +75,16 @@
       {
         "id": "gaga",
         "name": "Gaga",
-        "sell": 420946,
-        "buy": 406014,
+        "sell": 421188,
+        "buy": 406102,
         "stale": false,
         "unavailable": false
       },
       {
         "id": "zs",
         "name": "Zlatni Standard",
-        "sell": 425996,
-        "buy": 405285,
+        "sell": 426197,
+        "buy": 405475,
         "stale": false,
         "unavailable": false
       },
@@ -110,8 +110,8 @@
       {
         "id": "gaga",
         "name": "Gaga",
-        "sell": 6517,
-        "buy": 4684,
+        "sell": 6516,
+        "buy": 4685,
         "stale": false,
         "unavailable": false
       },
@@ -167,7 +167,7 @@
     }
   },
   "spot": {
-    "xau": 3698.17,
+    "xau": 3699.6,
     "xag": 42.67,
     "eurUsd": 1.0754,
     "eurRsd": 117.78,
@@ -215,14 +215,14 @@
     "hourly": [
       {
         "ts": "2026-12-15T13:00",
-        "xau": 3698.17,
+        "xau": 3699.6,
         "xag": 42.67
       }
     ],
     "daily": [
       {
         "date": "2026-12-15",
-        "xau": 3698.17,
+        "xau": 3699.6,
         "xag": 42.67
       }
     ]
