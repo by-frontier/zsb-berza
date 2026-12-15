@@ -1,28 +1,28 @@
 {
-  "updated": "15.12.2026 19:11",
+  "updated": "15.12.2026 21:11",
   "dealers": {
     "ah5": [
       {
         "id": "gaga",
         "name": "Gaga",
-        "sell": 70482,
-        "buy": 65414,
+        "sell": 70394,
+        "buy": 65341,
         "stale": false,
         "unavailable": false
       },
       {
         "id": "zs",
         "name": "Zlatni Standard",
-        "sell": 71162,
-        "buy": 66116,
+        "sell": 71097,
+        "buy": 66056,
         "stale": false,
         "unavailable": false
       },
       {
         "id": "tavex",
         "name": "Tavex",
-        "sell": 71193,
-        "buy": 67648,
+        "sell": 71305,
+        "buy": 67755,
         "stale": false,
         "unavailable": false
       },
@@ -40,24 +40,24 @@
       {
         "id": "gaga",
         "name": "Gaga",
-        "sell": 136678,
-        "buy": 130828,
+        "sell": 136502,
+        "buy": 130682,
         "stale": false,
         "unavailable": false
       },
       {
         "id": "zs",
         "name": "Zlatni Standard",
-        "sell": 139050,
-        "buy": 130924,
+        "sell": 138924,
+        "buy": 130803,
         "stale": false,
         "unavailable": false
       },
       {
         "id": "tavex",
         "name": "Tavex",
-        "sell": 138739,
-        "buy": 132562,
+        "sell": 138957,
+        "buy": 132773,
         "stale": false,
         "unavailable": false
       },
@@ -75,24 +75,24 @@
       {
         "id": "gaga",
         "name": "Gaga",
-        "sell": 421923,
-        "buy": 406921,
+        "sell": 421379,
+        "buy": 406467,
         "stale": false,
         "unavailable": false
       },
       {
         "id": "zs",
         "name": "Zlatni Standard",
-        "sell": 427159,
-        "buy": 406404,
+        "sell": 426771,
+        "buy": 406029,
         "stale": false,
         "unavailable": false
       },
       {
         "id": "tavex",
         "name": "Tavex",
-        "sell": 409474,
-        "buy": 409474,
+        "sell": 410124,
+        "buy": 410124,
         "stale": false,
         "unavailable": false
       },
@@ -110,8 +110,8 @@
       {
         "id": "gaga",
         "name": "Gaga",
-        "sell": 6567,
-        "buy": 4737,
+        "sell": 6542,
+        "buy": 4715,
         "stale": false,
         "unavailable": false
       },
@@ -127,8 +127,8 @@
       {
         "id": "tavex",
         "name": "Tavex",
-        "sell": 7007,
-        "buy": 5032,
+        "sell": 7012,
+        "buy": 5039,
         "stale": false,
         "unavailable": false
       },
@@ -167,8 +167,8 @@
     }
   },
   "spot": {
-    "xau": 3724.78,
-    "xag": 43.38,
+    "xau": 3720.42,
+    "xag": 43.18,
     "eurUsd": 1.0754,
     "eurRsd": 117.78,
     "usdRsd": 109.52
@@ -187,16 +187,16 @@
       "time": "11:46"
     },
     {
-      "title": "Gold Holds Drop on Buoyant Dollar and Bets for More Rate Hikes",
-      "source": "Bloomberg",
-      "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNWU12VWUxZ3ozTWVtckJWWThVNWJQbXdYTERrQUNUdHZJMFNZTnd2Q1gwNFhESE5LQlNqMlBybUZOaXAwRzZubXo4bDZfdERweUhsNmdOTFd0MUVvSFNfeExqSFlVcmVrS0doNkh4QjJBeXpuaHkySnFUSGZMTTdvVWFnTnI3Z0o2alktLV9sQnIwTUdfWlFLMzZlbkxwWi1idDRvZFhTYXlMOFZLQXQ2cUlyRQ?oc=5",
-      "time": "04:14"
-    },
-    {
       "title": "Kazakh Central Bank to Slow Gold Sales Pace as Rebound Forecast",
       "source": "Bloomberg",
       "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOUlpYeGh1cmNGOGI3cXpnSmE5d1M4UU1jRzliekF3Zmk5WGU4cWhSbWZxUEZ1NDFuaWJYTUJId0taSVRwYWtnSmgxYWMzZFFTbUZDNzliQkszZEF4eGt4NkNDZnR2b3Q0N0F5RDVIRnBLbEFvckwxNXYwUk5mWVlaa29NanJ6QnNRYmtvTjVVR1FCWkZrMDFYbXpSLWVKdTVMdk5SR2s2cWN5Z083bUg1d2U2dzM?oc=5",
       "time": "15:20"
+    },
+    {
+      "title": "Gold Holds Drop on Buoyant Dollar and Bets for More Rate Hikes",
+      "source": "Bloomberg",
+      "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNWU12VWUxZ3ozTWVtckJWWThVNWJQbXdYTERrQUNUdHZJMFNZTnd2Q1gwNFhESE5LQlNqMlBybUZOaXAwRzZubXo4bDZfdERweUhsNmdOTFd0MUVvSFNfeExqSFlVcmVrS0doNkh4QjJBeXpuaHkySnFUSGZMTTdvVWFnTnI3Z0o2alktLV9sQnIwTUdfWlFLMzZlbkxwWi1idDRvZFhTYXlMOFZLQXQ2cUlyRQ?oc=5",
+      "time": "04:14"
     },
     {
       "title": "Indian Push to Mine More Gold Fails as Auctioned Blocks Sit Idle",
@@ -232,13 +232,18 @@
         "ts": "2026-12-15T19:00",
         "xau": 3724.78,
         "xag": 43.38
+      },
+      {
+        "ts": "2026-12-15T21:00",
+        "xau": 3720.42,
+        "xag": 43.18
       }
     ],
     "daily": [
       {
         "date": "2026-12-15",
-        "xau": 3724.78,
-        "xag": 43.38
+        "xau": 3720.42,
+        "xag": 43.18
       }
     ]
   }
