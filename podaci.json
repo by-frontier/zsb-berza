@@ -1,28 +1,28 @@
 {
-  "updated": "16.12.2026 18:27",
+  "updated": "16.12.2026 19:30",
   "dealers": {
     "ah5": [
       {
         "id": "gaga",
         "name": "Gaga",
-        "sell": 69531,
-        "buy": 64272,
+        "sell": 69453,
+        "buy": 64254,
         "stale": false,
         "unavailable": false
       },
       {
         "id": "zs",
         "name": "Zlatni Standard",
-        "sell": 69741,
-        "buy": 64794,
-        "stale": true,
+        "sell": 69857,
+        "buy": 64903,
+        "stale": false,
         "unavailable": false
       },
       {
         "id": "tavex",
         "name": "Tavex",
-        "sell": 70252,
-        "buy": 66743,
+        "sell": 70213,
+        "buy": 66706,
         "stale": false,
         "unavailable": false
       },
@@ -40,24 +40,24 @@
       {
         "id": "gaga",
         "name": "Gaga",
-        "sell": 134812,
-        "buy": 128544,
+        "sell": 134655,
+        "buy": 128508,
         "stale": false,
         "unavailable": false
       },
       {
         "id": "zs",
         "name": "Zlatni Standard",
-        "sell": 136274,
-        "buy": 128305,
-        "stale": true,
+        "sell": 136465,
+        "buy": 128521,
+        "stale": false,
         "unavailable": false
       },
       {
         "id": "tavex",
         "name": "Tavex",
-        "sell": 136905,
-        "buy": 130790,
+        "sell": 136830,
+        "buy": 130718,
         "stale": false,
         "unavailable": false
       },
@@ -75,24 +75,24 @@
       {
         "id": "gaga",
         "name": "Gaga",
-        "sell": 416944,
-        "buy": 399818,
+        "sell": 416457,
+        "buy": 399706,
         "stale": false,
         "unavailable": false
       },
       {
         "id": "zs",
         "name": "Zlatni Standard",
-        "sell": 418633,
-        "buy": 398273,
-        "stale": true,
+        "sell": 419326,
+        "buy": 398946,
+        "stale": false,
         "unavailable": false
       },
       {
         "id": "tavex",
         "name": "Tavex",
-        "sell": 403998,
-        "buy": 403998,
+        "sell": 403776,
+        "buy": 403776,
         "stale": false,
         "unavailable": false
       },
@@ -110,8 +110,8 @@
       {
         "id": "gaga",
         "name": "Gaga",
-        "sell": 6833,
-        "buy": 4600,
+        "sell": 6827,
+        "buy": 4597,
         "stale": false,
         "unavailable": false
       },
@@ -127,8 +127,8 @@
       {
         "id": "tavex",
         "name": "Tavex",
-        "sell": 6853,
-        "buy": 4921,
+        "sell": 6848,
+        "buy": 4918,
         "stale": false,
         "unavailable": false
       },
@@ -167,18 +167,18 @@
     }
   },
   "spot": {
-    "xau": 3624.77,
-    "xag": 41.7,
+    "xau": 3619.01,
+    "xag": 41.63,
     "eurUsd": 1.0756,
     "eurRsd": 117.8,
     "usdRsd": 109.52
   },
   "news": [
     {
-      "title": "Rolex and Gold Gifts for Trump Prompt Rebuke by Swiss Lawmakers",
+      "title": "‘Give Back the Gold!’ Milei Under Pressure After Argentina Sends Bars to UK",
       "source": "Bloomberg",
-      "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNbjhyNU9KcGZ4Nmt0RXhxdnNKZUlQR2xKZHdOdFgwcEVQU2x5bVVjMlVYSDAzNTU5TjVfSGQycEpERUdieksxNEMxWHBaYTR4YzlYc05zUEhSOWRMMWRRV3lwTENDbGY0T0RNUUhPUjRtUUtkZTFDSHFpclRBcTBPdWtMcUNLQkdNTk15WEowVnJnVHVpN2dUa3hETkQ0ZHJhVlRzUnduN250eGlKVTFKRk9vZ0w?oc=5",
-      "time": "13:50"
+      "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPQ1hRTXlLTjQzSC1uM25ITTIzWHhHWjdodWNmbk5aUzk2ZTRPRHFXV3RBczdaamlJQlczU1RRX0o2LThGd0dUa2FtNHBCMU9HaWJEWmY0NnV1SGxrQUEyY3VnbHNlRXBnZm5fcnR6LVVNTHF3YkExVW9aWFNoM1dPN1JNdG1QUGlQcXhpREF1V1k3WktfTEMwZDcwTjhaNS0yaXppY0Z1WDAyR29PaGhYR3hyUQ?oc=5",
+      "time": "17:36"
     },
     {
       "title": "World’s Largest Gold Mine Set to Grow Even Bigger",
@@ -187,16 +187,16 @@
       "time": "05:00"
     },
     {
+      "title": "Rolex and Gold Gifts for Trump Prompt Rebuke by Swiss Lawmakers",
+      "source": "Bloomberg",
+      "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNbjhyNU9KcGZ4Nmt0RXhxdnNKZUlQR2xKZHdOdFgwcEVQU2x5bVVjMlVYSDAzNTU5TjVfSGQycEpERUdieksxNEMxWHBaYTR4YzlYc05zUEhSOWRMMWRRV3lwTENDbGY0T0RNUUhPUjRtUUtkZTFDSHFpclRBcTBPdWtMcUNLQkdNTk15WEowVnJnVHVpN2dUa3hETkQ0ZHJhVlRzUnduN250eGlKVTFKRk9vZ0w?oc=5",
+      "time": "13:50"
+    },
+    {
       "title": "Gold Steadies as Traders Weigh Lower Oil and Sticky US Inflation",
       "source": "Bloomberg",
       "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQLWFYWERTdVhNaUJNMk5HWkE0VjRhRjhPVjdheE5SdEJqQUtJcE5iWFJpMF9BWFpxYWhCZ0E0YXp6RllaUGZMMDhuQS1UZDJ3c0tnMlpuUnB4MXM4ekJKMURjRV81SUxHNVFJZWo4X3g0Y2tLN1NONllxR3RfeTNjRlhBSlpkZVdjN1I1bHlkWEVIVEVEY1RvRE9xSEFkd0llTjhlVkJ3a3VqTzdVT0FMT25ubmdUQQ?oc=5",
       "time": "16:25"
-    },
-    {
-      "title": "Tether’s $27 Billion Gold and Bitcoin Bets in Focus After Rout",
-      "source": "Bloomberg",
-      "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPbWxTSlpVYzZfYzZGbkY5a0VaTlJGNVR6c1gwc0xlR3JxZ1hRbkNSa29qYzRYQVh5X3JEVnVvUnBIdGliUDg3dnNna3RYYS1pNkFjeEIxVFI2YnRYWm5kendlOWtMVktWLW5GdDgtQkkzYXFOWTdMeVpwTEpVbzZjODFUeGNjdEtYRjdDTGptREMxM0xPalJ5RHBYdElyOVFJNVRQb3h5ZE5HSnIzZnZBT0ZuNUo2ZlU?oc=5",
-      "time": "11:17"
     },
     {
       "title": "RBA Sold About 36 Tons of Gold, a Bit Under Half of Holdings",
@@ -205,10 +205,10 @@
       "time": "11:46"
     },
     {
-      "title": "Gold Holds Drop on Buoyant Dollar and Bets for More Rate Hikes",
+      "title": "Tether’s $27 Billion Gold and Bitcoin Bets in Focus After Rout",
       "source": "Bloomberg",
-      "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNWU12VWUxZ3ozTWVtckJWWThVNWJQbXdYTERrQUNUdHZJMFNZTnd2Q1gwNFhESE5LQlNqMlBybUZOaXAwRzZubXo4bDZfdERweUhsNmdOTFd0MUVvSFNfeExqSFlVcmVrS0doNkh4QjJBeXpuaHkySnFUSGZMTTdvVWFnTnI3Z0o2alktLV9sQnIwTUdfWlFLMzZlbkxwWi1idDRvZFhTYXlMOFZLQXQ2cUlyRQ?oc=5",
-      "time": "22:12"
+      "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPbWxTSlpVYzZfYzZGbkY5a0VaTlJGNVR6c1gwc0xlR3JxZ1hRbkNSa29qYzRYQVh5X3JEVnVvUnBIdGliUDg3dnNna3RYYS1pNkFjeEIxVFI2YnRYWm5kendlOWtMVktWLW5GdDgtQkkzYXFOWTdMeVpwTEpVbzZjODFUeGNjdEtYRjdDTGptREMxM0xPalJ5RHBYdElyOVFJNVRQb3h5ZE5HSnIzZnZBT0ZuNUo2ZlU?oc=5",
+      "time": "11:17"
     }
   ],
   "history": {
@@ -292,6 +292,11 @@
         "ts": "2026-12-16T18:00",
         "xau": 3624.77,
         "xag": 41.7
+      },
+      {
+        "ts": "2026-12-16T19:00",
+        "xau": 3619.01,
+        "xag": 41.63
       }
     ],
     "daily": [
@@ -302,8 +307,8 @@
       },
       {
         "date": "2026-12-16",
-        "xau": 3624.77,
-        "xag": 41.7
+        "xau": 3619.01,
+        "xag": 41.63
       }
     ]
   }
