@@ -3094,6 +3094,56 @@
       }
     }
 
+    let latestGpPrev = { xau: NaN, xag: NaN };
+
+    function syncPreviousDayAndWeeklyRefs(gpCloseXau, gpCloseXag) {
+      if (Number.isFinite(gpCloseXau) && gpCloseXau > 0) latestGpPrev.xau = gpCloseXau;
+      if (Number.isFinite(gpCloseXag) && gpCloseXag > 0) latestGpPrev.xag = gpCloseXag;
+
+      const hist = loadRangeHistory();
+      const nowD = new Date();
+      const pad = (n) => String(n).padStart(2, '0');
+      const todayKey = `${nowD.getFullYear()}-${pad(nowD.getMonth() + 1)}-${pad(nowD.getDate())}`;
+
+      const pastDaily = (hist.daily || [])
+        .filter((p) => p && p.date && String(p.date) < todayKey && Number.isFinite(Number(p.xau)) && Number.isFinite(Number(p.xag)))
+        .sort((a, b) => String(a.date).localeCompare(String(b.date)));
+
+      const prevDaily = pastDaily.length ? pastDaily[pastDaily.length - 1] : null;
+      const xauPrevEl = document.getElementById('xauPrev');
+      const xagPrevEl = document.getElementById('xagPrev');
+
+      const nextXauPrev = prevDaily ? Number(prevDaily.xau) : (Number.isFinite(latestGpPrev.xau) ? latestGpPrev.xau : NaN);
+      const nextXagPrev = prevDaily ? Number(prevDaily.xag) : (Number.isFinite(latestGpPrev.xag) ? latestGpPrev.xag : NaN);
+
+      if (xauPrevEl && Number.isFinite(nextXauPrev) && nextXauPrev > 0) {
+        xauPrevEl.value = nextXauPrev.toFixed(2);
+      }
+      if (xagPrevEl && Number.isFinite(nextXagPrev) && nextXagPrev > 0) {
+        xagPrevEl.value = nextXagPrev.toFixed(2);
+      }
+
+      // Update 7-day reference if we have a daily point ~6-8 days ago
+      if (pastDaily.length) {
+        const targetMs = nowD.getTime() - 7 * 86400 * 1000;
+        let bestWeek = null;
+        let bestDiff = Infinity;
+        pastDaily.forEach((p) => {
+          const d = parseLocalTs(p.date);
+          if (!d) return;
+          const diff = Math.abs(d.getTime() - targetMs);
+          if (diff <= 2 * 86400 * 1000 && diff < bestDiff) {
+            bestDiff = diff;
+            bestWeek = p;
+          }
+        });
+        if (bestWeek) {
+          WEEKLY_BASE_PRICES.xau = Number(bestWeek.xau);
+          WEEKLY_BASE_PRICES.xag = Number(bestWeek.xag);
+        }
+      }
+    }
+
     function formatShortMonthLabel(lbl) {
       const parts = String(lbl || '').trim().split(/\s+/);
       if (parts.length === 2 && /^\d{2}$/.test(parts[1])) {
@@ -5397,13 +5447,17 @@
           } catch (e) {}
         }
 
-        if ((!Number.isFinite(xauPrice) || !Number.isFinite(xagPrice)) && gpRes.status === 'fulfilled' && gpRes.value.ok) {
+        let gpCloseXau = NaN;
+        let gpCloseXag = NaN;
+        if (gpRes.status === 'fulfilled' && gpRes.value.ok) {
           try {
             const gpData = await gpRes.value.json();
             const item = gpData && Array.isArray(gpData.items) ? gpData.items[0] : null;
             if (item) {
               if (!Number.isFinite(xauPrice) && Number.isFinite(Number(item.xauPrice))) xauPrice = Number(item.xauPrice);
               if (!Number.isFinite(xagPrice) && Number.isFinite(Number(item.xagPrice))) xagPrice = Number(item.xagPrice);
+              if (Number.isFinite(Number(item.xauClose)) && Number(item.xauClose) > 0) gpCloseXau = Number(item.xauClose);
+              if (Number.isFinite(Number(item.xagClose)) && Number(item.xagClose) > 0) gpCloseXag = Number(item.xagClose);
             }
           } catch (e) {}
         }
@@ -5472,6 +5526,7 @@
           }
         }
         try { recordLiveRangePoint(xauPrice, xagPrice); } catch (e) {}
+        try { syncPreviousDayAndWeeklyRefs(gpCloseXau, gpCloseXag); } catch (e) {}
         try { recalculateAll(); } catch (e) { console.error(e); }
         try { saveState(); } catch (e) { console.error(e); }
         try {
@@ -5909,8 +5964,12 @@
         }
         if (parsed && parsed.history) {
           mergePodaciRangeHistory(parsed.history);
-          try { renderXauRangeChart(); } catch (e) {}
-          try { renderXagRangeChart(); } catch (e) {}
+        }
+        if (parsed && (parsed.history || (parsed.spot && (parsed.spot.xauPrev || parsed.spot.xagPrev)))) {
+          const spXau = parsed.spot && Number.isFinite(Number(parsed.spot.xauPrev)) ? Number(parsed.spot.xauPrev) : NaN;
+          const spXag = parsed.spot && Number.isFinite(Number(parsed.spot.xagPrev)) ? Number(parsed.spot.xagPrev) : NaN;
+          try { syncPreviousDayAndWeeklyRefs(spXau, spXag); } catch (e) {}
+          try { recalculateAll(); } catch (e) {}
         }
         return true;
       } catch (e) {
@@ -5934,6 +5993,7 @@
       loadState();
       renderDealers();
       checkQuarterlyRefUpdate();
+      try { syncPreviousDayAndWeeklyRefs(); } catch (e) {}
       applyRefLines();
       recalculateAll();
       renderDealers();
