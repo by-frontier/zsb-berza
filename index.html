@@ -539,9 +539,17 @@
     body.ui-light #fxToggleBtn .fx-title {
       color: #0f172a !important;
     }
-    body.ui-light #hydraFooterBadge {
-      background: linear-gradient(180deg, #0f172a 0%, #020617 100%) !important;
-      border-color: rgba(251, 191, 36, 0.7) !important;
+    body.ui-light #frontierFooterBadge {
+      background: transparent !important;
+      border: none !important;
+      box-shadow: none !important;
+      color: #475569 !important;
+    }
+    body.ui-industrial #frontierFooterBadge {
+      background: transparent !important;
+      border: none !important;
+      box-shadow: none !important;
+      color: #ffffff !important;
     }
     body.ui-light #fxChevron {
       color: #334155 !important;
@@ -1931,10 +1939,8 @@
         </div>
       </section>
     </div>
-    <footer class="mt-6 mb-2 flex justify-center">
-      <div id="hydraFooterBadge" title="by HYDRA" class="inline-flex items-center justify-center p-1.5 rounded-2xl bg-[#071630]/85 border border-amber-400/40 shadow-sm">
-        <img src="data:image/jpeg;base64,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" alt="by HYDRA logo" class="w-12 h-12 rounded-xl object-cover" />
-      </div>
+    <footer class="mt-6 mb-3 flex justify-center">
+      <span id="frontierFooterBadge" title="by FRONTIER" class="text-[11px] font-semibold tracking-[0.18em] text-amber-300/80 select-none">by FRONTIER</span>
     </footer>
   </main>
 
@@ -3109,12 +3115,20 @@
         .filter((p) => p && p.date && String(p.date) < todayKey && Number.isFinite(Number(p.xau)) && Number.isFinite(Number(p.xag)))
         .sort((a, b) => String(a.date).localeCompare(String(b.date)));
 
-      const prevDaily = pastDaily.length ? pastDaily[pastDaily.length - 1] : null;
+      const prevD = new Date(nowD.getTime() - 86400 * 1000);
+      const yesterdayKey = `${prevD.getFullYear()}-${pad(prevD.getMonth() + 1)}-${pad(prevD.getDate())}`;
+      const exactYesterday = pastDaily.find((p) => String(p.date) === yesterdayKey) || null;
+      const latestPastDaily = pastDaily.length ? pastDaily[pastDaily.length - 1] : null;
+      const prevDaily = exactYesterday || latestPastDaily;
       const xauPrevEl = document.getElementById('xauPrev');
       const xagPrevEl = document.getElementById('xagPrev');
 
-      const nextXauPrev = prevDaily ? Number(prevDaily.xau) : (Number.isFinite(latestGpPrev.xau) ? latestGpPrev.xau : NaN);
-      const nextXagPrev = prevDaily ? Number(prevDaily.xag) : (Number.isFinite(latestGpPrev.xag) ? latestGpPrev.xag : NaN);
+      const nextXauPrev = (Number.isFinite(latestGpPrev.xau) && latestGpPrev.xau > 0)
+        ? latestGpPrev.xau
+        : (prevDaily ? Number(prevDaily.xau) : NaN);
+      const nextXagPrev = (Number.isFinite(latestGpPrev.xag) && latestGpPrev.xag > 0)
+        ? latestGpPrev.xag
+        : (prevDaily ? Number(prevDaily.xag) : NaN);
 
       if (xauPrevEl && Number.isFinite(nextXauPrev) && nextXauPrev > 0) {
         xauPrevEl.value = nextXauPrev.toFixed(2);
@@ -3270,9 +3284,13 @@
           return { labels, data: vals.map(conv) };
         }
         const labels = ['-6d', '-5d', '-4d', '-3d', '-2d', 'Juče', 'Danas'];
+        const rawWeekRef = Number(WEEKLY_BASE_PRICES[metal]);
+        const weekOk = Number.isFinite(rawWeekRef) && rawWeekRef > 0 && prevOz > 0 && Math.abs(rawWeekRef - prevOz) / prevOz <= 0.15;
+        const wStart = weekOk ? rawWeekRef : prevOz * (isXau ? 0.991 : 0.982);
+        const wSpan = prevOz - wStart;
         const fPts = isXau
-          ? [3742.5, 3756.2, 3748.9, 3761.53, 3770.4, prevOz, curOz]
-          : [44.15, 44.62, 44.89, 45.30, 45.42, prevOz, curOz];
+          ? [wStart, wStart + wSpan * 0.22 + 3.5, wStart + wSpan * 0.41 - 2.8, wStart + wSpan * 0.64 + 1.9, wStart + wSpan * 0.85 - 1.4, prevOz, curOz]
+          : [wStart, wStart + wSpan * 0.22 + 0.12, wStart + wSpan * 0.41 - 0.09, wStart + wSpan * 0.64 + 0.07, wStart + wSpan * 0.85 - 0.05, prevOz, curOz];
         return { labels, data: fPts.map(conv) };
       }
 
@@ -3296,9 +3314,13 @@
           return { labels, data: vals.map(conv) };
         }
         const labels = ['-4 ned', '-3 ned', '-2 ned', '-10d', '-5d', 'Juče', 'Danas'];
+        const histSrc = isXau ? GOLD_HISTORY : SILVER_HISTORY;
+        const prevMonthVal = histSrc.length >= 2 ? Number(histSrc[histSrc.length - 2]) : prevOz;
+        const mStart = (Number.isFinite(prevMonthVal) && prevMonthVal > 0) ? prevMonthVal : prevOz;
+        const mSpan = prevOz - mStart;
         const fPts = isXau
-          ? [3629.36, 3684.2, 3718.5, 3749.0, 3761.53, prevOz, curOz]
-          : [47.40, 46.85, 46.10, 45.75, 45.30, prevOz, curOz];
+          ? [mStart, mStart + mSpan * 0.28 - 4.2, mStart + mSpan * 0.52 + 5.1, mStart + mSpan * 0.72 - 2.6, mStart + mSpan * 0.88 + 1.8, prevOz, curOz]
+          : [mStart, mStart + mSpan * 0.28 - 0.14, mStart + mSpan * 0.52 + 0.18, mStart + mSpan * 0.72 - 0.09, mStart + mSpan * 0.88 + 0.06, prevOz, curOz];
         return { labels, data: fPts.map(conv) };
       }
 
