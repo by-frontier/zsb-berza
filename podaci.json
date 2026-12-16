@@ -1,12 +1,12 @@
 {
-  "updated": "16.12.2026 08:49",
+  "updated": "16.12.2026 09:46",
   "dealers": {
     "ah5": [
       {
         "id": "gaga",
         "name": "Gaga",
-        "sell": 69868,
-        "buy": 64798,
+        "sell": 70220,
+        "buy": 64749,
         "stale": false,
         "unavailable": false
       },
@@ -21,8 +21,8 @@
       {
         "id": "tavex",
         "name": "Tavex",
-        "sell": 70980,
-        "buy": 67443,
+        "sell": 70833,
+        "buy": 67303,
         "stale": false,
         "unavailable": false
       },
@@ -40,8 +40,8 @@
       {
         "id": "gaga",
         "name": "Gaga",
-        "sell": 135450,
-        "buy": 129596,
+        "sell": 136053,
+        "buy": 129498,
         "stale": false,
         "unavailable": false
       },
@@ -56,8 +56,8 @@
       {
         "id": "tavex",
         "name": "Tavex",
-        "sell": 138324,
-        "buy": 132162,
+        "sell": 138039,
+        "buy": 131887,
         "stale": false,
         "unavailable": false
       },
@@ -75,8 +75,8 @@
       {
         "id": "gaga",
         "name": "Gaga",
-        "sell": 418105,
-        "buy": 403088,
+        "sell": 419903,
+        "buy": 402785,
         "stale": false,
         "unavailable": false
       },
@@ -91,8 +91,8 @@
       {
         "id": "tavex",
         "name": "Tavex",
-        "sell": 408237,
-        "buy": 408237,
+        "sell": 407388,
+        "buy": 407388,
         "stale": false,
         "unavailable": false
       },
@@ -110,8 +110,8 @@
       {
         "id": "gaga",
         "name": "Gaga",
-        "sell": 6483,
-        "buy": 4651,
+        "sell": 6857,
+        "buy": 4626,
         "stale": false,
         "unavailable": false
       },
@@ -127,8 +127,8 @@
       {
         "id": "tavex",
         "name": "Tavex",
-        "sell": 6949,
-        "buy": 4994,
+        "sell": 6901,
+        "buy": 4956,
         "stale": false,
         "unavailable": false
       },
@@ -167,8 +167,8 @@
     }
   },
   "spot": {
-    "xau": 3681.17,
-    "xag": 42.41,
+    "xau": 3665.38,
+    "xag": 42.21,
     "eurUsd": 1.0756,
     "eurRsd": 117.8,
     "usdRsd": 109.52
@@ -181,10 +181,10 @@
       "time": "02:45"
     },
     {
-      "title": "RBA Sold About 36 Tons of Gold, a Bit Under Half of Holdings",
+      "title": "World’s Largest Gold Mine Set to Grow Even Bigger",
       "source": "Bloomberg",
-      "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNZGw2SUFKTFNRcVV3YjlWdmdRT1hIWFB3X0ZybG1uVl9oSEd0V1hMbG1wek9ucm1RS2pTUUZXNWFXYkh5MFlhZ1NtLUdGM1c5a3RQUU4tLXc4OV9MaTd4MnBCVDlnbHRqRms0a1A0MUxoMk41Q0NLcG10NTUyUDNqOXR2ZFBqbHFpdEdTSU1PWWhIWU55eDNqNzRXWHlxZC1yb3BjTjBUd0JyaHdxeTFz?oc=5",
-      "time": "11:46"
+      "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOS0Y0T1pyYnVnVC1QWGh6ZTAyNUh3OE1fbFp0VnFKMVdrdi1WQWdkNjF0WF9ueGhVOVhUb2Npa2xGRE1Gd2RmOUxWalV6cVV0azJnVmZucUdIYmcwS0d1UDE4TGZCRUh2a0hxVmZxQlNRWVpDYlNmbzRFT2k1MFFYUXF0YzBWN3JVcVRZRk84Q3Y1ajZrSW1uZjdBMU51RGp5RUpSSDJtNEcxQU1lWGw1ZUU5M1kxZw?oc=5",
+      "time": "05:00"
     },
     {
       "title": "Tether’s $27 Billion Gold and Bitcoin Bets in Focus After Rout",
@@ -193,22 +193,22 @@
       "time": "11:17"
     },
     {
-      "title": "World’s Largest Gold Mine Set to Grow Even Bigger",
+      "title": "RBA Sold About 36 Tons of Gold, a Bit Under Half of Holdings",
       "source": "Bloomberg",
-      "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOS0Y0T1pyYnVnVC1QWGh6ZTAyNUh3OE1fbFp0VnFKMVdrdi1WQWdkNjF0WF9ueGhVOVhUb2Npa2xGRE1Gd2RmOUxWalV6cVV0azJnVmZucUdIYmcwS0d1UDE4TGZCRUh2a0hxVmZxQlNRWVpDYlNmbzRFT2k1MFFYUXF0YzBWN3JVcVRZRk84Q3Y1ajZrSW1uZjdBMU51RGp5RUpSSDJtNEcxQU1lWGw1ZUU5M1kxZw?oc=5",
-      "time": "05:00"
-    },
-    {
-      "title": "Gold Holds Drop on Buoyant Dollar and Bets for More Rate Hikes",
-      "source": "Bloomberg",
-      "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNWU12VWUxZ3ozTWVtckJWWThVNWJQbXdYTERrQUNUdHZJMFNZTnd2Q1gwNFhESE5LQlNqMlBybUZOaXAwRzZubXo4bDZfdERweUhsNmdOTFd0MUVvSFNfeExqSFlVcmVrS0doNkh4QjJBeXpuaHkySnFUSGZMTTdvVWFnTnI3Z0o2alktLV9sQnIwTUdfWlFLMzZlbkxwWi1idDRvZFhTYXlMOFZLQXQ2cUlyRQ?oc=5",
-      "time": "22:12"
+      "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNZGw2SUFKTFNRcVV3YjlWdmdRT1hIWFB3X0ZybG1uVl9oSEd0V1hMbG1wek9ucm1RS2pTUUZXNWFXYkh5MFlhZ1NtLUdGM1c5a3RQUU4tLXc4OV9MaTd4MnBCVDlnbHRqRms0a1A0MUxoMk41Q0NLcG10NTUyUDNqOXR2ZFBqbHFpdEdTSU1PWWhIWU55eDNqNzRXWHlxZC1yb3BjTjBUd0JyaHdxeTFz?oc=5",
+      "time": "11:46"
     },
     {
       "title": "Indian Push to Mine More Gold Fails as Auctioned Blocks Sit Idle",
       "source": "Bloomberg",
       "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPTkozcmRIQ05XeEQ1U1dNamJXSk5PcXFHbjM2aFdtMUh3aFg2OERUelFhaFlVNVI0SS1ENjd4YkJtNkRnQ0RKYWNkYU9fZmdCU0VFT2ZmM1JVRDdqVE1VWm9fTDFaSUVKbUZUY05QRHQtb3dYMlpNN1VPSHFOWEh6ZDJuOUtTTFI1emN3UnVhdExlWGZiX3pIbloybkEwNzJkeXl5ZWtIUmU?oc=5",
       "time": "06:35"
+    },
+    {
+      "title": "Gold Holds Drop on Buoyant Dollar and Bets for More Rate Hikes",
+      "source": "Bloomberg",
+      "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNWU12VWUxZ3ozTWVtckJWWThVNWJQbXdYTERrQUNUdHZJMFNZTnd2Q1gwNFhESE5LQlNqMlBybUZOaXAwRzZubXo4bDZfdERweUhsNmdOTFd0MUVvSFNfeExqSFlVcmVrS0doNkh4QjJBeXpuaHkySnFUSGZMTTdvVWFnTnI3Z0o2alktLV9sQnIwTUdfWlFLMzZlbkxwWi1idDRvZFhTYXlMOFZLQXQ2cUlyRQ?oc=5",
+      "time": "22:12"
     }
   ],
   "history": {
@@ -242,6 +242,11 @@
         "ts": "2026-12-16T08:00",
         "xau": 3681.17,
         "xag": 42.41
+      },
+      {
+        "ts": "2026-12-16T09:00",
+        "xau": 3665.38,
+        "xag": 42.21
       }
     ],
     "daily": [
@@ -252,8 +257,8 @@
       },
       {
         "date": "2026-12-16",
-        "xau": 3681.17,
-        "xag": 42.41
+        "xau": 3665.38,
+        "xag": 42.21
       }
     ]
   }
