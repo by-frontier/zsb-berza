@@ -1,28 +1,28 @@
 {
-  "updated": "16.12.2026 20:30",
+  "updated": "16.12.2026 21:29",
   "dealers": {
     "ah5": [
       {
         "id": "gaga",
         "name": "Gaga",
-        "sell": 69852,
-        "buy": 64603,
+        "sell": 70026,
+        "buy": 64808,
         "stale": false,
         "unavailable": false
       },
       {
         "id": "zs",
         "name": "Zlatni Standard",
-        "sell": 70253,
-        "buy": 65270,
+        "sell": 70469,
+        "buy": 65469,
         "stale": false,
         "unavailable": false
       },
       {
         "id": "tavex",
         "name": "Tavex",
-        "sell": 70664,
-        "buy": 67142,
+        "sell": 70667,
+        "buy": 67138,
         "stale": false,
         "unavailable": false
       },
@@ -40,24 +40,24 @@
       {
         "id": "gaga",
         "name": "Gaga",
-        "sell": 135453,
-        "buy": 129207,
+        "sell": 135800,
+        "buy": 129616,
         "stale": false,
         "unavailable": false
       },
       {
         "id": "zs",
         "name": "Zlatni Standard",
-        "sell": 137274,
-        "buy": 129247,
+        "sell": 137696,
+        "buy": 129642,
         "stale": false,
         "unavailable": false
       },
       {
         "id": "tavex",
         "name": "Tavex",
-        "sell": 137709,
-        "buy": 131571,
+        "sell": 137715,
+        "buy": 131563,
         "stale": false,
         "unavailable": false
       },
@@ -75,24 +75,24 @@
       {
         "id": "gaga",
         "name": "Gaga",
-        "sell": 418938,
-        "buy": 401878,
+        "sell": 420018,
+        "buy": 403150,
         "stale": false,
         "unavailable": false
       },
       {
         "id": "zs",
         "name": "Zlatni Standard",
-        "sell": 421704,
-        "buy": 401198,
+        "sell": 423001,
+        "buy": 402426,
         "stale": false,
         "unavailable": false
       },
       {
         "id": "tavex",
         "name": "Tavex",
-        "sell": 406411,
-        "buy": 406411,
+        "sell": 406388,
+        "buy": 406388,
         "stale": false,
         "unavailable": false
       },
@@ -110,8 +110,8 @@
       {
         "id": "gaga",
         "name": "Gaga",
-        "sell": 6886,
-        "buy": 4653,
+        "sell": 6902,
+        "buy": 4671,
         "stale": false,
         "unavailable": false
       },
@@ -127,8 +127,8 @@
       {
         "id": "tavex",
         "name": "Tavex",
-        "sell": 6954,
-        "buy": 4997,
+        "sell": 6931,
+        "buy": 4978,
         "stale": false,
         "unavailable": false
       },
@@ -167,8 +167,8 @@
     }
   },
   "spot": {
-    "xau": 3638.56,
-    "xag": 42.19,
+    "xau": 3650.68,
+    "xag": 42.3,
     "eurUsd": 1.0756,
     "eurRsd": 117.8,
     "usdRsd": 109.52
@@ -187,7 +187,7 @@
       "time": "05:00"
     },
     {
-      "title": "Rolex and Gold Gifts for Trump Prompt Rebuke by Swiss Lawmakers",
+      "title": "Rolex and Gold Gifts for Trump Draw Swiss Lawmakers’ Rebuke",
       "source": "Bloomberg",
       "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNbjhyNU9KcGZ4Nmt0RXhxdnNKZUlQR2xKZHdOdFgwcEVQU2x5bVVjMlVYSDAzNTU5TjVfSGQycEpERUdieksxNEMxWHBaYTR4YzlYc05zUEhSOWRMMWRRV3lwTENDbGY0T0RNUUhPUjRtUUtkZTFDSHFpclRBcTBPdWtMcUNLQkdNTk15WEowVnJnVHVpN2dUa3hETkQ0ZHJhVlRzUnduN250eGlKVTFKRk9vZ0w?oc=5",
       "time": "13:50"
@@ -302,6 +302,11 @@
         "ts": "2026-12-16T20:00",
         "xau": 3638.56,
         "xag": 42.19
+      },
+      {
+        "ts": "2026-12-16T21:00",
+        "xau": 3650.68,
+        "xag": 42.3
       }
     ],
     "daily": [
@@ -312,8 +317,8 @@
       },
       {
         "date": "2026-12-16",
-        "xau": 3638.56,
-        "xag": 42.19
+        "xau": 3650.68,
+        "xag": 42.3
       }
     ]
   }
