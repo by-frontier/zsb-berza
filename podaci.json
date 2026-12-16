@@ -1,28 +1,28 @@
 {
-  "updated": "16.12.2026 13:40",
+  "updated": "16.12.2026 14:46",
   "dealers": {
     "ah5": [
       {
         "id": "gaga",
         "name": "Gaga",
-        "sell": 69971,
-        "buy": 64742,
+        "sell": 69538,
+        "buy": 64287,
         "stale": false,
         "unavailable": false
       },
       {
         "id": "zs",
         "name": "Zlatni Standard",
-        "sell": 70416,
-        "buy": 65419,
+        "sell": 69891,
+        "buy": 64926,
         "stale": false,
         "unavailable": false
       },
       {
         "id": "tavex",
         "name": "Tavex",
-        "sell": 70711,
-        "buy": 67187,
+        "sell": 70211,
+        "buy": 66706,
         "stale": false,
         "unavailable": false
       },
@@ -40,24 +40,24 @@
       {
         "id": "gaga",
         "name": "Gaga",
-        "sell": 135692,
-        "buy": 129483,
+        "sell": 134825,
+        "buy": 128575,
         "stale": false,
         "unavailable": false
       },
       {
         "id": "zs",
         "name": "Zlatni Standard",
-        "sell": 137593,
-        "buy": 129543,
+        "sell": 136568,
+        "buy": 128567,
         "stale": false,
         "unavailable": false
       },
       {
         "id": "tavex",
         "name": "Tavex",
-        "sell": 137801,
-        "buy": 131660,
+        "sell": 136825,
+        "buy": 130717,
         "stale": false,
         "unavailable": false
       },
@@ -75,24 +75,24 @@
       {
         "id": "gaga",
         "name": "Gaga",
-        "sell": 419683,
-        "buy": 402738,
+        "sell": 416983,
+        "buy": 399912,
         "stale": false,
         "unavailable": false
       },
       {
         "id": "zs",
         "name": "Zlatni Standard",
-        "sell": 422683,
-        "buy": 402119,
+        "sell": 419534,
+        "buy": 399089,
         "stale": false,
         "unavailable": false
       },
       {
         "id": "tavex",
         "name": "Tavex",
-        "sell": 406686,
-        "buy": 406686,
+        "sell": 403773,
+        "buy": 403773,
         "stale": false,
         "unavailable": false
       },
@@ -110,8 +110,8 @@
       {
         "id": "gaga",
         "name": "Gaga",
-        "sell": 6882,
-        "buy": 4652,
+        "sell": 6861,
+        "buy": 4629,
         "stale": false,
         "unavailable": false
       },
@@ -127,8 +127,8 @@
       {
         "id": "tavex",
         "name": "Tavex",
-        "sell": 6925,
-        "buy": 4976,
+        "sell": 6860,
+        "buy": 4929,
         "stale": false,
         "unavailable": false
       },
@@ -167,8 +167,8 @@
     }
   },
   "spot": {
-    "xau": 3660.89,
-    "xag": 42.29,
+    "xau": 3636.51,
+    "xag": 42.07,
     "eurUsd": 1.0756,
     "eurRsd": 117.8,
     "usdRsd": 109.52
@@ -267,6 +267,11 @@
         "ts": "2026-12-16T13:00",
         "xau": 3660.89,
         "xag": 42.29
+      },
+      {
+        "ts": "2026-12-16T14:00",
+        "xau": 3636.51,
+        "xag": 42.07
       }
     ],
     "daily": [
@@ -277,8 +282,8 @@
       },
       {
         "date": "2026-12-16",
-        "xau": 3660.89,
-        "xag": 42.29
+        "xau": 3636.51,
+        "xag": 42.07
       }
     ]
   }
