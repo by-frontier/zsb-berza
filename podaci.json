@@ -1,28 +1,28 @@
 {
-  "updated": "16.12.2026 14:46",
+  "updated": "16.12.2026 15:42",
   "dealers": {
     "ah5": [
       {
         "id": "gaga",
         "name": "Gaga",
-        "sell": 69538,
-        "buy": 64287,
+        "sell": 69620,
+        "buy": 64384,
         "stale": false,
         "unavailable": false
       },
       {
         "id": "zs",
         "name": "Zlatni Standard",
-        "sell": 69891,
-        "buy": 64926,
+        "sell": 69955,
+        "buy": 64993,
         "stale": false,
         "unavailable": false
       },
       {
         "id": "tavex",
         "name": "Tavex",
-        "sell": 70211,
-        "buy": 66706,
+        "sell": 70464,
+        "buy": 66950,
         "stale": false,
         "unavailable": false
       },
@@ -40,24 +40,24 @@
       {
         "id": "gaga",
         "name": "Gaga",
-        "sell": 134825,
-        "buy": 128575,
+        "sell": 134989,
+        "buy": 128768,
         "stale": false,
         "unavailable": false
       },
       {
         "id": "zs",
         "name": "Zlatni Standard",
-        "sell": 136568,
-        "buy": 128567,
+        "sell": 136693,
+        "buy": 128700,
         "stale": false,
         "unavailable": false
       },
       {
         "id": "tavex",
         "name": "Tavex",
-        "sell": 136825,
-        "buy": 130717,
+        "sell": 137319,
+        "buy": 131196,
         "stale": false,
         "unavailable": false
       },
@@ -75,24 +75,24 @@
       {
         "id": "gaga",
         "name": "Gaga",
-        "sell": 416983,
-        "buy": 399912,
+        "sell": 417496,
+        "buy": 400512,
         "stale": false,
         "unavailable": false
       },
       {
         "id": "zs",
         "name": "Zlatni Standard",
-        "sell": 419534,
-        "buy": 399089,
+        "sell": 419918,
+        "buy": 399500,
         "stale": false,
         "unavailable": false
       },
       {
         "id": "tavex",
         "name": "Tavex",
-        "sell": 403773,
-        "buy": 403773,
+        "sell": 405253,
+        "buy": 405253,
         "stale": false,
         "unavailable": false
       },
@@ -110,8 +110,8 @@
       {
         "id": "gaga",
         "name": "Gaga",
-        "sell": 6861,
-        "buy": 4629,
+        "sell": 6854,
+        "buy": 4622,
         "stale": false,
         "unavailable": false
       },
@@ -127,8 +127,8 @@
       {
         "id": "tavex",
         "name": "Tavex",
-        "sell": 6860,
-        "buy": 4929,
+        "sell": 6905,
+        "buy": 4959,
         "stale": false,
         "unavailable": false
       },
@@ -167,24 +167,24 @@
     }
   },
   "spot": {
-    "xau": 3636.51,
-    "xag": 42.07,
+    "xau": 3637.91,
+    "xag": 41.98,
     "eurUsd": 1.0756,
     "eurRsd": 117.8,
     "usdRsd": 109.52
   },
   "news": [
     {
-      "title": "Gold Steadies as Traders Weigh Lower Oil and Sticky US Inflation",
-      "source": "Bloomberg",
-      "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQLWFYWERTdVhNaUJNMk5HWkE0VjRhRjhPVjdheE5SdEJqQUtJcE5iWFJpMF9BWFpxYWhCZ0E0YXp6RllaUGZMMDhuQS1UZDJ3c0tnMlpuUnB4MXM4ekJKMURjRV81SUxHNVFJZWo4X3g0Y2tLN1NONllxR3RfeTNjRlhBSlpkZVdjN1I1bHlkWEVIVEVEY1RvRE9xSEFkd0llTjhlVkJ3a3VqTzdVT0FMT25ubmdUQQ?oc=5",
-      "time": "10:30"
-    },
-    {
       "title": "World’s Largest Gold Mine Set to Grow Even Bigger",
       "source": "Bloomberg",
       "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOS0Y0T1pyYnVnVC1QWGh6ZTAyNUh3OE1fbFp0VnFKMVdrdi1WQWdkNjF0WF9ueGhVOVhUb2Npa2xGRE1Gd2RmOUxWalV6cVV0azJnVmZucUdIYmcwS0d1UDE4TGZCRUh2a0hxVmZxQlNRWVpDYlNmbzRFT2k1MFFYUXF0YzBWN3JVcVRZRk84Q3Y1ajZrSW1uZjdBMU51RGp5RUpSSDJtNEcxQU1lWGw1ZUU5M1kxZw?oc=5",
       "time": "05:00"
+    },
+    {
+      "title": "Gold Steadies as Traders Weigh Lower Oil and Sticky US Inflation",
+      "source": "Bloomberg",
+      "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQLWFYWERTdVhNaUJNMk5HWkE0VjRhRjhPVjdheE5SdEJqQUtJcE5iWFJpMF9BWFpxYWhCZ0E0YXp6RllaUGZMMDhuQS1UZDJ3c0tnMlpuUnB4MXM4ekJKMURjRV81SUxHNVFJZWo4X3g0Y2tLN1NONllxR3RfeTNjRlhBSlpkZVdjN1I1bHlkWEVIVEVEY1RvRE9xSEFkd0llTjhlVkJ3a3VqTzdVT0FMT25ubmdUQQ?oc=5",
+      "time": "10:30"
     },
     {
       "title": "Tether’s $27 Billion Gold and Bitcoin Bets in Focus After Rout",
@@ -272,6 +272,11 @@
         "ts": "2026-12-16T14:00",
         "xau": 3636.51,
         "xag": 42.07
+      },
+      {
+        "ts": "2026-12-16T15:00",
+        "xau": 3637.91,
+        "xag": 41.98
       }
     ],
     "daily": [
@@ -282,8 +287,8 @@
       },
       {
         "date": "2026-12-16",
-        "xau": 3636.51,
-        "xag": 42.07
+        "xau": 3637.91,
+        "xag": 41.98
       }
     ]
   }
