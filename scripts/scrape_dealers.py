@@ -163,9 +163,14 @@ def fetch_gaga_all() -> dict[str, tuple[int, int]]:
                 continue
             buy_v = _to_int_rsd(m_buy.group(1))
             before_buy = chunk[:m_buy.start()]
-            sell_matches = re.findall(r"([\d.\s]+(?:,\d{2})?)\s*(?:RSD|din)", before_buy, re.I)
+            # Prefer prices before any bulk-discount column ("10+ kom", "20+ kom")
+            m_bulk = re.search(r"\b\d+\+\s*kom\b", before_buy, re.I)
+            sell_zone = before_buy[:m_bulk.start()] if m_bulk else before_buy
+            sell_matches = re.findall(r"([\d.\s]+(?:,\d{2})?)\s*(?:RSD|din)", sell_zone, re.I)
+            if not sell_matches and m_bulk:
+                sell_matches = re.findall(r"([\d.\s]+(?:,\d{2})?)\s*(?:RSD|din)", before_buy, re.I)
             sell_v = None
-            for raw_s in reversed(sell_matches):
+            for raw_s in sell_matches:
                 cand = _to_int_rsd(raw_s)
                 if cand and lo_b <= cand <= hi_b:
                     sell_v = cand
@@ -194,18 +199,22 @@ def fetch_spot_and_fx() -> dict:
     except Exception:
         pass
 
-    if "xau" not in spot or "xag" not in spot:
-        try:
-            r = requests.get("https://data-asg.goldprice.org/dbXRates/USD", headers=HEADERS, timeout=10)
-            if r.ok:
-                items = r.json().get("items") or []
-                if items:
-                    if "xau" not in spot and items[0].get("xauPrice"):
-                        spot["xau"] = round(float(items[0]["xauPrice"]), 2)
-                    if "xag" not in spot and items[0].get("xagPrice"):
-                        spot["xag"] = round(float(items[0]["xagPrice"]), 2)
-        except Exception:
-            pass
+    try:
+        r = requests.get("https://data-asg.goldprice.org/dbXRates/USD", headers=HEADERS, timeout=10)
+        if r.ok:
+            items = r.json().get("items") or []
+            if items:
+                it0 = items[0]
+                if "xau" not in spot and it0.get("xauPrice"):
+                    spot["xau"] = round(float(it0["xauPrice"]), 2)
+                if "xag" not in spot and it0.get("xagPrice"):
+                    spot["xag"] = round(float(it0["xagPrice"]), 2)
+                if it0.get("xauClose"):
+                    spot["xauPrev"] = round(float(it0["xauClose"]), 2)
+                if it0.get("xagClose"):
+                    spot["xagPrev"] = round(float(it0["xagClose"]), 2)
+    except Exception:
+        pass
 
     if "xau" not in spot:
         try:
