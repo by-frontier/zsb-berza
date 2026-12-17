@@ -1,28 +1,28 @@
 {
-  "updated": "17.12.2026 14:49",
+  "updated": "17.12.2026 15:40",
   "dealers": {
     "ah5": [
       {
         "id": "gaga",
         "name": "Gaga",
-        "sell": 70641,
-        "buy": 64971,
+        "sell": 70407,
+        "buy": 64967,
         "stale": false,
         "unavailable": false
       },
       {
         "id": "zs",
         "name": "Zlatni Standard",
-        "sell": 70888,
-        "buy": 65860,
-        "stale": true,
+        "sell": 70599,
+        "buy": 65591,
+        "stale": false,
         "unavailable": false
       },
       {
         "id": "tavex",
         "name": "Tavex",
-        "sell": 71029,
-        "buy": 67495,
+        "sell": 70910,
+        "buy": 67376,
         "stale": false,
         "unavailable": false
       },
@@ -40,24 +40,24 @@
       {
         "id": "gaga",
         "name": "Gaga",
-        "sell": 137094,
-        "buy": 129941,
+        "sell": 136728,
+        "buy": 129934,
         "stale": false,
         "unavailable": false
       },
       {
         "id": "zs",
         "name": "Zlatni Standard",
-        "sell": 138515,
-        "buy": 130415,
-        "stale": true,
+        "sell": 137951,
+        "buy": 129883,
+        "stale": false,
         "unavailable": false
       },
       {
         "id": "tavex",
         "name": "Tavex",
-        "sell": 138420,
-        "buy": 132263,
+        "sell": 138189,
+        "buy": 132031,
         "stale": false,
         "unavailable": false
       },
@@ -75,24 +75,24 @@
       {
         "id": "gaga",
         "name": "Gaga",
-        "sell": 421276,
-        "buy": 404163,
+        "sell": 421069,
+        "buy": 404140,
         "stale": false,
         "unavailable": false
       },
       {
         "id": "zs",
         "name": "Zlatni Standard",
-        "sell": 425514,
-        "buy": 404826,
-        "stale": true,
+        "sell": 423783,
+        "buy": 403174,
+        "stale": false,
         "unavailable": false
       },
       {
         "id": "tavex",
         "name": "Tavex",
-        "sell": 408550,
-        "buy": 408550,
+        "sell": 407831,
+        "buy": 407831,
         "stale": false,
         "unavailable": false
       },
@@ -110,8 +110,8 @@
       {
         "id": "gaga",
         "name": "Gaga",
-        "sell": 7003,
-        "buy": 4768,
+        "sell": 7000,
+        "buy": 4769,
         "stale": false,
         "unavailable": false
       },
@@ -127,8 +127,8 @@
       {
         "id": "tavex",
         "name": "Tavex",
-        "sell": 7110,
-        "buy": 5108,
+        "sell": 7087,
+        "buy": 5093,
         "stale": false,
         "unavailable": false
       },
@@ -167,8 +167,8 @@
     }
   },
   "spot": {
-    "xau": 3678.72,
-    "xag": 43.42,
+    "xau": 3671.55,
+    "xag": 43.23,
     "eurUsd": 1.0692,
     "eurRsd": 117.81,
     "usdRsd": 110.19
@@ -205,10 +205,10 @@
       "time": "21:39"
     },
     {
-      "title": "South African Stocks Rebound Hinges on Precious-Metals Recovery",
+      "title": "RBA Sold About 36 Tons of Gold, a Bit Under Half of Holdings",
       "source": "Bloomberg",
-      "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNek5lMnlrZ2M3YkY4VFprVTlWSFZVVFhIZTBrbDlOTHB1a3JCX2xMZWZRblZybXBXR0U4RWFVb0hyZlduUl9vX0ZrU19DempZTkpKZ0t1cjFNUHNLV1BvZFBvaEVKUlg0cEZiNThSV3YtWW5mTm5MYkdKN05XRGdYUkdFMDhvVGZ3bzdGVDNGeW1sU2JrRmptNFJfOVVySm45Q2NlQjF3QmJLNGNtUFAtcWV4VzY?oc=5",
-      "time": "05:00"
+      "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNZGw2SUFKTFNRcVV3YjlWdmdRT1hIWFB3X0ZybG1uVl9oSEd0V1hMbG1wek9ucm1RS2pTUUZXNWFXYkh5MFlhZ1NtLUdGM1c5a3RQUU4tLXc4OV9MaTd4MnBCVDlnbHRqRms0a1A0MUxoMk41Q0NLcG10NTUyUDNqOXR2ZFBqbHFpdEdTSU1PWWhIWU55eDNqNzRXWHlxZC1yb3BjTjBUd0JyaHdxeTFz?oc=5",
+      "time": "11:46"
     }
   ],
   "history": {
@@ -342,6 +342,11 @@
         "ts": "2026-12-17T14:00",
         "xau": 3678.72,
         "xag": 43.42
+      },
+      {
+        "ts": "2026-12-17T15:00",
+        "xau": 3671.55,
+        "xag": 43.23
       }
     ],
     "daily": [
@@ -357,8 +362,8 @@
       },
       {
         "date": "2026-12-17",
-        "xau": 3678.72,
-        "xag": 43.42
+        "xau": 3671.55,
+        "xag": 43.23
       }
     ]
   }
