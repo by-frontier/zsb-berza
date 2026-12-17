@@ -1,12 +1,12 @@
 {
-  "updated": "17.12.2026 13:36",
+  "updated": "17.12.2026 14:49",
   "dealers": {
     "ah5": [
       {
         "id": "gaga",
         "name": "Gaga",
-        "sell": 70816,
-        "buy": 65196,
+        "sell": 70641,
+        "buy": 64971,
         "stale": false,
         "unavailable": false
       },
@@ -15,14 +15,14 @@
         "name": "Zlatni Standard",
         "sell": 70888,
         "buy": 65860,
-        "stale": false,
+        "stale": true,
         "unavailable": false
       },
       {
         "id": "tavex",
         "name": "Tavex",
-        "sell": 71124,
-        "buy": 67581,
+        "sell": 71029,
+        "buy": 67495,
         "stale": false,
         "unavailable": false
       },
@@ -40,8 +40,8 @@
       {
         "id": "gaga",
         "name": "Gaga",
-        "sell": 137446,
-        "buy": 130392,
+        "sell": 137094,
+        "buy": 129941,
         "stale": false,
         "unavailable": false
       },
@@ -50,14 +50,14 @@
         "name": "Zlatni Standard",
         "sell": 138515,
         "buy": 130415,
-        "stale": false,
+        "stale": true,
         "unavailable": false
       },
       {
         "id": "tavex",
         "name": "Tavex",
-        "sell": 138605,
-        "buy": 132432,
+        "sell": 138420,
+        "buy": 132263,
         "stale": false,
         "unavailable": false
       },
@@ -75,8 +75,8 @@
       {
         "id": "gaga",
         "name": "Gaga",
-        "sell": 422371,
-        "buy": 405565,
+        "sell": 421276,
+        "buy": 404163,
         "stale": false,
         "unavailable": false
       },
@@ -85,14 +85,14 @@
         "name": "Zlatni Standard",
         "sell": 425514,
         "buy": 404826,
-        "stale": false,
+        "stale": true,
         "unavailable": false
       },
       {
         "id": "tavex",
         "name": "Tavex",
-        "sell": 409733,
-        "buy": 409733,
+        "sell": 408550,
+        "buy": 408550,
         "stale": false,
         "unavailable": false
       },
@@ -110,8 +110,8 @@
       {
         "id": "gaga",
         "name": "Gaga",
-        "sell": 7015,
-        "buy": 4786,
+        "sell": 7003,
+        "buy": 4768,
         "stale": false,
         "unavailable": false
       },
@@ -127,8 +127,8 @@
       {
         "id": "tavex",
         "name": "Tavex",
-        "sell": 7128,
-        "buy": 5124,
+        "sell": 7110,
+        "buy": 5108,
         "stale": false,
         "unavailable": false
       },
@@ -167,8 +167,8 @@
     }
   },
   "spot": {
-    "xau": 3685.5,
-    "xag": 43.5,
+    "xau": 3678.72,
+    "xag": 43.42,
     "eurUsd": 1.0692,
     "eurRsd": 117.81,
     "usdRsd": 110.19
@@ -205,10 +205,10 @@
       "time": "21:39"
     },
     {
-      "title": "It’s Never Mattered More That Gold Can’t Be Hacked",
+      "title": "South African Stocks Rebound Hinges on Precious-Metals Recovery",
       "source": "Bloomberg",
-      "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOSnhEMUFEejVWa3FvWjgzdGpDcG1HZWxJeGFzZmtvTTNONU1kNlNHMjBkVG5lTFBWa09aUTVMZmtLN3VldDd2aWo4TVl6aF9JeGlWU3g1XzZLaVZMQ2RDZ05mSHB3VDZzdlNjZnZjNnd5RjUzVUtzMVEzOHVhZmZOQmRSUjZXVXNCWDJzZG1EUU5JUXplbGZtUXlaNHpGcTNzWUFz?oc=5",
-      "time": "13:42"
+      "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNek5lMnlrZ2M3YkY4VFprVTlWSFZVVFhIZTBrbDlOTHB1a3JCX2xMZWZRblZybXBXR0U4RWFVb0hyZlduUl9vX0ZrU19DempZTkpKZ0t1cjFNUHNLV1BvZFBvaEVKUlg0cEZiNThSV3YtWW5mTm5MYkdKN05XRGdYUkdFMDhvVGZ3bzdGVDNGeW1sU2JrRmptNFJfOVVySm45Q2NlQjF3QmJLNGNtUFAtcWV4VzY?oc=5",
+      "time": "05:00"
     }
   ],
   "history": {
@@ -337,6 +337,11 @@
         "ts": "2026-12-17T13:00",
         "xau": 3685.5,
         "xag": 43.5
+      },
+      {
+        "ts": "2026-12-17T14:00",
+        "xau": 3678.72,
+        "xag": 43.42
       }
     ],
     "daily": [
@@ -352,8 +357,8 @@
       },
       {
         "date": "2026-12-17",
-        "xau": 3685.5,
-        "xag": 43.5
+        "xau": 3678.72,
+        "xag": 43.42
       }
     ]
   }
