@@ -1,28 +1,28 @@
 {
-  "updated": "17.12.2026 12:28",
+  "updated": "17.12.2026 13:36",
   "dealers": {
     "ah5": [
       {
         "id": "gaga",
         "name": "Gaga",
-        "sell": 70445,
-        "buy": 65001,
+        "sell": 70816,
+        "buy": 65196,
         "stale": false,
         "unavailable": false
       },
       {
         "id": "zs",
         "name": "Zlatni Standard",
-        "sell": 70703,
-        "buy": 65689,
-        "stale": true,
+        "sell": 70888,
+        "buy": 65860,
+        "stale": false,
         "unavailable": false
       },
       {
         "id": "tavex",
         "name": "Tavex",
-        "sell": 70992,
-        "buy": 67466,
+        "sell": 71124,
+        "buy": 67581,
         "stale": false,
         "unavailable": false
       },
@@ -40,24 +40,24 @@
       {
         "id": "gaga",
         "name": "Gaga",
-        "sell": 136840,
-        "buy": 130002,
+        "sell": 137446,
+        "buy": 130392,
         "stale": false,
         "unavailable": false
       },
       {
         "id": "zs",
         "name": "Zlatni Standard",
-        "sell": 138154,
-        "buy": 130077,
-        "stale": true,
+        "sell": 138515,
+        "buy": 130415,
+        "stale": false,
         "unavailable": false
       },
       {
         "id": "tavex",
         "name": "Tavex",
-        "sell": 138348,
-        "buy": 132206,
+        "sell": 138605,
+        "buy": 132432,
         "stale": false,
         "unavailable": false
       },
@@ -75,24 +75,24 @@
       {
         "id": "gaga",
         "name": "Gaga",
-        "sell": 421385,
-        "buy": 404352,
+        "sell": 422371,
+        "buy": 405565,
         "stale": false,
         "unavailable": false
       },
       {
         "id": "zs",
         "name": "Zlatni Standard",
-        "sell": 424405,
-        "buy": 403774,
-        "stale": true,
+        "sell": 425514,
+        "buy": 404826,
+        "stale": false,
         "unavailable": false
       },
       {
         "id": "tavex",
         "name": "Tavex",
-        "sell": 408374,
-        "buy": 408374,
+        "sell": 409733,
+        "buy": 409733,
         "stale": false,
         "unavailable": false
       },
@@ -110,8 +110,8 @@
       {
         "id": "gaga",
         "name": "Gaga",
-        "sell": 6980,
-        "buy": 4742,
+        "sell": 7015,
+        "buy": 4786,
         "stale": false,
         "unavailable": false
       },
@@ -127,8 +127,8 @@
       {
         "id": "tavex",
         "name": "Tavex",
-        "sell": 7074,
-        "buy": 5084,
+        "sell": 7128,
+        "buy": 5124,
         "stale": false,
         "unavailable": false
       },
@@ -167,8 +167,8 @@
     }
   },
   "spot": {
-    "xau": 3673.91,
-    "xag": 43.12,
+    "xau": 3685.5,
+    "xag": 43.5,
     "eurUsd": 1.0692,
     "eurRsd": 117.81,
     "usdRsd": 110.19
@@ -205,10 +205,10 @@
       "time": "21:39"
     },
     {
-      "title": "RBA Sold About 36 Tons of Gold, a Bit Under Half of Holdings",
+      "title": "It’s Never Mattered More That Gold Can’t Be Hacked",
       "source": "Bloomberg",
-      "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNZGw2SUFKTFNRcVV3YjlWdmdRT1hIWFB3X0ZybG1uVl9oSEd0V1hMbG1wek9ucm1RS2pTUUZXNWFXYkh5MFlhZ1NtLUdGM1c5a3RQUU4tLXc4OV9MaTd4MnBCVDlnbHRqRms0a1A0MUxoMk41Q0NLcG10NTUyUDNqOXR2ZFBqbHFpdEdTSU1PWWhIWU55eDNqNzRXWHlxZC1yb3BjTjBUd0JyaHdxeTFz?oc=5",
-      "time": "11:46"
+      "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOSnhEMUFEejVWa3FvWjgzdGpDcG1HZWxJeGFzZmtvTTNONU1kNlNHMjBkVG5lTFBWa09aUTVMZmtLN3VldDd2aWo4TVl6aF9JeGlWU3g1XzZLaVZMQ2RDZ05mSHB3VDZzdlNjZnZjNnd5RjUzVUtzMVEzOHVhZmZOQmRSUjZXVXNCWDJzZG1EUU5JUXplbGZtUXlaNHpGcTNzWUFz?oc=5",
+      "time": "13:42"
     }
   ],
   "history": {
@@ -332,6 +332,11 @@
         "ts": "2026-12-17T12:00",
         "xau": 3673.91,
         "xag": 43.12
+      },
+      {
+        "ts": "2026-12-17T13:00",
+        "xau": 3685.5,
+        "xag": 43.5
       }
     ],
     "daily": [
@@ -347,8 +352,8 @@
       },
       {
         "date": "2026-12-17",
-        "xau": 3673.91,
-        "xag": 43.12
+        "xau": 3685.5,
+        "xag": 43.5
       }
     ]
   }
