@@ -1,28 +1,28 @@
 {
-  "updated": "17.12.2026 18:26",
+  "updated": "17.12.2026 19:29",
   "dealers": {
     "ah5": [
       {
         "id": "gaga",
         "name": "Gaga",
-        "sell": 70697,
-        "buy": 65263,
+        "sell": 71149,
+        "buy": 65674,
         "stale": false,
         "unavailable": false
       },
       {
         "id": "zs",
         "name": "Zlatni Standard",
-        "sell": 70939,
-        "buy": 65908,
+        "sell": 71431,
+        "buy": 66365,
         "stale": false,
         "unavailable": false
       },
       {
         "id": "tavex",
         "name": "Tavex",
-        "sell": 71203,
-        "buy": 67653,
+        "sell": 71757,
+        "buy": 68182,
         "stale": false,
         "unavailable": false
       },
@@ -40,24 +40,24 @@
       {
         "id": "gaga",
         "name": "Gaga",
-        "sell": 137307,
-        "buy": 130526,
+        "sell": 138211,
+        "buy": 131348,
         "stale": false,
         "unavailable": false
       },
       {
         "id": "zs",
         "name": "Zlatni Standard",
-        "sell": 138615,
-        "buy": 130512,
+        "sell": 139577,
+        "buy": 131417,
         "stale": false,
         "unavailable": false
       },
       {
         "id": "tavex",
         "name": "Tavex",
-        "sell": 138759,
-        "buy": 132573,
+        "sell": 139838,
+        "buy": 133610,
         "stale": false,
         "unavailable": false
       },
@@ -75,24 +75,24 @@
       {
         "id": "gaga",
         "name": "Gaga",
-        "sell": 422871,
-        "buy": 405983,
+        "sell": 425684,
+        "buy": 408538,
         "stale": false,
         "unavailable": false
       },
       {
         "id": "zs",
         "name": "Zlatni Standard",
-        "sell": 425824,
-        "buy": 405125,
+        "sell": 428778,
+        "buy": 407934,
         "stale": false,
         "unavailable": false
       },
       {
         "id": "tavex",
         "name": "Tavex",
-        "sell": 409506,
-        "buy": 409506,
+        "sell": 412711,
+        "buy": 412711,
         "stale": false,
         "unavailable": false
       },
@@ -110,8 +110,8 @@
       {
         "id": "gaga",
         "name": "Gaga",
-        "sell": 6991,
-        "buy": 4763,
+        "sell": 7019,
+        "buy": 4792,
         "stale": false,
         "unavailable": false
       },
@@ -127,8 +127,8 @@
       {
         "id": "tavex",
         "name": "Tavex",
-        "sell": 7070,
-        "buy": 5077,
+        "sell": 7145,
+        "buy": 5134,
         "stale": false,
         "unavailable": false
       },
@@ -167,8 +167,8 @@
     }
   },
   "spot": {
-    "xau": 3688.65,
-    "xag": 43.32,
+    "xau": 3716.93,
+    "xag": 43.58,
     "eurUsd": 1.0692,
     "eurRsd": 117.81,
     "usdRsd": 110.19
@@ -181,16 +181,16 @@
       "time": "17:36"
     },
     {
-      "title": "Gold Edges Higher on Dip-Buying After Falling on Dollar Strength",
-      "source": "Bloomberg",
-      "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPdzZzR0tpS0JSSkk0cmpDR3Qwc0lFS09IWENhS2FNLUxvVzhiRXo2WDhvdU9sRVZQbjNXZ2lTYTlXRnNsenBxWTIxTm5rMFNYcFRVbjA2eFVjdmsxRzdrdDVnb3VUX0ZaMUQ4SGtYQ0lsNThZT3JDeS13bWxOZElSbFIwNnBhRmRJdUowbzkzcV8xS0hod2hiS0NHWmVwdklUMk9IQ21yVy1JR29ZYkZza3JSNUlBUQ?oc=5",
-      "time": "10:09"
-    },
-    {
       "title": "World’s Largest Gold Mine Set to Grow Even Bigger",
       "source": "Bloomberg",
       "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOS0Y0T1pyYnVnVC1QWGh6ZTAyNUh3OE1fbFp0VnFKMVdrdi1WQWdkNjF0WF9ueGhVOVhUb2Npa2xGRE1Gd2RmOUxWalV6cVV0azJnVmZucUdIYmcwS0d1UDE4TGZCRUh2a0hxVmZxQlNRWVpDYlNmbzRFT2k1MFFYUXF0YzBWN3JVcVRZRk84Q3Y1ajZrSW1uZjdBMU51RGp5RUpSSDJtNEcxQU1lWGw1ZUU5M1kxZw?oc=5",
       "time": "05:00"
+    },
+    {
+      "title": "Gold Edges Higher on Dip-Buying After Falling on Dollar Strength",
+      "source": "Bloomberg",
+      "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPdzZzR0tpS0JSSkk0cmpDR3Qwc0lFS09IWENhS2FNLUxvVzhiRXo2WDhvdU9sRVZQbjNXZ2lTYTlXRnNsenBxWTIxTm5rMFNYcFRVbjA2eFVjdmsxRzdrdDVnb3VUX0ZaMUQ4SGtYQ0lsNThZT3JDeS13bWxOZElSbFIwNnBhRmRJdUowbzkzcV8xS0hod2hiS0NHWmVwdklUMk9IQ21yVy1JR29ZYkZza3JSNUlBUQ?oc=5",
+      "time": "10:09"
     },
     {
       "title": "Rolex and Gold Gifts for Trump Draw Swiss Lawmakers’ Rebuke",
@@ -362,6 +362,11 @@
         "ts": "2026-12-17T18:00",
         "xau": 3688.65,
         "xag": 43.32
+      },
+      {
+        "ts": "2026-12-17T19:00",
+        "xau": 3716.93,
+        "xag": 43.58
       }
     ],
     "daily": [
@@ -377,8 +382,8 @@
       },
       {
         "date": "2026-12-17",
-        "xau": 3688.65,
-        "xag": 43.32
+        "xau": 3716.93,
+        "xag": 43.58
       }
     ]
   }
