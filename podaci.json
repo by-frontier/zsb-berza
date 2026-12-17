@@ -1,28 +1,28 @@
 {
-  "updated": "17.12.2026 08:50",
+  "updated": "17.12.2026 09:42",
   "dealers": {
     "ah5": [
       {
         "id": "gaga",
         "name": "Gaga",
-        "sell": 70496,
-        "buy": 65256,
+        "sell": 70789,
+        "buy": 65038,
         "stale": false,
         "unavailable": false
       },
       {
         "id": "zs",
         "name": "Zlatni Standard",
-        "sell": 70469,
-        "buy": 65469,
-        "stale": true,
+        "sell": 70702,
+        "buy": 65688,
+        "stale": false,
         "unavailable": false
       },
       {
         "id": "tavex",
         "name": "Tavex",
-        "sell": 71349,
-        "buy": 67793,
+        "sell": 71029,
+        "buy": 67499,
         "stale": false,
         "unavailable": false
       },
@@ -40,24 +40,24 @@
       {
         "id": "gaga",
         "name": "Gaga",
-        "sell": 136742,
-        "buy": 130511,
+        "sell": 137126,
+        "buy": 130076,
         "stale": false,
         "unavailable": false
       },
       {
         "id": "zs",
         "name": "Zlatni Standard",
-        "sell": 137696,
-        "buy": 129642,
-        "stale": true,
+        "sell": 138152,
+        "buy": 130075,
+        "stale": false,
         "unavailable": false
       },
       {
         "id": "tavex",
         "name": "Tavex",
-        "sell": 139043,
-        "buy": 132847,
+        "sell": 138420,
+        "buy": 132272,
         "stale": false,
         "unavailable": false
       },
@@ -75,24 +75,24 @@
       {
         "id": "gaga",
         "name": "Gaga",
-        "sell": 422947,
-        "buy": 405936,
+        "sell": 421654,
+        "buy": 404581,
         "stale": false,
         "unavailable": false
       },
       {
         "id": "zs",
         "name": "Zlatni Standard",
-        "sell": 423001,
-        "buy": 402426,
-        "stale": true,
+        "sell": 424400,
+        "buy": 403770,
+        "stale": false,
         "unavailable": false
       },
       {
         "id": "tavex",
         "name": "Tavex",
-        "sell": 410352,
-        "buy": 410352,
+        "sell": 408576,
+        "buy": 408576,
         "stale": false,
         "unavailable": false
       },
@@ -110,8 +110,8 @@
       {
         "id": "gaga",
         "name": "Gaga",
-        "sell": 6990,
-        "buy": 4757,
+        "sell": 6978,
+        "buy": 4745,
         "stale": false,
         "unavailable": false
       },
@@ -127,8 +127,8 @@
       {
         "id": "tavex",
         "name": "Tavex",
-        "sell": 7102,
-        "buy": 5102,
+        "sell": 7060,
+        "buy": 5074,
         "stale": false,
         "unavailable": false
       },
@@ -167,24 +167,24 @@
     }
   },
   "spot": {
-    "xau": 3682.72,
-    "xag": 43.26,
+    "xau": 3672.14,
+    "xag": 43.13,
     "eurUsd": 1.0692,
     "eurRsd": 117.81,
     "usdRsd": 110.19
   },
   "news": [
     {
-      "title": "Gold Edges Higher on Dip-Buying After Falling on Dollar Strength",
-      "source": "Bloomberg",
-      "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPdzZzR0tpS0JSSkk0cmpDR3Qwc0lFS09IWENhS2FNLUxvVzhiRXo2WDhvdU9sRVZQbjNXZ2lTYTlXRnNsenBxWTIxTm5rMFNYcFRVbjA2eFVjdmsxRzdrdDVnb3VUX0ZaMUQ4SGtYQ0lsNThZT3JDeS13bWxOZElSbFIwNnBhRmRJdUowbzkzcV8xS0hod2hiS0NHWmVwdklUMk9IQ21yVy1JR29ZYkZza3JSNUlBUQ?oc=5",
-      "time": "05:16"
-    },
-    {
       "title": "‘Give Back the Gold!’ Milei Under Pressure After Argentina Sends Bars to UK",
       "source": "Bloomberg",
       "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPQ1hRTXlLTjQzSC1uM25ITTIzWHhHWjdodWNmbk5aUzk2ZTRPRHFXV3RBczdaamlJQlczU1RRX0o2LThGd0dUa2FtNHBCMU9HaWJEWmY0NnV1SGxrQUEyY3VnbHNlRXBnZm5fcnR6LVVNTHF3YkExVW9aWFNoM1dPN1JNdG1QUGlQcXhpREF1V1k3WktfTEMwZDcwTjhaNS0yaXppY0Z1WDAyR29PaGhYR3hyUQ?oc=5",
       "time": "17:36"
+    },
+    {
+      "title": "Gold Edges Higher on Dip-Buying After Falling on Dollar Strength",
+      "source": "Bloomberg",
+      "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPdzZzR0tpS0JSSkk0cmpDR3Qwc0lFS09IWENhS2FNLUxvVzhiRXo2WDhvdU9sRVZQbjNXZ2lTYTlXRnNsenBxWTIxTm5rMFNYcFRVbjA2eFVjdmsxRzdrdDVnb3VUX0ZaMUQ4SGtYQ0lsNThZT3JDeS13bWxOZElSbFIwNnBhRmRJdUowbzkzcV8xS0hod2hiS0NHWmVwdklUMk9IQ21yVy1JR29ZYkZza3JSNUlBUQ?oc=5",
+      "time": "05:16"
     },
     {
       "title": "World’s Largest Gold Mine Set to Grow Even Bigger",
@@ -312,6 +312,11 @@
         "ts": "2026-12-17T08:00",
         "xau": 3682.72,
         "xag": 43.26
+      },
+      {
+        "ts": "2026-12-17T09:00",
+        "xau": 3672.14,
+        "xag": 43.13
       }
     ],
     "daily": [
@@ -327,8 +332,8 @@
       },
       {
         "date": "2026-12-17",
-        "xau": 3682.72,
-        "xag": 43.26
+        "xau": 3672.14,
+        "xag": 43.13
       }
     ]
   }
