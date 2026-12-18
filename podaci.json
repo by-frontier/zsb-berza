@@ -1,12 +1,12 @@
 {
-  "updated": "18.12.2026 11:34",
+  "updated": "18.12.2026 12:29",
   "dealers": {
     "ah5": [
       {
         "id": "gaga",
         "name": "Gaga",
-        "sell": 69847,
-        "buy": 64406,
+        "sell": 69986,
+        "buy": 64544,
         "stale": false,
         "unavailable": false
       },
@@ -15,14 +15,14 @@
         "name": "Zlatni Standard",
         "sell": 69971,
         "buy": 65008,
-        "stale": false,
+        "stale": true,
         "unavailable": false
       },
       {
         "id": "tavex",
         "name": "Tavex",
-        "sell": 70305,
-        "buy": 66811,
+        "sell": 70405,
+        "buy": 66904,
         "stale": false,
         "unavailable": false
       },
@@ -40,8 +40,8 @@
       {
         "id": "gaga",
         "name": "Gaga",
-        "sell": 135608,
-        "buy": 128811,
+        "sell": 135886,
+        "buy": 129088,
         "stale": false,
         "unavailable": false
       },
@@ -50,14 +50,14 @@
         "name": "Zlatni Standard",
         "sell": 136724,
         "buy": 128730,
-        "stale": false,
+        "stale": true,
         "unavailable": false
       },
       {
         "id": "tavex",
         "name": "Tavex",
-        "sell": 130923,
-        "buy": 130923,
+        "sell": 131106,
+        "buy": 131106,
         "stale": false,
         "unavailable": false
       },
@@ -75,8 +75,8 @@
       {
         "id": "gaga",
         "name": "Gaga",
-        "sell": 417585,
-        "buy": 400648,
+        "sell": 418449,
+        "buy": 401507,
         "stale": false,
         "unavailable": false
       },
@@ -85,14 +85,14 @@
         "name": "Zlatni Standard",
         "sell": 420013,
         "buy": 399593,
-        "stale": false,
+        "stale": true,
         "unavailable": false
       },
       {
         "id": "tavex",
         "name": "Tavex",
-        "sell": 404409,
-        "buy": 404409,
+        "sell": 404975,
+        "buy": 404975,
         "stale": false,
         "unavailable": false
       },
@@ -110,8 +110,8 @@
       {
         "id": "gaga",
         "name": "Gaga",
-        "sell": 6903,
-        "buy": 4674,
+        "sell": 6915,
+        "buy": 4685,
         "stale": false,
         "unavailable": false
       },
@@ -127,8 +127,8 @@
       {
         "id": "tavex",
         "name": "Tavex",
-        "sell": 6947,
-        "buy": 4993,
+        "sell": 6962,
+        "buy": 5003,
         "stale": false,
         "unavailable": false
       },
@@ -167,8 +167,8 @@
     }
   },
   "spot": {
-    "xau": 3645.56,
-    "xag": 42.55,
+    "xau": 3651.33,
+    "xag": 42.63,
     "eurUsd": 1.0714,
     "eurRsd": 117.79,
     "usdRsd": 109.94
@@ -178,7 +178,7 @@
       "title": "Gold Holds Gain as Dollar Softens and Risk Appetite Returns",
       "source": "Bloomberg",
       "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNYVFucEhDZm9MUGxLcGkta3lncmZSSXRBdlRVNjlXMUNoeG1NYmdMZWJzUFJPQTY0NXl1Z2ZZZDdzSjh3dFM3QmVxTklhaGpNNC0zVlhFLTZSczRWMUZ5bnBGbGdqR3NvckxCSTFQV2doZnhPWGxadFRkbVRfSmVOQS1rYjJwVGVRVkJpMWtCZDNhLU5kblNWWlBwOWVhSnAwcF9Rc296QzRQLXQwak1V?oc=5",
-      "time": "06:09"
+      "time": "09:51"
     },
     {
       "title": "‘Give Back the Gold!’ Milei Under Pressure After Argentina Sends Bars to UK",
@@ -397,6 +397,11 @@
         "ts": "2026-12-18T11:00",
         "xau": 3645.56,
         "xag": 42.55
+      },
+      {
+        "ts": "2026-12-18T12:00",
+        "xau": 3651.33,
+        "xag": 42.63
       }
     ],
     "daily": [
@@ -417,8 +422,8 @@
       },
       {
         "date": "2026-12-18",
-        "xau": 3645.56,
-        "xag": 42.55
+        "xau": 3651.33,
+        "xag": 42.63
       }
     ]
   }
