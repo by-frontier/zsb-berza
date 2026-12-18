@@ -1,28 +1,28 @@
 {
-  "updated": "18.12.2026 20:37",
+  "updated": "18.12.2026 21:27",
   "dealers": {
     "ah5": [
       {
         "id": "gaga",
         "name": "Gaga",
-        "sell": 70173,
-        "buy": 64742,
+        "sell": 70193,
+        "buy": 64758,
         "stale": false,
         "unavailable": false
       },
       {
         "id": "zs",
         "name": "Zlatni Standard",
-        "sell": 70380,
-        "buy": 65388,
+        "sell": 70400,
+        "buy": 65408,
         "stale": false,
         "unavailable": false
       },
       {
         "id": "tavex",
         "name": "Tavex",
-        "sell": 70879,
-        "buy": 67149,
+        "sell": 70914,
+        "buy": 67186,
         "stale": false,
         "unavailable": false
       },
@@ -40,24 +40,24 @@
       {
         "id": "gaga",
         "name": "Gaga",
-        "sell": 136258,
-        "buy": 129483,
+        "sell": 136298,
+        "buy": 129515,
         "stale": false,
         "unavailable": false
       },
       {
         "id": "zs",
         "name": "Zlatni Standard",
-        "sell": 137522,
-        "buy": 129481,
+        "sell": 137559,
+        "buy": 129519,
         "stale": false,
         "unavailable": false
       },
       {
         "id": "tavex",
         "name": "Tavex",
-        "sell": 138127,
-        "buy": 131586,
+        "sell": 138195,
+        "buy": 131658,
         "stale": false,
         "unavailable": false
       },
@@ -75,24 +75,24 @@
       {
         "id": "gaga",
         "name": "Gaga",
-        "sell": 419609,
-        "buy": 402738,
+        "sell": 419733,
+        "buy": 402838,
         "stale": false,
         "unavailable": false
       },
       {
         "id": "zs",
         "name": "Zlatni Standard",
-        "sell": 422464,
-        "buy": 401925,
+        "sell": 422579,
+        "buy": 402043,
         "stale": false,
         "unavailable": false
       },
       {
         "id": "tavex",
         "name": "Tavex",
-        "sell": 406457,
-        "buy": 406457,
+        "sell": 406681,
+        "buy": 406681,
         "stale": false,
         "unavailable": false
       },
@@ -110,8 +110,8 @@
       {
         "id": "gaga",
         "name": "Gaga",
-        "sell": 6947,
-        "buy": 4718,
+        "sell": 6951,
+        "buy": 4721,
         "stale": false,
         "unavailable": false
       },
@@ -127,8 +127,8 @@
       {
         "id": "tavex",
         "name": "Tavex",
-        "sell": 7016,
-        "buy": 5042,
+        "sell": 7027,
+        "buy": 5050,
         "stale": false,
         "unavailable": false
       },
@@ -167,18 +167,18 @@
     }
   },
   "spot": {
-    "xau": 3653.14,
-    "xag": 42.8,
+    "xau": 3653.9,
+    "xag": 42.83,
     "eurUsd": 1.0714,
     "eurRsd": 117.79,
     "usdRsd": 109.94
   },
   "news": [
     {
-      "title": "‘Give Back the Gold!’ Milei Under Pressure After Argentina Sends Bars to UK",
+      "title": "World’s Largest Gold Mine Set to Grow Even Bigger",
       "source": "Bloomberg",
-      "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPQ1hRTXlLTjQzSC1uM25ITTIzWHhHWjdodWNmbk5aUzk2ZTRPRHFXV3RBczdaamlJQlczU1RRX0o2LThGd0dUa2FtNHBCMU9HaWJEWmY0NnV1SGxrQUEyY3VnbHNlRXBnZm5fcnR6LVVNTHF3YkExVW9aWFNoM1dPN1JNdG1QUGlQcXhpREF1V1k3WktfTEMwZDcwTjhaNS0yaXppY0Z1WDAyR29PaGhYR3hyUQ?oc=5",
-      "time": "17:36"
+      "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOS0Y0T1pyYnVnVC1QWGh6ZTAyNUh3OE1fbFp0VnFKMVdrdi1WQWdkNjF0WF9ueGhVOVhUb2Npa2xGRE1Gd2RmOUxWalV6cVV0azJnVmZucUdIYmcwS0d1UDE4TGZCRUh2a0hxVmZxQlNRWVpDYlNmbzRFT2k1MFFYUXF0YzBWN3JVcVRZRk84Q3Y1ajZrSW1uZjdBMU51RGp5RUpSSDJtNEcxQU1lWGw1ZUU5M1kxZw?oc=5",
+      "time": "05:00"
     },
     {
       "title": "Gold Holds Gain as Dollar Softens and Risk Appetite Returns",
@@ -187,10 +187,10 @@
       "time": "16:29"
     },
     {
-      "title": "World’s Largest Gold Mine Set to Grow Even Bigger",
+      "title": "‘Give Back the Gold!’ Milei Under Pressure After Argentina Sends Bars to UK",
       "source": "Bloomberg",
-      "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOS0Y0T1pyYnVnVC1QWGh6ZTAyNUh3OE1fbFp0VnFKMVdrdi1WQWdkNjF0WF9ueGhVOVhUb2Npa2xGRE1Gd2RmOUxWalV6cVV0azJnVmZucUdIYmcwS0d1UDE4TGZCRUh2a0hxVmZxQlNRWVpDYlNmbzRFT2k1MFFYUXF0YzBWN3JVcVRZRk84Q3Y1ajZrSW1uZjdBMU51RGp5RUpSSDJtNEcxQU1lWGw1ZUU5M1kxZw?oc=5",
-      "time": "05:00"
+      "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPQ1hRTXlLTjQzSC1uM25ITTIzWHhHWjdodWNmbk5aUzk2ZTRPRHFXV3RBczdaamlJQlczU1RRX0o2LThGd0dUa2FtNHBCMU9HaWJEWmY0NnV1SGxrQUEyY3VnbHNlRXBnZm5fcnR6LVVNTHF3YkExVW9aWFNoM1dPN1JNdG1QUGlQcXhpREF1V1k3WktfTEMwZDcwTjhaNS0yaXppY0Z1WDAyR29PaGhYR3hyUQ?oc=5",
+      "time": "17:36"
     },
     {
       "title": "Gold Edges Higher on Dip-Buying After Falling on Dollar Strength",
@@ -442,6 +442,11 @@
         "ts": "2026-12-18T20:00",
         "xau": 3653.14,
         "xag": 42.8
+      },
+      {
+        "ts": "2026-12-18T21:00",
+        "xau": 3653.9,
+        "xag": 42.83
       }
     ],
     "daily": [
@@ -462,8 +467,8 @@
       },
       {
         "date": "2026-12-18",
-        "xau": 3653.14,
-        "xag": 42.8
+        "xau": 3653.9,
+        "xag": 42.83
       }
     ]
   }
