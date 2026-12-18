@@ -1,28 +1,28 @@
 {
-  "updated": "17.12.2026 21:29",
+  "updated": "18.12.2026 08:52",
   "dealers": {
     "ah5": [
       {
         "id": "gaga",
         "name": "Gaga",
-        "sell": 70920,
-        "buy": 65478,
+        "sell": 70282,
+        "buy": 64832,
         "stale": false,
         "unavailable": false
       },
       {
         "id": "zs",
         "name": "Zlatni Standard",
-        "sell": 71201,
-        "buy": 66153,
+        "sell": 70509,
+        "buy": 65508,
         "stale": false,
         "unavailable": false
       },
       {
         "id": "tavex",
         "name": "Tavex",
-        "sell": 71514,
-        "buy": 67954,
+        "sell": 70782,
+        "buy": 67265,
         "stale": false,
         "unavailable": false
       },
@@ -40,24 +40,24 @@
       {
         "id": "gaga",
         "name": "Gaga",
-        "sell": 137754,
-        "buy": 130956,
+        "sell": 136478,
+        "buy": 129663,
         "stale": false,
         "unavailable": false
       },
       {
         "id": "zs",
         "name": "Zlatni Standard",
-        "sell": 139126,
-        "buy": 130995,
+        "sell": 137775,
+        "buy": 129719,
         "stale": false,
         "unavailable": false
       },
       {
         "id": "tavex",
         "name": "Tavex",
-        "sell": 139365,
-        "buy": 133163,
+        "sell": 137938,
+        "buy": 131812,
         "stale": false,
         "unavailable": false
       },
@@ -75,24 +75,24 @@
       {
         "id": "gaga",
         "name": "Gaga",
-        "sell": 424261,
-        "buy": 407319,
+        "sell": 420293,
+        "buy": 403298,
         "stale": false,
         "unavailable": false
       },
       {
         "id": "zs",
         "name": "Zlatni Standard",
-        "sell": 427393,
-        "buy": 406626,
+        "sell": 423243,
+        "buy": 402663,
         "stale": false,
         "unavailable": false
       },
       {
         "id": "tavex",
         "name": "Tavex",
-        "sell": 411330,
-        "buy": 411330,
+        "sell": 407155,
+        "buy": 407155,
         "stale": false,
         "unavailable": false
       },
@@ -110,8 +110,8 @@
       {
         "id": "gaga",
         "name": "Gaga",
-        "sell": 7018,
-        "buy": 4788,
+        "sell": 6922,
+        "buy": 4690,
         "stale": false,
         "unavailable": false
       },
@@ -127,8 +127,8 @@
       {
         "id": "tavex",
         "name": "Tavex",
-        "sell": 7139,
-        "buy": 5130,
+        "sell": 6980,
+        "buy": 5013,
         "stale": false,
         "unavailable": false
       },
@@ -167,13 +167,19 @@
     }
   },
   "spot": {
-    "xau": 3710.63,
-    "xag": 43.59,
-    "eurUsd": 1.0692,
-    "eurRsd": 117.81,
-    "usdRsd": 110.19
+    "xau": 3670.43,
+    "xag": 42.68,
+    "eurUsd": 1.0714,
+    "eurRsd": 117.79,
+    "usdRsd": 109.94
   },
   "news": [
+    {
+      "title": "Gold Holds Gain as Dollar Softens and Risk Appetite Returns",
+      "source": "Bloomberg",
+      "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNYVFucEhDZm9MUGxLcGkta3lncmZSSXRBdlRVNjlXMUNoeG1NYmdMZWJzUFJPQTY0NXl1Z2ZZZDdzSjh3dFM3QmVxTklhaGpNNC0zVlhFLTZSczRWMUZ5bnBGbGdqR3NvckxCSTFQV2doZnhPWGxadFRkbVRfSmVOQS1rYjJwVGVRVkJpMWtCZDNhLU5kblNWWlBwOWVhSnAwcF9Rc296QzRQLXQwak1V?oc=5",
+      "time": "06:09"
+    },
     {
       "title": "‘Give Back the Gold!’ Milei Under Pressure After Argentina Sends Bars to UK",
       "source": "Bloomberg",
@@ -190,7 +196,7 @@
       "title": "Gold Edges Higher on Dip-Buying After Falling on Dollar Strength",
       "source": "Bloomberg",
       "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPdzZzR0tpS0JSSkk0cmpDR3Qwc0lFS09IWENhS2FNLUxvVzhiRXo2WDhvdU9sRVZQbjNXZ2lTYTlXRnNsenBxWTIxTm5rMFNYcFRVbjA2eFVjdmsxRzdrdDVnb3VUX0ZaMUQ4SGtYQ0lsNThZT3JDeS13bWxOZElSbFIwNnBhRmRJdUowbzkzcV8xS0hod2hiS0NHWmVwdklUMk9IQ21yVy1JR29ZYkZza3JSNUlBUQ?oc=5",
-      "time": "18:46"
+      "time": "21:36"
     },
     {
       "title": "Rolex and Gold Gifts for Trump Draw Swiss Lawmakers’ Rebuke",
@@ -203,12 +209,6 @@
       "source": "Bloomberg",
       "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQLWFYWERTdVhNaUJNMk5HWkE0VjRhRjhPVjdheE5SdEJqQUtJcE5iWFJpMF9BWFpxYWhCZ0E0YXp6RllaUGZMMDhuQS1UZDJ3c0tnMlpuUnB4MXM4ekJKMURjRV81SUxHNVFJZWo4X3g0Y2tLN1NONllxR3RfeTNjRlhBSlpkZVdjN1I1bHlkWEVIVEVEY1RvRE9xSEFkd0llTjhlVkJ3a3VqTzdVT0FMT25ubmdUQQ?oc=5",
       "time": "21:39"
-    },
-    {
-      "title": "RBA Sold About 36 Tons of Gold, a Bit Under Half of Holdings",
-      "source": "Bloomberg",
-      "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNZGw2SUFKTFNRcVV3YjlWdmdRT1hIWFB3X0ZybG1uVl9oSEd0V1hMbG1wek9ucm1RS2pTUUZXNWFXYkh5MFlhZ1NtLUdGM1c5a3RQUU4tLXc4OV9MaTd4MnBCVDlnbHRqRms0a1A0MUxoMk41Q0NLcG10NTUyUDNqOXR2ZFBqbHFpdEdTSU1PWWhIWU55eDNqNzRXWHlxZC1yb3BjTjBUd0JyaHdxeTFz?oc=5",
-      "time": "11:46"
     }
   ],
   "history": {
@@ -377,6 +377,11 @@
         "ts": "2026-12-17T21:00",
         "xau": 3710.63,
         "xag": 43.59
+      },
+      {
+        "ts": "2026-12-18T08:00",
+        "xau": 3670.43,
+        "xag": 42.68
       }
     ],
     "daily": [
@@ -394,6 +399,11 @@
         "date": "2026-12-17",
         "xau": 3710.63,
         "xag": 43.59
+      },
+      {
+        "date": "2026-12-18",
+        "xau": 3670.43,
+        "xag": 42.68
       }
     ]
   }
