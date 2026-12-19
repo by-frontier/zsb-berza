@@ -1,5 +1,5 @@
 {
-  "updated": "19.12.2026 11:23",
+  "updated": "19.12.2026 12:24",
   "dealers": {
     "ah5": [
       {
@@ -13,9 +13,9 @@
       {
         "id": "zs",
         "name": "Zlatni Standard",
-        "sell": 70567,
-        "buy": 65561,
-        "stale": true,
+        "sell": 70568,
+        "buy": 65562,
+        "stale": false,
         "unavailable": false
       },
       {
@@ -48,9 +48,9 @@
       {
         "id": "zs",
         "name": "Zlatni Standard",
-        "sell": 137888,
-        "buy": 129824,
-        "stale": true,
+        "sell": 137891,
+        "buy": 129826,
+        "stale": false,
         "unavailable": false
       },
       {
@@ -83,9 +83,9 @@
       {
         "id": "zs",
         "name": "Zlatni Standard",
-        "sell": 423591,
-        "buy": 402990,
-        "stale": true,
+        "sell": 423597,
+        "buy": 402996,
+        "stale": false,
         "unavailable": false
       },
       {
@@ -199,16 +199,16 @@
       "time": "21:36"
     },
     {
+      "title": "Rolex and Gold Gifts for Trump Draw Swiss Lawmakers’ Rebuke",
+      "source": "Bloomberg",
+      "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNbjhyNU9KcGZ4Nmt0RXhxdnNKZUlQR2xKZHdOdFgwcEVQU2x5bVVjMlVYSDAzNTU5TjVfSGQycEpERUdieksxNEMxWHBaYTR4YzlYc05zUEhSOWRMMWRRV3lwTENDbGY0T0RNUUhPUjRtUUtkZTFDSHFpclRBcTBPdWtMcUNLQkdNTk15WEowVnJnVHVpN2dUa3hETkQ0ZHJhVlRzUnduN250eGlKVTFKRk9vZ0w?oc=5",
+      "time": "13:50"
+    },
+    {
       "title": "South African Stocks Rebound Hinges on Precious-Metals Recovery",
       "source": "Bloomberg",
       "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNek5lMnlrZ2M3YkY4VFprVTlWSFZVVFhIZTBrbDlOTHB1a3JCX2xMZWZRblZybXBXR0U4RWFVb0hyZlduUl9vX0ZrU19DempZTkpKZ0t1cjFNUHNLV1BvZFBvaEVKUlg0cEZiNThSV3YtWW5mTm5MYkdKN05XRGdYUkdFMDhvVGZ3bzdGVDNGeW1sU2JrRmptNFJfOVVySm45Q2NlQjF3QmJLNGNtUFAtcWV4VzY?oc=5",
       "time": "05:00"
-    },
-    {
-      "title": "Gold Steadies as Traders Weigh Lower Oil and Sticky US Inflation",
-      "source": "Bloomberg",
-      "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQLWFYWERTdVhNaUJNMk5HWkE0VjRhRjhPVjdheE5SdEJqQUtJcE5iWFJpMF9BWFpxYWhCZ0E0YXp6RllaUGZMMDhuQS1UZDJ3c0tnMlpuUnB4MXM4ekJKMURjRV81SUxHNVFJZWo4X3g0Y2tLN1NONllxR3RfeTNjRlhBSlpkZVdjN1I1bHlkWEVIVEVEY1RvRE9xSEFkd0llTjhlVkJ3a3VqTzdVT0FMT25ubmdUQQ?oc=5",
-      "time": "21:39"
     }
   ],
   "history": {
@@ -465,6 +465,11 @@
       },
       {
         "ts": "2026-12-19T11:00",
+        "xau": 3657.75,
+        "xag": 42.91
+      },
+      {
+        "ts": "2026-12-19T12:00",
         "xau": 3657.75,
         "xag": 42.91
       }
