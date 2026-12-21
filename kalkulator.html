@@ -1,0 +1,1206 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#070d19" />
+  <title>ZSB — Portfolio Kalkulator</title>
+  <link rel="icon" type="image/png" href="icon-192.png" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <style>
+    html, body {
+      background: linear-gradient(160deg, #060b16 0%, #0b1629 55%, #07101f 100%);
+      color: #f1f5f9;
+      font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      min-height: 100vh;
+    }
+    input[type="number"]::-webkit-inner-spin-button,
+    input[type="number"]::-webkit-outer-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+    input[type="number"] { -moz-appearance: textfield; }
+  </style>
+</head>
+<body class="antialiased selection:bg-amber-400/30 selection:text-amber-100">
+  <!-- Skriveni inputi za spot i kurs (pune se iz localStorage i podaci.json) -->
+  <input id="xauCurrent" type="hidden" value="3761.53" />
+  <input id="xagCurrent" type="hidden" value="45.30" />
+  <input id="eurUsd" type="hidden" value="1.084" />
+  <input id="usdRsd" type="hidden" value="107.95" />
+  <input id="eurRsd" type="hidden" value="117.02" />
+
+  <!-- Modal: Lozinka (123) i Portfolio Kalkulator -->
+  <div id="calcModal" class="min-h-screen w-full flex items-start justify-center p-3 sm:p-5">
+    <div class="w-full max-w-lg bg-gradient-to-b from-[#102956] via-[#0c2147] to-[#091a38] border border-amber-300/90 rounded-3xl shadow-2xl overflow-hidden">
+      <div class="flex items-center justify-between px-5 py-3.5 border-b border-amber-400/45 bg-[#0c2045]/90">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-xl bg-amber-400/15 border border-amber-400/35 flex items-center justify-center shrink-0">
+            <span class="w-2.5 h-2.5 rounded-full bg-gradient-to-br from-amber-200 to-amber-400 shadow-[0_0_8px_rgba(251,191,36,0.85)]"></span>
+          </div>
+          <div class="leading-tight">
+            <h3 class="text-base sm:text-lg font-black uppercase tracking-[0.22em] text-amber-300">PORTFOLIO</h3>
+            <div class="text-[11px] uppercase tracking-[0.24em] text-slate-300 font-semibold mt-0.5">Kalkulator vrednosti</div>
+          </div>
+        </div>
+        <div class="flex items-center gap-1.5">
+          <button id="btnChangePinToggle" type="button" title="Promeni lozinku" aria-label="Promeni lozinku"
+            class="hidden w-8 h-8 rounded-xl bg-slate-900/90 border border-amber-300/75 text-amber-300 hover:text-amber-200 hover:border-amber-300/80 flex items-center justify-center transition">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="7.5" cy="15.5" r="4.5"/>
+              <path d="M10.8 12.2L20 3"/>
+              <path d="M16 7l3 3"/>
+              <path d="M19 4l2 2"/>
+            </svg>
+          </button>
+          <button id="btnLockCalc" type="button" title="Zaključaj kalkulator" aria-label="Zaključaj kalkulator"
+            class="hidden w-8 h-8 rounded-xl bg-slate-900/90 border border-slate-700 text-slate-300 hover:text-white hover:border-slate-500 flex items-center justify-center transition">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+              <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+            </svg>
+          </button>
+          <a href="index.html" id="btnCloseCalc" title="Nazad na berzu" class="px-2.5 py-1.5 rounded-lg bg-slate-900/90 hover:bg-slate-800 border border-slate-700/80 text-slate-300 hover:text-white text-xs font-semibold flex items-center gap-1 transition">← Berza</a>
+        </div>
+      </div>
+
+      <!-- Ekran za lozinku (postavljanje prvi put ili otključavanje) -->
+      <div id="calcLockScreen" class="p-6 space-y-4 text-center">
+        <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-amber-400/25 to-amber-500/10 border border-amber-300/75 text-amber-300 mx-auto flex items-center justify-center shadow-[0_0_20px_rgba(251,191,36,0.12)]">
+          <svg class="w-6 h-6" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+            <path fill-rule="evenodd" d="M5 9V7a5 5 0 0110 0v2a2 2 0 012 2v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5a2 2 0 012-2zm8-2v2H7V7a3 3 0 016 0z" clip-rule="evenodd"/>
+          </svg>
+        </div>
+        <div>
+          <h4 id="calcLockTitle" class="text-base font-bold text-white">Zaštićen pristup</h4>
+          <p id="calcLockSubtitle" class="text-xs text-slate-300 mt-1">Unesi lozinku da otvoriš kalkulator i pregled ulaganja</p>
+        </div>
+        <div class="max-w-xs mx-auto space-y-2.5">
+          <input id="calcPinInput" type="password" inputmode="numeric" placeholder="Lozinka..."
+            class="w-full bg-[#0b1f42] border border-amber-300/75 rounded-xl px-4 py-2.5 text-center text-white font-bold tracking-widest focus:outline-none focus:border-amber-400" />
+          <input id="calcPinConfirmInput" type="password" inputmode="numeric" placeholder="Potvrdi lozinku..."
+            class="hidden w-full bg-[#0b1f42] border border-amber-300/75 rounded-xl px-4 py-2.5 text-center text-white font-bold tracking-widest focus:outline-none focus:border-amber-400" />
+          <p id="calcPinError" class="text-xs text-rose-400 hidden">Pogrešna lozinka. Pokušaj ponovo.</p>
+          <button id="btnUnlockCalc" type="button"
+            class="w-full py-2.5 rounded-xl text-sm font-bold bg-gradient-to-r from-amber-300 via-amber-400 to-yellow-400 text-slate-950 hover:opacity-95 transition">
+            Otključaj
+          </button>
+        </div>
+      </div>
+
+      <!-- Sadržaj kalkulatora (otključano) -->
+      <div id="calcBody" class="hidden p-4 space-y-4 max-h-[82vh] overflow-y-auto tabular-nums">
+        <!-- Panel za promenu lozinke -->
+        <div id="calcChangePinDrawer" class="hidden rounded-2xl bg-slate-950/85 border border-amber-300/75 p-3.5 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold uppercase tracking-wider text-amber-300">Promena lozinke</span>
+            <button id="btnCloseChangePin" type="button" class="text-xs text-slate-400 hover:text-white">Zatvori</button>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+            <input id="calcOldPinInput" type="password" inputmode="numeric" placeholder="Trenutna"
+              class="w-full bg-[#041029] border border-slate-700 rounded-xl px-3 py-1.5 text-center text-xs text-white font-semibold focus:outline-none focus:border-amber-400" />
+            <input id="calcNewPinInput" type="password" inputmode="numeric" placeholder="Nova lozinka"
+              class="w-full bg-[#041029] border border-slate-700 rounded-xl px-3 py-1.5 text-center text-xs text-white font-semibold focus:outline-none focus:border-amber-400" />
+            <input id="calcNewPinConfirmInput" type="password" inputmode="numeric" placeholder="Potvrdi novu"
+              class="w-full bg-[#041029] border border-slate-700 rounded-xl px-3 py-1.5 text-center text-xs text-white font-semibold focus:outline-none focus:border-amber-400" />
+          </div>
+          <div class="flex items-center justify-between gap-2">
+            <span id="calcChangePinMsg" class="text-[11px] text-rose-400 hidden"></span>
+            <button id="btnSaveNewPin" type="button" class="ml-auto px-3.5 py-1.5 rounded-xl text-xs font-bold bg-gradient-to-r from-amber-300 to-amber-400 border border-amber-200/70 text-slate-950 hover:opacity-95 transition">
+              Sačuvaj lozinku
+            </button>
+          </div>
+        </div>
+
+        <!-- 1. Simetrična 2x1 traka sa padajućim menijima -->
+        <div class="grid grid-cols-2 gap-2.5 relative z-30">
+          <!-- Padajući meni: Filter stavki -->
+          <div class="relative">
+            <button id="calcFilterToggleBtn" type="button" aria-expanded="false"
+              class="w-full text-left rounded-2xl bg-[#0c2247]/95 border border-amber-300/75 hover:border-amber-300/80 px-3 py-2.5 shadow-sm transition">
+              <div class="text-[9px] font-bold uppercase tracking-wider text-slate-400">Filter stavki</div>
+              <div class="mt-0.5 flex items-center justify-between gap-1">
+                <span id="calcFilterSummaryText" class="text-[11px] font-bold uppercase tracking-wide text-white truncate">UKUPNO (4)</span>
+                <span id="calcFilterChev" class="text-[11px] text-amber-300 transition-transform duration-200">▾</span>
+              </div>
+            </button>
+            <div id="calcFilterDrawer" class="hidden absolute left-0 min-w-full w-max max-w-[230px] top-full mt-1.5 rounded-2xl bg-[#102854]/98 backdrop-blur-xl border border-amber-300/75 shadow-[0_16px_40px_rgba(0,0,0,0.75)] p-1.5 space-y-1 z-40">
+              <div id="calcFilterPills" class="space-y-1">
+                <button type="button" data-filter="all" class="calc-pill w-full flex items-center justify-between px-2.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap gap-2 text-left"></button>
+                <button type="button" data-filter="au5" class="calc-pill w-full flex items-center justify-between px-2.5 py-2 rounded-xl text-xs font-medium whitespace-nowrap gap-2 text-left"></button>
+                <button type="button" data-filter="au10" class="calc-pill w-full flex items-center justify-between px-2.5 py-2 rounded-xl text-xs font-medium whitespace-nowrap gap-2 text-left"></button>
+                <button type="button" data-filter="au1oz" class="calc-pill w-full flex items-center justify-between px-2.5 py-2 rounded-xl text-xs font-medium whitespace-nowrap gap-2 text-left"></button>
+                <button type="button" data-filter="ag1oz" class="calc-pill w-full flex items-center justify-between px-2.5 py-2 rounded-xl text-xs font-medium whitespace-nowrap gap-2 text-left"></button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Padajući meni: Izvor cene -->
+          <div class="relative">
+            <button id="calcCompareToggleBtn" type="button" aria-expanded="false"
+              class="w-full text-left rounded-2xl bg-[#0c2247]/95 border border-amber-300/75 hover:border-amber-300/80 px-3 py-2.5 shadow-sm transition">
+              <div class="text-[9px] font-bold uppercase tracking-wider text-slate-400">Izvor cene</div>
+              <div class="mt-0.5 flex items-center justify-between gap-1">
+                <span id="calcCompareSummaryText" class="text-[11px] font-bold uppercase tracking-wide text-emerald-300 truncate">BERZA (SPOT)</span>
+                <span id="calcCompareChev" class="text-[11px] text-emerald-300 transition-transform duration-200">▾</span>
+              </div>
+            </button>
+            <div id="calcCompareDrawer" class="hidden absolute right-0 min-w-full w-max max-w-[230px] top-full mt-1.5 rounded-2xl bg-[#102854]/98 backdrop-blur-xl border border-amber-300/75 shadow-[0_16px_40px_rgba(0,0,0,0.75)] p-1.5 space-y-1 z-40">
+              <div id="calcComparePills" class="space-y-1">
+                <button type="button" data-source="spot" class="compare-pill w-full flex items-center justify-between px-2.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap gap-2 text-left"></button>
+                <button type="button" data-source="gaga" class="compare-pill w-full flex items-center justify-between px-2.5 py-2 rounded-xl text-xs font-medium whitespace-nowrap gap-2 text-left"></button>
+                <button type="button" data-source="zs" class="compare-pill w-full flex items-center justify-between px-2.5 py-2 rounded-xl text-xs font-medium whitespace-nowrap gap-2 text-left"></button>
+                <button type="button" data-source="tavex" class="compare-pill w-full flex items-center justify-between px-2.5 py-2 rounded-xl text-xs font-medium whitespace-nowrap gap-2 text-left"></button>
+                <button type="button" data-source="as" class="compare-pill w-full flex items-center justify-between px-2.5 py-2 rounded-xl text-xs font-medium whitespace-nowrap gap-2 text-left"></button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. Glavni finansijski pregled (RSD + diskretno EUR, bez USD) -->
+        <div class="space-y-2.5 tabular-nums">
+          <div class="grid grid-cols-2 gap-2.5">
+            <div class="rounded-2xl bg-gradient-to-br from-amber-400/14 via-[#0f2752] to-[#0a1d3d] border border-amber-300/75 p-3.5 text-center flex flex-col justify-center shadow-[inset_0_1px_0_rgba(251,191,36,0.18)]">
+              <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Vrednost danas</div>
+              <div id="calcValRsd" class="text-lg sm:text-xl font-black text-white mt-1 leading-tight">0 RSD</div>
+              <div id="calcValEur" class="text-[11px] font-semibold text-slate-400 mt-1">≈ 0,00 €</div>
+            </div>
+            <div class="rounded-2xl bg-[#0d234a]/90 border border-amber-300/70 p-3.5 text-center flex flex-col justify-center">
+              <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Uloženo</div>
+              <div id="calcCostRsd" class="text-lg sm:text-xl font-black text-slate-100 mt-1 leading-tight">0 RSD</div>
+              <div id="calcCostEur" class="text-[11px] font-semibold text-slate-400 mt-1">≈ 0,00 €</div>
+            </div>
+          </div>
+
+          <div id="calcPnLBox" class="rounded-2xl bg-slate-900/60 border border-blue-800/50 px-4 py-3 flex items-center justify-between gap-3">
+            <div>
+              <div id="calcPnlLabel" class="text-[10px] font-bold uppercase tracking-wider text-slate-300">Ukupan rezultat</div>
+              <div id="calcPnlPct" class="text-2xl font-black text-slate-200 leading-none mt-1">0,0%</div>
+            </div>
+            <div class="text-right">
+              <div id="calcPnlRsd" class="text-base sm:text-lg font-extrabold text-slate-200">0 RSD</div>
+              <div id="calcPnlEur" class="text-[11px] font-semibold text-slate-400 mt-0.5">0,00 €</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. Jedinstvena lista: Moje stavke -->
+        <div class="space-y-2">
+          <div class="flex items-center justify-between px-0.5">
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-300 flex items-center gap-1.5">
+              Moje stavke
+            </span>
+            <span id="calcSpecWeights" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-amber-400/12 border border-amber-400/30 text-amber-200 tabular-nums">Au: 0,0 g · Ag: 0,0 g</span>
+          </div>
+          <div id="calcRowsContainer" class="space-y-2"></div>
+        </div>
+
+        <!-- 4. Otkup danas po trgovcima -->
+        <div class="space-y-2 pt-1">
+          <div class="flex items-center justify-between px-0.5">
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-300 flex items-center gap-1.5">
+              Otkup danas
+            </span>
+            <span id="calcBuybackFilterLabel" class="text-[11px] text-slate-400 truncate max-w-[180px]">Ukupno</span>
+          </div>
+          <div id="calcDealerBuybackList" class="space-y-1.5 tabular-nums"></div>
+        </div>
+
+        <!-- 5. Diskretan Reset na dnu -->
+        <div class="pt-2 flex justify-center">
+          <button id="btnResetCalc" type="button" class="px-4 py-1.5 rounded-xl text-xs font-semibold border border-amber-300/75 text-slate-300 hover:text-rose-300 hover:border-rose-400/60 hover:bg-rose-500/10 transition">
+            Resetuj unose u kalkulatoru
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  
+
+  <script>
+    const STORAGE_KEY = 'zlato_srebro_state_v1';
+    const TROY_OZ_TO_GRAMS = 31.1034768;
+
+    const fmtNum = (n, decimals = 2) =>
+      Number.isFinite(n)
+        ? n.toLocaleString('sr-RS', { minimumFractionDigits: decimals, maximumFractionDigits: decimals })
+        : '—';
+
+    const fmtPct = (pct) => {
+      if (!Number.isFinite(pct)) return '—';
+      const sign = pct > 0 ? '+' : '';
+      return `${sign}${fmtNum(pct, 2)}%`;
+    };
+
+    const DEALER_DAILY_SYNC_KEY = 'zsi_dealer_daily_sync_v1';
+
+    const BASE_DEALER_DATA = {
+      ah5: [
+        { id: 'gaga', name: 'Gaga', sell: 71214, buy: 65678 },
+        { id: 'zs', name: 'Zlatni Standard', sell: 71500, buy: 66200 },
+        { id: 'tavex', name: 'Tavex', sell: 71800, buy: 66500 },
+        { id: 'as', name: 'Zlatara AS', sell: 72100, buy: 65900 }
+      ],
+      ah10: [
+        { id: 'gaga', name: 'Gaga', sell: 138045, buy: 131356 },
+        { id: 'zs', name: 'Zlatni Standard', sell: 138500, buy: 132000 },
+        { id: 'tavex', name: 'Tavex', sell: 138900, buy: 132400 },
+        { id: 'as', name: 'Zlatara AS', sell: 139400, buy: 131000 }
+      ],
+      ah1oz: [
+        { id: 'gaga', name: 'Gaga', sell: 435500, buy: 415000 },
+        { id: 'zs', name: 'Zlatni Standard', sell: 434900, buy: 416000 },
+        { id: 'tavex', name: 'Tavex', sell: 434743, buy: 416347 },
+        { id: 'as', name: 'Zlatara AS', sell: 436200, buy: 414500 }
+      ],
+      phil1oz: [
+        { id: 'gaga', name: 'Gaga', sell: 9098, buy: 6640 },
+        { id: 'zs', name: 'Zlatni Standard', sell: 7650, buy: 5400 },
+        { id: 'tavex', name: 'Tavex', sell: 7315, buy: 5256 },
+        { id: 'as', name: 'Zlatara AS', sell: 7890, buy: 5350 }
+      ]
+    };
+
+    const DEALER_DATA = {
+      ah5: [
+        { id: 'gaga', name: 'Gaga', sell: 71214, buy: 65678 },
+        { id: 'zs', name: 'Zlatni Standard', sell: 71500, buy: 66200 },
+        { id: 'tavex', name: 'Tavex', sell: 71800, buy: 66500 },
+        { id: 'as', name: 'Zlatara AS', sell: 72100, buy: 65900 }
+      ],
+      ah10: [
+        { id: 'gaga', name: 'Gaga', sell: 138045, buy: 131356 },
+        { id: 'zs', name: 'Zlatni Standard', sell: 138500, buy: 132000 },
+        { id: 'tavex', name: 'Tavex', sell: 138900, buy: 132400 },
+        { id: 'as', name: 'Zlatara AS', sell: 139400, buy: 131000 }
+      ],
+      ah1oz: [
+        { id: 'gaga', name: 'Gaga', sell: 435500, buy: 415000 },
+        { id: 'zs', name: 'Zlatni Standard', sell: 434900, buy: 416000 },
+        { id: 'tavex', name: 'Tavex', sell: 434743, buy: 416347 },
+        { id: 'as', name: 'Zlatara AS', sell: 436200, buy: 414500 }
+      ],
+      phil1oz: [
+        { id: 'gaga', name: 'Gaga', sell: 9098, buy: 6640 },
+        { id: 'zs', name: 'Zlatni Standard', sell: 7650, buy: 5400 },
+        { id: 'tavex', name: 'Tavex', sell: 7315, buy: 5256 },
+        { id: 'as', name: 'Zlatara AS', sell: 7890, buy: 5350 }
+      ]
+    };
+
+    const FORECAST_MONTHS = [
+      'Dec 26', 'Jan 27', 'Feb 27', 'Mar 27', 'Apr 27', 'Maj 27', 'Jun 27',
+      'Jul 27', 'Avg 27', 'Sep 27', 'Okt 27', 'Nov 27', 'Dec 27'
+    ];
+    const FOMC_MONTH_INDICES = new Set([0, 1, 3, 4, 6, 7, 9, 10, 11]);
+    const FOMC_DATES = {
+      0: '8–9. dec 2026.',
+      1: '26–27. jan 2027.',
+      3: '16–17. mar 2027.',
+      4: '27–28. apr 2027.',
+      6: '8–9. jun 2027.',
+      7: '27–28. jul 2027.',
+      9: '14–15. sep 2027.',
+      10: '26–27. okt 2027.',
+      11: '16–17. nov 2027.'
+    };
+
+    
+
+    function loadMarketFromStorage() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        if (parsed.inputs) {
+          ['xauCurrent', 'xagCurrent', 'eurUsd', 'usdRsd', 'eurRsd'].forEach((id) => {
+            if (parsed.inputs[id] !== undefined) {
+              const el = document.getElementById(id);
+              if (el) el.value = parsed.inputs[id];
+            }
+          });
+        }
+        if (parsed.dealers) {
+          Object.keys(DEALER_DATA).forEach((k) => {
+            const savedList = parsed.dealers[k];
+            const baseList = BASE_DEALER_DATA[k] || [];
+            if (Array.isArray(savedList) && savedList.length) {
+              DEALER_DATA[k] = baseList.map((baseRow) => {
+                const match = savedList.find((r) => r && r.id === baseRow.id);
+                if (!match) return { ...baseRow };
+                const sell = Number(match.sell);
+                const buy = Number(match.buy);
+                return {
+                  ...baseRow,
+                  sell: Number.isFinite(sell) ? sell : baseRow.sell,
+                  buy: Number.isFinite(buy) ? buy : baseRow.buy,
+                  stale: Boolean(match.stale)
+                };
+              });
+            }
+          });
+        }
+      } catch (e) {}
+    }
+
+    async function refreshMarketFromPodaci() {
+      try {
+        const res = await fetch(`./podaci.json?t=${Date.now()}`, { cache: 'no-store' });
+        if (!res.ok) return;
+        const data = await res.json();
+        if (data.xau && Number.isFinite(Number(data.xau))) document.getElementById('xauCurrent').value = Number(data.xau);
+        if (data.xag && Number.isFinite(Number(data.xag))) document.getElementById('xagCurrent').value = Number(data.xag);
+        if (data.eurUsd && Number.isFinite(Number(data.eurUsd))) document.getElementById('eurUsd').value = Number(data.eurUsd);
+        if (data.usdRsd && Number.isFinite(Number(data.usdRsd))) document.getElementById('usdRsd').value = Number(data.usdRsd);
+        if (data.eurRsd && Number.isFinite(Number(data.eurRsd))) document.getElementById('eurRsd').value = Number(data.eurRsd);
+        if (data.dealers) {
+          Object.keys(DEALER_DATA).forEach((prodKey) => {
+            const incoming = data.dealers[prodKey];
+            const baseList = BASE_DEALER_DATA[prodKey] || [];
+            if (Array.isArray(incoming) && incoming.length) {
+              DEALER_DATA[prodKey] = baseList.map((baseRow) => {
+                const match = incoming.find((r) => r && r.id === baseRow.id);
+                if (!match) return { ...baseRow };
+                const sell = Number(match.sell);
+                const buy = Number(match.buy);
+                return {
+                  ...baseRow,
+                  sell: Number.isFinite(sell) ? sell : baseRow.sell,
+                  buy: Number.isFinite(buy) ? buy : baseRow.buy,
+                  stale: Boolean(match.stale)
+                };
+              });
+            }
+          });
+        }
+        if (calcUnlocked && typeof updatePortfolioCalc === 'function') updatePortfolioCalc();
+      } catch (e) {}
+    }
+
+    loadMarketFromStorage();
+
+    const CALC_STORAGE_KEY = 'zsi_portfolio_calc_v6';
+    const CALC_PIN_STORAGE_KEY = 'zsi_calc_pin_v1';
+    function getSavedCalcPin() {
+      try { return localStorage.getItem(CALC_PIN_STORAGE_KEY) || ''; } catch (e) { return ''; }
+    }
+    function saveCalcPin(pin) {
+      try { localStorage.setItem(CALC_PIN_STORAGE_KEY, pin); } catch (e) {}
+    }
+    const SLOTS_COUNT = 5;
+    let calcUnlocked = false;
+
+    const PORTFOLIO_ITEMS = [
+      { key: 'au5', dealerKey: 'ah5', label: 'Argor-Heraeus 5 g', shortLabel: 'Argor 5 g', metal: 'xau', ozFactor: 5 / TROY_OZ_TO_GRAMS, dot: 'bg-amber-400' },
+      { key: 'au10', dealerKey: 'ah10', label: 'Argor-Heraeus 10 g', shortLabel: 'Argor 10 g', metal: 'xau', ozFactor: 10 / TROY_OZ_TO_GRAMS, dot: 'bg-amber-400' },
+      { key: 'au1oz', dealerKey: 'ah1oz', label: 'Argor-Heraeus 1 oz', shortLabel: 'Argor 1 oz', metal: 'xau', ozFactor: 1, dot: 'bg-amber-400' },
+      { key: 'ag1oz', dealerKey: 'phil1oz', label: 'Filharmonija 1 oz', shortLabel: 'Filharmonija 1 oz', metal: 'xag', ozFactor: 1, dot: 'bg-slate-300' }
+    ];
+
+    function emptySlots() {
+      return Array.from({ length: SLOTS_COUNT }, () => ({ qty: 0, paid: 0, cur: 'RSD', locked: false }));
+    }
+
+    let portfolioState = {
+      au5: emptySlots(),
+      au10: emptySlots(),
+      au1oz: emptySlots(),
+      ag1oz: emptySlots()
+    };
+
+    const visibleSlotsCount = { au5: 1, au10: 1, au1oz: 1, ag1oz: 1 };
+    const openItemDrawers = new Set();
+    const openDealerSpec = new Set();
+
+    function syncVisibleSlotsCount() {
+      PORTFOLIO_ITEMS.forEach(({ key }) => {
+        let lastUsed = 0;
+        portfolioState[key].forEach((sl, i) => {
+          if (sl.qty > 0 || sl.paid > 0 || sl.locked) lastUsed = i;
+        });
+        visibleSlotsCount[key] = Math.max(visibleSlotsCount[key] || 1, lastUsed + 1);
+      });
+    }
+
+    function loadCalcState() {
+      try {
+        const raw = localStorage.getItem(CALC_STORAGE_KEY);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        PORTFOLIO_ITEMS.forEach(({ key }) => {
+          if (Array.isArray(parsed[key]) && parsed[key].length === SLOTS_COUNT) {
+            portfolioState[key] = parsed[key].map((sl) => ({
+              qty: Number(sl.qty) || 0,
+              paid: Number(sl.paid) || 0,
+              cur: ['RSD', 'EUR', 'USD'].includes(sl.cur) ? sl.cur : 'RSD',
+              locked: Boolean(sl.locked)
+            }));
+          }
+        });
+        syncVisibleSlotsCount();
+      } catch (e) {}
+    }
+
+    function saveCalcState() {
+      try {
+        localStorage.setItem(CALC_STORAGE_KEY, JSON.stringify(portfolioState));
+      } catch (e) {}
+    }
+
+    function renderCalcRows() {
+      const container = document.getElementById('calcRowsContainer');
+      if (!container) return;
+
+      container.innerHTML = PORTFOLIO_ITEMS.map((item) => {
+        const isOpen = openItemDrawers.has(item.key);
+        const countToShow = Math.min(SLOTS_COUNT, Math.max(1, visibleSlotsCount[item.key] || 1));
+        const slots = portfolioState[item.key].slice(0, countToShow);
+
+        const slotsHtml = slots.map((sl, idx) => {
+          const dis = sl.locked ? 'disabled' : '';
+          const inputOpacity = sl.locked ? 'opacity-60 cursor-not-allowed' : '';
+          const lockCls = sl.locked
+            ? 'text-amber-300 border-amber-300/85 bg-amber-400/15'
+            : 'text-slate-300 border-slate-700 bg-slate-900 hover:text-white';
+          const legacyUsdOpt = sl.cur === 'USD' ? '<option value="USD" selected>USD</option>' : '';
+
+          return `
+            <div class="rounded-xl bg-slate-900/70 border ${sl.locked ? 'border-amber-300/80' : 'border-blue-900/50'} p-2.5 space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[11px] font-bold text-slate-300">Kupovina #${idx + 1}</span>
+                <div class="flex items-center gap-1.5">
+                  <button type="button" data-lock-key="${item.key}" data-lock-slot="${idx}" title="${sl.locked ? 'Otključaj unos' : 'Zaključaj unos'}"
+                    class="slot-lock px-2 py-0.5 rounded-lg border text-[11px] font-semibold transition ${lockCls}">
+                    ${sl.locked ? '🔒' : '🔓'}
+                  </button>
+                  ${idx > 0 && !sl.locked ? `<button type="button" data-clear-key="${item.key}" data-clear-slot="${idx}" title="Ukloni kupovinu" class="slot-clear px-2 py-0.5 rounded-lg border border-slate-700 bg-slate-900 text-[11px] font-semibold text-slate-400 hover:text-rose-300 transition">✕</button>` : ''}
+                </div>
+              </div>
+              <div class="grid grid-cols-12 gap-2 items-center text-xs">
+                <div class="col-span-3">
+                  <label class="block text-[10px] text-slate-400 mb-0.5">Komada</label>
+                  <input type="number" min="0" step="1" value="${sl.qty || ''}" placeholder="0" data-key="${item.key}" data-slot="${idx}" data-field="qty" ${dis}
+                    class="w-full rounded-lg bg-slate-950 border border-slate-700 px-2 py-1.5 text-white font-bold text-center tabular-nums focus:outline-none focus:border-amber-400 ${inputOpacity}" />
+                </div>
+                <div class="col-span-6">
+                  <label class="block text-[10px] text-slate-400 mb-0.5">Plaćeno ukupno</label>
+                  <input id="slotPaid_${item.key}_${idx}" type="number" min="0" step="any" value="${sl.paid || ''}" placeholder="0" data-key="${item.key}" data-slot="${idx}" data-field="paid" ${dis}
+                    class="w-full rounded-lg bg-slate-950 border border-slate-700 px-2.5 py-1.5 text-white font-bold tabular-nums focus:outline-none focus:border-amber-400 ${inputOpacity}" />
+                </div>
+                <div class="col-span-3">
+                  <label class="block text-[10px] text-slate-400 mb-0.5">Valuta</label>
+                  <select id="slotCur_${item.key}_${idx}" data-key="${item.key}" data-slot="${idx}" data-field="cur" ${dis}
+                    class="w-full rounded-lg bg-slate-950 border border-slate-700 px-1.5 py-1.5 text-white font-bold text-xs focus:outline-none focus:border-amber-400 ${inputOpacity}">
+                    <option value="RSD" ${sl.cur === 'RSD' ? 'selected' : ''}>RSD</option>
+                    <option value="EUR" ${sl.cur === 'EUR' ? 'selected' : ''}>EUR</option>
+                    ${legacyUsdOpt}
+                  </select>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        const addBtnHtml = countToShow < SLOTS_COUNT
+          ? `<button type="button" data-add-slot="${item.key}" class="slot-add px-2.5 py-1 rounded-lg border border-amber-300/85 bg-amber-400/10 text-[11px] font-semibold text-amber-300 hover:border-amber-300/80 transition">+ Dodaj još jednu kupovinu</button>`
+          : '';
+
+        const isFilteredIn = selectedFilterKeys.has(item.key);
+        const dimCls = isFilteredIn ? '' : 'opacity-50';
+
+        return `
+          <div id="itemCard_${item.key}" class="rounded-2xl bg-[#0c2145]/90 ${item.metal === 'xau' ? 'border border-amber-300/80 hover:border-amber-200' : 'border border-slate-200/80 hover:border-slate-100'} overflow-hidden transition ${dimCls}">
+            <button type="button" data-toggle-item="${item.key}" class="slot-toggle w-full px-3.5 py-2.5 flex items-center justify-between gap-2 text-left hover:bg-slate-900/40 transition">
+              <div class="min-w-0">
+                <div class="text-[13px] sm:text-sm font-bold text-white flex items-center gap-1.5 whitespace-nowrap">
+                  <span class="w-2 h-2 rounded-full ${item.dot} shrink-0"></span>
+                  <span>${item.label}</span>
+                </div>
+                <div id="rowMeta_${item.key}" class="text-[11px] text-slate-400 mt-0.5 tabular-nums">0 kom · 0,0 g · tapni za unos</div>
+              </div>
+              <div class="text-right tabular-nums shrink-0">
+                <div id="rowVal_${item.key}" class="text-sm font-extrabold text-white">0 RSD</div>
+                <div id="rowPnl_${item.key}" class="text-[11px] font-bold text-slate-400">0 RSD (0,0%)</div>
+              </div>
+            </button>
+            <div id="slotDrawer_${item.key}" class="${isOpen ? '' : 'hidden'} border-t border-blue-900/50 bg-slate-950/60 p-3 space-y-2">
+              ${slotsHtml}
+              ${addBtnHtml}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function isDealerStaleForActive(dealerId) {
+      if (dealerId === 'spot') return false;
+      const activeItems = PORTFOLIO_ITEMS.filter((it) => selectedFilterKeys.has(it.key));
+      const hasAnyQty = activeItems.some((it) => portfolioState[it.key].some((sl) => sl.qty > 0));
+      return activeItems.some((item) => {
+        const qty = portfolioState[item.key].reduce((s, sl) => s + (sl.qty || 0), 0);
+        if (hasAnyQty && qty <= 0) return false;
+        const list = DEALER_DATA[item.dealerKey] || [];
+        const found = list.find((x) => x.id === dealerId);
+        return !!(found && found.stale);
+      });
+    }
+
+    function updatePortfolioCalc() {
+      const xauOz = parseFloat(document.getElementById('xauCurrent').value) || 0;
+      const xagOz = parseFloat(document.getElementById('xagCurrent').value) || 0;
+      const eurUsd = parseFloat(document.getElementById('eurUsd').value) || 1.084;
+      const usdRsd = parseFloat(document.getElementById('usdRsd').value) || 107.95;
+      const eurRsd = parseFloat(document.getElementById('eurRsd').value) || 117.02;
+      const compareSrc = selectedCompareSource;
+
+      let totalUsd = 0;
+      let totalCostRsd = 0;
+      const itemQtyMap = {};
+      let specAuGrams = 0;
+      let specAgGrams = 0;
+
+      PORTFOLIO_ITEMS.forEach((item) => {
+        const slots = portfolioState[item.key];
+        const ozPrice = item.metal === 'xau' ? xauOz : xagOz;
+        let itemQty = 0;
+        let itemCostRsd = 0;
+
+        slots.forEach((sl) => {
+          itemQty += sl.qty;
+          if (sl.cur === 'RSD') itemCostRsd += sl.paid;
+          else if (sl.cur === 'EUR') itemCostRsd += sl.paid * eurRsd;
+          else if (sl.cur === 'USD') itemCostRsd += sl.paid * usdRsd;
+        });
+
+        itemQtyMap[item.key] = itemQty;
+        const grams = itemQty * item.ozFactor * TROY_OZ_TO_GRAMS;
+        const valUsd = itemQty * item.ozFactor * ozPrice;
+
+        let itemValRsd = valUsd * usdRsd;
+        let itemStale = false;
+        if (compareSrc !== 'spot') {
+          const list = DEALER_DATA[item.dealerKey] || [];
+          const found = list.find((x) => x.id === compareSrc);
+          const buyPrice = found ? Number(found.buy) || 0 : 0;
+          itemValRsd = itemQty * buyPrice;
+          itemStale = !!(found && found.stale && itemQty > 0);
+        }
+
+        if (selectedFilterKeys.has(item.key)) {
+          totalUsd += valUsd;
+          totalCostRsd += itemCostRsd;
+          if (item.metal === 'xau') specAuGrams += grams;
+          else specAgGrams += grams;
+        }
+
+        const cardEl = document.getElementById(`itemCard_${item.key}`);
+        if (cardEl) cardEl.classList.toggle('opacity-50', !selectedFilterKeys.has(item.key));
+
+        const metaEl = document.getElementById(`rowMeta_${item.key}`);
+        if (metaEl) metaEl.textContent = `${itemQty} kom · ${fmtNum(grams, 1)} g · tapni za unos`;
+
+        const valEl = document.getElementById(`rowVal_${item.key}`);
+        if (valEl) {
+          valEl.textContent = `${fmtNum(itemValRsd, 0)}${itemStale ? '*' : ''} RSD`;
+          valEl.className = `text-sm font-extrabold ${itemStale ? 'text-amber-300' : 'text-white'}`;
+        }
+
+        const pnlEl = document.getElementById(`rowPnl_${item.key}`);
+        if (pnlEl) {
+          const diff = itemValRsd - itemCostRsd;
+          const pct = itemCostRsd > 0 ? (diff / itemCostRsd) * 100 : 0;
+          const sign = diff > 0 ? '+' : '';
+          const cls = itemStale
+            ? 'text-amber-300'
+            : (diff > 0.01 ? 'text-emerald-400' : diff < -0.01 ? 'text-rose-400' : 'text-slate-400');
+          pnlEl.textContent = `${sign}${fmtNum(diff, 0)}${itemStale ? '*' : ''} RSD (${fmtPct(pct)})`;
+          pnlEl.className = `text-[11px] font-bold ${cls}`;
+        }
+      });
+
+      const activeItems = PORTFOLIO_ITEMS.filter((it) => selectedFilterKeys.has(it.key));
+      const specWeightsEl = document.getElementById('calcSpecWeights');
+      if (specWeightsEl) specWeightsEl.textContent = `Au: ${fmtNum(specAuGrams, 1)} g · Ag: ${fmtNum(specAgGrams, 1)} g`;
+
+      let totalRsd = totalUsd * usdRsd;
+      let compareAnyStale = false;
+      if (compareSrc !== 'spot') {
+        let dealerTotalRsd = 0;
+        activeItems.forEach((item) => {
+          const list = DEALER_DATA[item.dealerKey] || [];
+          const found = list.find((x) => x.id === compareSrc);
+          const buyPrice = found ? Number(found.buy) || 0 : 0;
+          if (found && found.stale && (itemQtyMap[item.key] || 0) > 0) compareAnyStale = true;
+          dealerTotalRsd += (itemQtyMap[item.key] || 0) * buyPrice;
+        });
+        totalRsd = dealerTotalRsd;
+        totalUsd = usdRsd > 0 ? totalRsd / usdRsd : 0;
+      }
+
+      const totalEur = eurRsd > 0 ? totalRsd / eurRsd : (eurUsd > 0 ? totalUsd / eurUsd : 0);
+      const costEur = eurRsd > 0 ? totalCostRsd / eurRsd : 0;
+
+      const valRsdEl = document.getElementById('calcValRsd');
+      if (valRsdEl) {
+        valRsdEl.innerHTML = `${fmtNum(totalRsd, 0)}${compareAnyStale ? '*' : ''} <span class="text-xs font-bold text-slate-400">RSD</span>`;
+        valRsdEl.classList.toggle('text-amber-300', compareAnyStale);
+        valRsdEl.classList.toggle('text-white', !compareAnyStale);
+      }
+      const valEurEl = document.getElementById('calcValEur');
+      if (valEurEl) valEurEl.textContent = `≈ ${fmtNum(totalEur, 2)}${compareAnyStale ? '*' : ''} €`;
+
+      const costRsdEl = document.getElementById('calcCostRsd');
+      if (costRsdEl) costRsdEl.innerHTML = `${fmtNum(totalCostRsd, 0)} <span class="text-xs font-bold text-slate-400">RSD</span>`;
+      const costEurEl = document.getElementById('calcCostEur');
+      if (costEurEl) costEurEl.textContent = `≈ ${fmtNum(costEur, 2)} €`;
+
+      const pnlRsd = totalRsd - totalCostRsd;
+      const pnlEur = totalEur - costEur;
+      const pnlPct = totalCostRsd > 0 ? (pnlRsd / totalCostRsd) * 100 : 0;
+
+      const isPos = pnlRsd > 0.01;
+      const isNeg = pnlRsd < -0.01;
+      const signRsd = pnlRsd > 0 ? '+' : '';
+      const signEur = pnlEur > 0 ? '+' : '';
+
+      const rsdEl = document.getElementById('calcPnlRsd');
+      const eurEl = document.getElementById('calcPnlEur');
+      const pctEl = document.getElementById('calcPnlPct');
+      const lblEl = document.getElementById('calcPnlLabel');
+      const boxEl = document.getElementById('calcPnLBox');
+
+      if (rsdEl) {
+        rsdEl.textContent = `${signRsd}${fmtNum(pnlRsd, 0)} RSD`;
+        rsdEl.className = `text-base sm:text-lg font-extrabold ${isPos ? 'text-emerald-300' : isNeg ? 'text-rose-300' : 'text-slate-200'}`;
+      }
+      if (eurEl) {
+        eurEl.textContent = `${signEur}${fmtNum(pnlEur, 2)} €`;
+        eurEl.className = `text-[11px] font-semibold mt-0.5 ${isPos ? 'text-emerald-200/80' : isNeg ? 'text-rose-200/80' : 'text-slate-400'}`;
+      }
+      if (pctEl) {
+        pctEl.textContent = fmtPct(pnlPct);
+        pctEl.className = `text-2xl font-black leading-none mt-1 ${isPos ? 'text-emerald-400' : isNeg ? 'text-rose-400' : 'text-slate-200'}`;
+      }
+      if (lblEl) {
+        lblEl.className = `text-[10px] font-bold uppercase tracking-wider ${isPos ? 'text-emerald-300/90' : isNeg ? 'text-rose-300/90' : 'text-slate-300'}`;
+      }
+      if (boxEl) {
+        boxEl.className = isPos
+          ? 'rounded-2xl bg-emerald-500/10 border border-emerald-400/35 px-4 py-3 flex items-center justify-between gap-3'
+          : isNeg
+            ? 'rounded-2xl bg-rose-500/10 border border-rose-400/35 px-4 py-3 flex items-center justify-between gap-3'
+            : 'rounded-2xl bg-slate-900/60 border border-blue-800/50 px-4 py-3 flex items-center justify-between gap-3';
+      }
+
+      renderComparePills();
+
+      // Otkupna vrednost kod srpskih trgovaca (za izabrani filter)
+      const dealers = [
+        { id: 'tavex', name: 'Tavex' },
+        { id: 'gaga', name: 'Gaga' },
+        { id: 'zs', name: 'Zlatni Standard' },
+        { id: 'as', name: 'Zlatara AS' }
+      ];
+      const buybackRows = dealers.map((d) => {
+        let sumBuyRsd = 0;
+        let hasStale = false;
+        const itemSpecs = activeItems.map((item) => {
+          const list = DEALER_DATA[item.dealerKey] || [];
+          const found = list.find((x) => x.id === d.id);
+          const buyPrice = found ? Number(found.buy) || 0 : 0;
+          const qty = itemQtyMap[item.key] || 0;
+          const itemStale = !!(found && found.stale);
+          if (itemStale && (qty > 0 || !activeItems.some((it) => (itemQtyMap[it.key] || 0) > 0))) {
+            hasStale = true;
+          }
+          const itemBuyRsd = qty * buyPrice;
+          sumBuyRsd += itemBuyRsd;
+          let itemPaidRsd = 0;
+          portfolioState[item.key].forEach((sl) => {
+            if (sl.cur === 'RSD') itemPaidRsd += sl.paid;
+            else if (sl.cur === 'EUR') itemPaidRsd += sl.paid * eurRsd;
+            else if (sl.cur === 'USD') itemPaidRsd += sl.paid * usdRsd;
+          });
+          return {
+            label: item.label,
+            dot: item.dot,
+            qty,
+            buyPrice,
+            itemBuyRsd,
+            itemPaidRsd,
+            itemDiff: itemBuyRsd - itemPaidRsd,
+            itemStale
+          };
+        });
+        const diff = sumBuyRsd - totalCostRsd;
+        const pct = totalCostRsd > 0 ? (diff / totalCostRsd) * 100 : 0;
+        return { id: d.id, name: d.name, sumBuyRsd, diff, pct, hasStale, itemSpecs };
+      });
+      const freshBuybacks = buybackRows.filter((r) => !r.hasStale && r.sumBuyRsd > 0);
+      const maxBuyback = freshBuybacks.length > 0
+        ? Math.max(...freshBuybacks.map((r) => r.sumBuyRsd))
+        : Math.max(...buybackRows.map((r) => r.sumBuyRsd));
+
+      const filterLabel = selectedFilterKeys.size === PORTFOLIO_ITEMS.length
+        ? 'Ukupno'
+        : activeItems.map((it) => it.shortLabel).join(', ');
+      const bbLabelEl = document.getElementById('calcBuybackFilterLabel');
+      if (bbLabelEl) bbLabelEl.textContent = filterLabel;
+
+      const bbContainer = document.getElementById('calcDealerBuybackList');
+      if (bbContainer) {
+        bbContainer.innerHTML = buybackRows.map((r) => {
+          const isBest = maxBuyback > 0 && r.sumBuyRsd === maxBuyback && (!r.hasStale || freshBuybacks.length === 0);
+          const sign = r.diff > 0 ? '+' : '';
+          const diffCls = r.diff > 0.01 ? 'text-emerald-400' : r.diff < -0.01 ? 'text-rose-400' : 'text-slate-400';
+          const borderCls = r.hasStale
+            ? 'border-amber-400/45 bg-[#0c2145]/90'
+            : (isBest ? 'border-amber-300/85 bg-gradient-to-r from-amber-400/12 to-[#0d244a]' : 'border-blue-900/50 bg-[#041029]/90');
+          const isOpen = openDealerSpec.has(r.id);
+
+          const hasAnyEntered = r.itemSpecs.some((sp) => sp.qty > 0 || sp.itemPaidRsd > 0);
+          const visibleSpecs = hasAnyEntered
+            ? r.itemSpecs.filter((sp) => sp.qty > 0 || sp.itemPaidRsd > 0)
+            : r.itemSpecs;
+          const specHtml = visibleSpecs.map((sp) => {
+            const spSign = sp.itemDiff > 0 ? '+' : '';
+            const spDiffCls = sp.itemDiff > 0.01 ? 'text-emerald-400' : sp.itemDiff < -0.01 ? 'text-rose-400' : 'text-slate-400';
+            const unitTxt = sp.buyPrice > 0 ? `${fmtNum(sp.buyPrice, 0)}${sp.itemStale ? '*' : ''} RSD/kom` : '—';
+            return `
+              <div class="flex items-center justify-between gap-2 py-1.5 border-b border-blue-900/40 last:border-b-0">
+                <div class="min-w-0">
+                  <div class="text-xs font-bold text-slate-100 flex items-center gap-1.5 whitespace-nowrap">
+                    <span class="w-1.5 h-1.5 rounded-full ${sp.dot} shrink-0"></span>
+                    <span>${sp.label}</span>
+                  </div>
+                  <div class="text-[10px] ${sp.itemStale ? 'text-amber-300/90' : 'text-slate-400'} mt-0.5">${sp.qty} kom × ${unitTxt}</div>
+                </div>
+                <div class="text-right shrink-0">
+                  <div class="text-xs font-extrabold ${sp.itemStale ? 'text-amber-300' : 'text-white'}">${fmtNum(sp.itemBuyRsd, 0)}${sp.itemStale ? '*' : ''} RSD</div>
+                  <div class="text-[10px] font-bold ${spDiffCls}">${spSign}${fmtNum(sp.itemDiff, 0)} RSD</div>
+                </div>
+              </div>
+            `;
+          }).join('');
+
+          const sumEur = eurRsd > 0 ? r.sumBuyRsd / eurRsd : 0;
+
+          return `
+            <div class="rounded-xl border ${borderCls} overflow-hidden transition">
+              <button type="button" data-toggle-dealer="${r.id}" class="dealer-spec-toggle w-full px-3 py-2 flex items-center justify-between gap-2 text-left hover:bg-slate-900/35 transition">
+                <div class="flex items-center gap-1.5 min-w-0">
+                  <span class="text-sm font-bold truncate ${r.hasStale ? 'text-amber-300' : 'text-white'}">${r.name}${r.hasStale ? '*' : ''}</span>
+                  ${isBest ? '<span class="text-[10px] font-bold uppercase px-1.5 py-0.5 rounded bg-amber-400/15 text-amber-300 border border-amber-300/70 shrink-0">Najviši</span>' : ''}
+                  ${r.hasStale ? '<span class="text-[10px] font-bold uppercase px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-300 border border-amber-300/80 shrink-0">* Prethodna</span>' : ''}
+                </div>
+                <div class="flex items-center gap-2 shrink-0">
+                  <div class="text-right">
+                    <div class="text-sm font-extrabold ${r.hasStale ? 'text-amber-300' : 'text-white'}">${fmtNum(r.sumBuyRsd, 0)}${r.hasStale ? '*' : ''} RSD</div>
+                    <div class="text-[11px] font-bold ${diffCls}">${sign}${fmtNum(r.diff, 0)} RSD (${fmtPct(r.pct)})</div>
+                  </div>
+                  <span id="dealerSpecChev_${r.id}" class="text-[11px] text-amber-300 transition-transform duration-200" style="transform: ${isOpen ? 'rotate(180deg)' : 'rotate(0deg)'}">▾</span>
+                </div>
+              </button>
+              <div id="dealerSpecDrawer_${r.id}" class="${isOpen ? '' : 'hidden'} border-t border-blue-900/50 bg-slate-950/60 px-3 py-2">
+                <div class="flex items-center justify-between text-[10px] font-bold uppercase tracking-wider text-slate-400 pb-1 mb-1 border-b border-blue-900/40">
+                  <span>Specifikacija (${filterLabel})</span>
+                  <span>≈ ${fmtNum(sumEur, 2)}${r.hasStale ? '*' : ''} €</span>
+                </div>
+                ${specHtml}
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+    }
+
+    function openCalcModal() {
+      const modal = document.getElementById('calcModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      const errEl = document.getElementById('calcPinError');
+      errEl.classList.add('hidden');
+      const savedPin = getSavedCalcPin();
+
+      if (calcUnlocked) {
+        document.getElementById('calcLockScreen').classList.add('hidden');
+        document.getElementById('calcBody').classList.remove('hidden');
+        document.getElementById('btnLockCalc').classList.remove('hidden');
+        document.getElementById('btnChangePinToggle').classList.remove('hidden');
+        renderCalcRows();
+        updatePortfolioCalc();
+      } else {
+        document.getElementById('calcLockScreen').classList.remove('hidden');
+        document.getElementById('calcBody').classList.add('hidden');
+        document.getElementById('btnLockCalc').classList.add('hidden');
+        document.getElementById('btnChangePinToggle').classList.add('hidden');
+        document.getElementById('calcChangePinDrawer').classList.add('hidden');
+        const pinIn = document.getElementById('calcPinInput');
+        const confirmIn = document.getElementById('calcPinConfirmInput');
+        const titleEl = document.getElementById('calcLockTitle');
+        const subEl = document.getElementById('calcLockSubtitle');
+        const btnEl = document.getElementById('btnUnlockCalc');
+        pinIn.value = '';
+        confirmIn.value = '';
+        if (!savedPin) {
+          titleEl.textContent = 'Postavi svoju lozinku';
+          subEl.textContent = 'Prvi put otvaraš kalkulator na ovom uređaju — izaberi svoju ličnu lozinku.';
+          pinIn.placeholder = 'Nova lozinka...';
+          confirmIn.classList.remove('hidden');
+          btnEl.textContent = 'Sačuvaj i otključaj';
+        } else {
+          titleEl.textContent = 'Zaštićen pristup';
+          subEl.textContent = 'Unesi lozinku da otvoriš kalkulator i pregled ulaganja';
+          pinIn.placeholder = 'Lozinka...';
+          confirmIn.classList.add('hidden');
+          btnEl.textContent = 'Otključaj';
+        }
+        setTimeout(() => pinIn.focus(), 50);
+      }
+    }
+
+    function tryUnlockCalc() {
+      const savedPin = getSavedCalcPin();
+      const val = document.getElementById('calcPinInput').value.trim();
+      const errEl = document.getElementById('calcPinError');
+      if (!savedPin) {
+        const conf = document.getElementById('calcPinConfirmInput').value.trim();
+        if (!val || val.length < 3) {
+          errEl.textContent = 'Lozinka mora imati najmanje 3 znaka.';
+          errEl.classList.remove('hidden');
+          return;
+        }
+        if (val !== conf) {
+          errEl.textContent = 'Lozinke se ne poklapaju.';
+          errEl.classList.remove('hidden');
+          return;
+        }
+        saveCalcPin(val);
+        calcUnlocked = true;
+        openCalcModal();
+        return;
+      }
+      if (val === savedPin) {
+        calcUnlocked = true;
+        openCalcModal();
+      } else {
+        errEl.textContent = 'Pogrešna lozinka. Pokušaj ponovo.';
+        errEl.classList.remove('hidden');
+      }
+    }
+
+    // standalone page opens directly
+    // btnCloseCalc navigates to index.html
+    document.getElementById('btnLockCalc').addEventListener('click', () => {
+      calcUnlocked = false;
+      openCalcModal();
+    });
+    document.getElementById('btnChangePinToggle').addEventListener('click', () => {
+      const dr = document.getElementById('calcChangePinDrawer');
+      const isHidden = dr.classList.toggle('hidden');
+      document.getElementById('calcChangePinMsg').classList.add('hidden');
+      if (!isHidden) {
+        document.getElementById('calcOldPinInput').value = '';
+        document.getElementById('calcNewPinInput').value = '';
+        document.getElementById('calcNewPinConfirmInput').value = '';
+      }
+    });
+    document.getElementById('btnCloseChangePin').addEventListener('click', () => {
+      document.getElementById('calcChangePinDrawer').classList.add('hidden');
+    });
+    document.getElementById('btnSaveNewPin').addEventListener('click', () => {
+      const oldV = document.getElementById('calcOldPinInput').value.trim();
+      const newV = document.getElementById('calcNewPinInput').value.trim();
+      const confV = document.getElementById('calcNewPinConfirmInput').value.trim();
+      const msgEl = document.getElementById('calcChangePinMsg');
+      msgEl.classList.remove('hidden', 'text-emerald-400', 'text-rose-400');
+      if (oldV !== getSavedCalcPin()) {
+        msgEl.textContent = 'Trenutna lozinka nije tačna.';
+        msgEl.classList.add('text-rose-400');
+        return;
+      }
+      if (!newV || newV.length < 3) {
+        msgEl.textContent = 'Nova lozinka mora imati bar 3 znaka.';
+        msgEl.classList.add('text-rose-400');
+        return;
+      }
+      if (newV !== confV) {
+        msgEl.textContent = 'Nove lozinke se ne poklapaju.';
+        msgEl.classList.add('text-rose-400');
+        return;
+      }
+      saveCalcPin(newV);
+      msgEl.textContent = '✓ Lozinka uspešno promenjena';
+      msgEl.classList.add('text-emerald-400');
+      setTimeout(() => {
+        document.getElementById('calcChangePinDrawer').classList.add('hidden');
+      }, 1400);
+    });
+    document.getElementById('btnUnlockCalc').addEventListener('click', tryUnlockCalc);
+    document.getElementById('calcPinInput').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') tryUnlockCalc();
+    });
+    document.getElementById('calcPinConfirmInput').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') tryUnlockCalc();
+    });
+
+    document.getElementById('calcDealerBuybackList').addEventListener('click', (e) => {
+      const btn = e.target.closest('.dealer-spec-toggle');
+      if (!btn) return;
+      const id = btn.dataset.toggleDealer;
+      const drawer = document.getElementById(`dealerSpecDrawer_${id}`);
+      const chev = document.getElementById(`dealerSpecChev_${id}`);
+      if (!drawer) return;
+      const nowHidden = drawer.classList.toggle('hidden');
+      if (nowHidden) openDealerSpec.delete(id);
+      else openDealerSpec.add(id);
+      if (chev) chev.style.transform = nowHidden ? 'rotate(0deg)' : 'rotate(180deg)';
+    });
+
+    document.getElementById('calcRowsContainer').addEventListener('click', (e) => {
+      const lockBtn = e.target.closest('.slot-lock');
+      if (lockBtn) {
+        const key = lockBtn.dataset.lockKey;
+        const slot = parseInt(lockBtn.dataset.lockSlot, 10);
+        if (key && !Number.isNaN(slot)) {
+          portfolioState[key][slot].locked = !portfolioState[key][slot].locked;
+          saveCalcState();
+          renderCalcRows();
+          updatePortfolioCalc();
+        }
+        return;
+      }
+      const clearBtn = e.target.closest('.slot-clear');
+      if (clearBtn) {
+        const key = clearBtn.dataset.clearKey;
+        const slot = parseInt(clearBtn.dataset.clearSlot, 10);
+        if (key && !Number.isNaN(slot) && slot > 0 && !portfolioState[key][slot].locked) {
+          portfolioState[key].splice(slot, 1);
+          portfolioState[key].push({ qty: 0, paid: 0, cur: 'RSD', locked: false });
+          visibleSlotsCount[key] = Math.max(1, (visibleSlotsCount[key] || 1) - 1);
+          saveCalcState();
+          renderCalcRows();
+          updatePortfolioCalc();
+        }
+        return;
+      }
+      const addBtn = e.target.closest('.slot-add');
+      if (addBtn) {
+        const key = addBtn.dataset.addSlot;
+        if (key) {
+          visibleSlotsCount[key] = Math.min(SLOTS_COUNT, (visibleSlotsCount[key] || 1) + 1);
+          openItemDrawers.add(key);
+          renderCalcRows();
+          updatePortfolioCalc();
+        }
+        return;
+      }
+      const toggleBtn = e.target.closest('.slot-toggle');
+      if (!toggleBtn) return;
+      const key = toggleBtn.dataset.toggleItem;
+      const drawer = document.getElementById(`slotDrawer_${key}`);
+      if (!drawer) return;
+      const nowHidden = drawer.classList.toggle('hidden');
+      if (nowHidden) openItemDrawers.delete(key);
+      else openItemDrawers.add(key);
+    });
+
+    document.getElementById('calcRowsContainer').addEventListener('input', (e) => {
+      const key = e.target.dataset.key;
+      const slot = parseInt(e.target.dataset.slot, 10);
+      const field = e.target.dataset.field;
+      if (!key || Number.isNaN(slot) || !field || portfolioState[key][slot].locked) return;
+      if (field === 'qty' || field === 'paid') {
+        portfolioState[key][slot][field] = Math.max(0, parseFloat(e.target.value) || 0);
+        updatePortfolioCalc();
+        saveCalcState();
+      }
+    });
+
+    document.getElementById('calcRowsContainer').addEventListener('change', (e) => {
+      const key = e.target.dataset.key;
+      const slot = parseInt(e.target.dataset.slot, 10);
+      const field = e.target.dataset.field;
+      if (!key || Number.isNaN(slot) || field !== 'cur' || portfolioState[key][slot].locked) return;
+      portfolioState[key][slot].cur = e.target.value;
+      updatePortfolioCalc();
+      saveCalcState();
+    });
+
+    const selectedFilterKeys = new Set(PORTFOLIO_ITEMS.map((it) => it.key));
+    let selectedCompareSource = 'spot';
+    const COMPARE_LABELS = {
+      spot: 'Berza (Spot)',
+      gaga: 'Gaga (otkup)',
+      zs: 'Zlatni Standard',
+      tavex: 'Tavex (otkup)',
+      as: 'Zlatara AS'
+    };
+
+    function renderFilterPills() {
+      const allSelected = selectedFilterKeys.size === PORTFOLIO_ITEMS.length;
+      const summaryEl = document.getElementById('calcFilterSummaryText');
+      if (summaryEl) {
+        summaryEl.textContent = allSelected
+          ? `Ukupno (${PORTFOLIO_ITEMS.length})`
+          : PORTFOLIO_ITEMS.filter((it) => selectedFilterKeys.has(it.key)).map((it) => it.shortLabel).join(', ');
+      }
+      document.querySelectorAll('.calc-pill').forEach((btn) => {
+        const key = btn.dataset.filter;
+        const active = key === 'all' ? allSelected : (!allSelected && selectedFilterKeys.has(key));
+        const item = PORTFOLIO_ITEMS.find((it) => it.key === key);
+        const label = key === 'all' ? `Ukupno (${PORTFOLIO_ITEMS.length})` : (item ? item.shortLabel : key);
+        btn.innerHTML = `<span>${label}</span><span class="${active ? '' : 'opacity-0'}">✓</span>`;
+        btn.className = active
+          ? 'calc-pill w-full flex items-center justify-between px-2.5 py-1.5 rounded-xl text-[11px] font-bold uppercase tracking-wide whitespace-nowrap gap-2 border border-amber-300/85 bg-amber-400/15 text-amber-300 text-left'
+          : 'calc-pill w-full flex items-center justify-between px-2.5 py-1.5 rounded-xl text-[11px] font-medium uppercase tracking-wide whitespace-nowrap gap-2 border border-transparent text-slate-200 hover:border-amber-300/80 hover:bg-slate-800/80 text-left';
+      });
+    }
+
+    function closeDropdown(drawerId, btnId, chevId) {
+      const dr = document.getElementById(drawerId);
+      const b = document.getElementById(btnId);
+      const ch = document.getElementById(chevId);
+      if (dr) dr.classList.add('hidden');
+      if (b) b.setAttribute('aria-expanded', 'false');
+      if (ch) ch.style.transform = 'rotate(0deg)';
+    }
+
+    document.getElementById('calcFilterPills').addEventListener('click', (e) => {
+      const btn = e.target.closest('.calc-pill');
+      if (!btn) return;
+      const key = btn.dataset.filter;
+      if (key === 'all') {
+        PORTFOLIO_ITEMS.forEach((it) => selectedFilterKeys.add(it.key));
+      } else {
+        selectedFilterKeys.clear();
+        selectedFilterKeys.add(key);
+      }
+      renderFilterPills();
+      updatePortfolioCalc();
+      closeDropdown('calcFilterDrawer', 'calcFilterToggleBtn', 'calcFilterChev');
+    });
+
+    function renderComparePills() {
+      const sumEl = document.getElementById('calcCompareSummaryText');
+      const selStale = isDealerStaleForActive(selectedCompareSource);
+      const selBase = COMPARE_LABELS[selectedCompareSource] || 'Berza (Spot)';
+      if (sumEl) {
+        sumEl.textContent = selBase + (selStale ? '*' : '');
+        sumEl.className = `text-[11px] font-bold uppercase tracking-wide truncate ${selStale ? 'text-amber-300' : 'text-emerald-300'}`;
+      }
+      const chevEl = document.getElementById('calcCompareChev');
+      if (chevEl) {
+        chevEl.className = `text-[11px] transition-transform duration-200 ${selStale ? 'text-amber-300' : 'text-emerald-300'}`;
+      }
+      document.querySelectorAll('.compare-pill').forEach((btn) => {
+        const src = btn.dataset.source;
+        const active = src === selectedCompareSource;
+        const staleItem = isDealerStaleForActive(src);
+        const label = (COMPARE_LABELS[src] || src) + (staleItem ? '*' : '');
+        btn.innerHTML = `<span>${label}</span><span class="${active ? '' : 'opacity-0'}">✓</span>`;
+        if (active) {
+          btn.className = staleItem
+            ? 'compare-pill w-full flex items-center justify-between px-2.5 py-1.5 rounded-xl text-[11px] font-bold uppercase tracking-wide whitespace-nowrap gap-2 border border-amber-300/85 bg-amber-500/15 text-amber-300 text-left'
+            : 'compare-pill w-full flex items-center justify-between px-2.5 py-1.5 rounded-xl text-[11px] font-bold uppercase tracking-wide whitespace-nowrap gap-2 border border-amber-300/85 bg-emerald-500/15 text-emerald-300 text-left';
+        } else {
+          btn.className = staleItem
+            ? 'compare-pill w-full flex items-center justify-between px-2.5 py-1.5 rounded-xl text-[11px] font-medium uppercase tracking-wide whitespace-nowrap gap-2 border border-transparent text-amber-300 hover:border-amber-300/80 hover:bg-slate-800/80 text-left'
+            : 'compare-pill w-full flex items-center justify-between px-2.5 py-1.5 rounded-xl text-[11px] font-medium uppercase tracking-wide whitespace-nowrap gap-2 border border-transparent text-slate-200 hover:border-amber-300/80 hover:bg-slate-800/80 text-left';
+        }
+      });
+    }
+
+    document.getElementById('calcFilterToggleBtn').addEventListener('click', (e) => {
+      e.stopPropagation();
+      closeDropdown('calcCompareDrawer', 'calcCompareToggleBtn', 'calcCompareChev');
+      const drawer = document.getElementById('calcFilterDrawer');
+      const chev = document.getElementById('calcFilterChev');
+      const btn = document.getElementById('calcFilterToggleBtn');
+      const nowHidden = drawer.classList.toggle('hidden');
+      btn.setAttribute('aria-expanded', String(!nowHidden));
+      if (chev) chev.style.transform = nowHidden ? 'rotate(0deg)' : 'rotate(180deg)';
+    });
+
+    document.getElementById('calcCompareToggleBtn').addEventListener('click', (e) => {
+      e.stopPropagation();
+      closeDropdown('calcFilterDrawer', 'calcFilterToggleBtn', 'calcFilterChev');
+      const drawer = document.getElementById('calcCompareDrawer');
+      const chev = document.getElementById('calcCompareChev');
+      const btn = document.getElementById('calcCompareToggleBtn');
+      const nowHidden = drawer.classList.toggle('hidden');
+      btn.setAttribute('aria-expanded', String(!nowHidden));
+      if (chev) chev.style.transform = nowHidden ? 'rotate(0deg)' : 'rotate(180deg)';
+    });
+
+    document.getElementById('calcComparePills').addEventListener('click', (e) => {
+      const btn = e.target.closest('.compare-pill');
+      if (!btn) return;
+      selectedCompareSource = btn.dataset.source;
+      renderComparePills();
+      updatePortfolioCalc();
+      closeDropdown('calcCompareDrawer', 'calcCompareToggleBtn', 'calcCompareChev');
+    });
+
+    document.addEventListener('click', (e) => {
+      const fDrawer = document.getElementById('calcFilterDrawer');
+      const fBtn = document.getElementById('calcFilterToggleBtn');
+      if (fDrawer && !fDrawer.classList.contains('hidden') && !fDrawer.contains(e.target) && !fBtn.contains(e.target)) {
+        closeDropdown('calcFilterDrawer', 'calcFilterToggleBtn', 'calcFilterChev');
+      }
+      const cDrawer = document.getElementById('calcCompareDrawer');
+      const cBtn = document.getElementById('calcCompareToggleBtn');
+      if (cDrawer && !cDrawer.classList.contains('hidden') && !cDrawer.contains(e.target) && !cBtn.contains(e.target)) {
+        closeDropdown('calcCompareDrawer', 'calcCompareToggleBtn', 'calcCompareChev');
+      }
+    });
+
+    let resetConfirmTimer = null;
+    document.getElementById('btnResetCalc').addEventListener('click', (e) => {
+      const btn = e.currentTarget;
+      if (btn.dataset.armed !== '1') {
+        btn.dataset.armed = '1';
+        btn.textContent = 'Potvrdi reset?';
+        btn.classList.add('text-rose-300');
+        clearTimeout(resetConfirmTimer);
+        resetConfirmTimer = setTimeout(() => {
+          btn.dataset.armed = '0';
+          btn.textContent = 'Resetuj unose u kalkulatoru';
+          btn.classList.remove('text-rose-300');
+        }, 3000);
+        return;
+      }
+      clearTimeout(resetConfirmTimer);
+      btn.dataset.armed = '0';
+      btn.textContent = 'Resetuj unose u kalkulatoru';
+      btn.classList.remove('text-rose-300');
+      PORTFOLIO_ITEMS.forEach(({ key }) => {
+        portfolioState[key] = emptySlots();
+        visibleSlotsCount[key] = 1;
+      });
+      try { localStorage.removeItem(CALC_STORAGE_KEY); } catch (err) {}
+      renderCalcRows();
+      updatePortfolioCalc();
+    });
+
+    renderComparePills();
+    renderFilterPills();
+
+    loadCalcState();
+    renderCalcRows();
+
+    
+
+    window.addEventListener('storage', (e) => {
+      if (e.key === STORAGE_KEY) {
+        loadMarketFromStorage();
+        if (calcUnlocked) updatePortfolioCalc();
+      }
+    });
+
+    openCalcModal();
+    refreshMarketFromPodaci();
+  </script>
+</body>
+</html>
