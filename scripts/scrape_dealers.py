@@ -356,20 +356,23 @@ def _fetch_zlatara_as_playwright(url: str) -> dict[str, tuple[int, int]]:
                     lo_b, hi_b = 3500, 25000
 
                     # Try explicit buy/otkup label first
-                    m_buy = re.search(
-                        r"Otkupna\s+cena[^\d]{0,40}([\d.]+(?:,\d{2})?)\s*(?:RSD|din)(?!\s*/\s*g\b)",
-                        clean_txt,
-                        re.I,
-                    )
-                    if m_buy:
-                        cand_b = _to_int_rsd(m_buy.group(1))
-                        if cand_b and lo_b <= cand_b <= hi_b:
-                            buy_v = cand_b
+                    for b_pat in (
+                        r"Otkupna\s+cena[^\d]{0,50}([\d.]+(?:,\d{2})?)\s*(?:RSD|din)(?!\s*/\s*g\b)",
+                        r"(?:Otkupljujemo|Otkup)\b[^\d]{0,40}([\d.]+(?:,\d{2})?)\s*(?:RSD|din)(?!\s*/\s*g\b)",
+                        r"Mi\s+kupujemo[^\d]{0,40}([\d.]+(?:,\d{2})?)\s*(?:RSD|din)(?!\s*/\s*g\b)",
+                    ):
+                        m_buy = re.search(b_pat, clean_txt, re.I)
+                        if m_buy:
+                            cand_b = _to_int_rsd(m_buy.group(1))
+                            if cand_b and lo_b <= cand_b <= hi_b:
+                                buy_v = cand_b
+                                break
 
                     # Try explicit single-unit sell price before any bulk/promo text
                     m_sell_zone = re.search(r"\b10\+\s*kom|\bPopust\s+na\s+količinu|\bAkcijsk[ae]\s+cen[ae]", clean_txt, re.I)
                     sell_zone = clean_txt[:m_sell_zone.start()] if m_sell_zone else clean_txt
                     for pat in (
+                        r"([\d.]+(?:,\d{2})?)\s*RSD\s*//",
                         r"Cena\s+proizvoda[^\d]{0,40}([\d.]+(?:,\d{2})?)\s*(?:RSD|din)(?!\s*/\s*g\b)",
                         r"([\d.]+(?:,\d{2})?)\s*RSD\s*/\s*kom\.?",
                     ):
@@ -394,8 +397,8 @@ def _fetch_zlatara_as_playwright(url: str) -> dict[str, tuple[int, int]]:
                         out["phil1oz"] = (sell_v, buy_v)
                     else:
                         # Print short diagnostic snippet so we can see exact wording if still missed
-                        m_ctx = re.search(r"Otkupna\s+cena|Cena\s+proizvoda|\d\.\d{3},\d{2}\s*RSD", clean_txt, re.I)
-                        snippet = clean_txt[max(0, m_ctx.start() - 80):m_ctx.start() + 260] if m_ctx else clean_txt[:260]
+                        m_ctx = re.search(r"otkup|kupuj", clean_txt, re.I)
+                        snippet = clean_txt[max(0, m_ctx.start() - 40):m_ctx.start() + 220] if m_ctx else clean_txt[:240]
                         print(f"[as] phil1oz diag: sell={sell_v}, buy={buy_v} | {snippet}")
                 except Exception as exc_p:
                     print(f"[as] phil1oz direct error: {exc_p}")
