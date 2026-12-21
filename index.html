@@ -3235,13 +3235,36 @@
         }).filter(Boolean).sort((a, b) => a.t - b.t);
         const spanOk = pts.length >= 8 && (pts[pts.length - 1].t - pts[0].t) >= 48 * 3600 * 1000;
         if (spanOk) {
+          const DAYS_SHORT_SR = ['Ned', 'Pon', 'Uto', 'Sre', 'Čet', 'Pet', 'Sub'];
+          const todayDayKey = `${nowD.getFullYear()}-${pad(nowD.getMonth() + 1)}-${pad(nowD.getDate())}`;
+          const todayMid = new Date(nowD.getFullYear(), nowD.getMonth(), nowD.getDate()).getTime();
           const pastPts = pts.filter((p) => p.ts !== curHourKey);
           const sampled = downsamplePoints(pastPts, 15);
-          const labels = sampled.map((p) => `${pad(p.d.getDate())}.${pad(p.d.getMonth() + 1)} ${pad(p.d.getHours())}:00`);
-          const vals = sampled.map((p) => p.v);
-          labels.push('Sad');
+          const seenDays = new Set();
+          const labels = [];
+          const tooltipLabels = [];
+          const vals = [];
+          sampled.forEach((p) => {
+            const dk = `${p.d.getFullYear()}-${pad(p.d.getMonth() + 1)}-${pad(p.d.getDate())}`;
+            const pMid = new Date(p.d.getFullYear(), p.d.getMonth(), p.d.getDate()).getTime();
+            const dayDiff = Math.round((todayMid - pMid) / 86400000);
+            const dd = pad(p.d.getDate());
+            const mm = pad(p.d.getMonth() + 1);
+            const hh = pad(p.d.getHours());
+            tooltipLabels.push(`${DAYS_SHORT_SR[p.d.getDay()]} ${dd}.${mm}. ${hh}:00`);
+            if (!seenDays.has(dk)) {
+              seenDays.add(dk);
+              const relLbl = dayDiff <= 0 ? 'Danas' : (dayDiff === 1 ? 'Juče' : `Pre ${dayDiff}d`);
+              labels.push(relLbl);
+            } else {
+              labels.push('');
+            }
+            vals.push(p.v);
+          });
+          tooltipLabels.push(`Danas ${pad(nowD.getDate())}.${pad(nowD.getMonth() + 1)}. (sad)`);
+          labels.push(seenDays.has(todayDayKey) ? '' : 'Danas');
           vals.push(curOz);
-          return { labels, data: vals.map(conv) };
+          return { labels, tooltipLabels, data: vals.map(conv), flatX: true };
         }
         const labels = ['-3d', '-2d 12h', '-2d', '-1d 12h', '-1d', '-12h', 'Sad'];
         const base = prevOz * (isXau ? 0.994 : 0.988);
@@ -3260,20 +3283,25 @@
         }).filter(Boolean).sort((a, b) => a.t - b.t);
         const spanOk = pts.length >= 5 && (pts[pts.length - 1].t - pts[0].t) >= 4 * 86400 * 1000;
         if (spanOk) {
-          const labels = pts.map((p) => {
+          const DAYS_SHORT_SR = ['Ned', 'Pon', 'Uto', 'Sre', 'Čet', 'Pet', 'Sub'];
+          const todayKey = `${nowD.getFullYear()}-${pad(nowD.getMonth() + 1)}-${pad(nowD.getDate())}`;
+          const todayDDMM = `${pad(nowD.getDate())}.${pad(nowD.getMonth() + 1)}.`;
+          const labels = pts.map((p) => DAYS_SHORT_SR[p.d.getDay()]);
+          const tooltipLabels = pts.map((p) => {
             const [, m, d] = p.date.split('-');
-            return `${d}.${m}.`;
+            return `${DAYS_SHORT_SR[p.d.getDay()]}, ${d}.${m}.`;
           });
           const vals = pts.map((p) => p.v);
-          const todayKey = `${nowD.getFullYear()}-${pad(nowD.getMonth() + 1)}-${pad(nowD.getDate())}`;
           if (pts[pts.length - 1].date === todayKey) {
             labels[labels.length - 1] = 'Danas';
+            tooltipLabels[tooltipLabels.length - 1] = `Danas, ${todayDDMM}`;
             vals[vals.length - 1] = curOz;
           } else {
             labels.push('Danas');
+            tooltipLabels.push(`Danas, ${todayDDMM}`);
             vals.push(curOz);
           }
-          return { labels, data: vals.map(conv) };
+          return { labels, tooltipLabels, data: vals.map(conv), flatX: true };
         }
         const labels = ['-6d', '-5d', '-4d', '-3d', '-2d', 'Juče', 'Danas'];
         const rawWeekRef = Number(WEEKLY_BASE_PRICES[metal]);
@@ -3334,7 +3362,8 @@
     function renderXagRangeChart() {
       const canvas = document.getElementById('xagRangeChart');
       if (!canvas) return;
-      const { labels, data } = buildXagRangeSeries(xagChartRange);
+      const series = buildXagRangeSeries(xagChartRange);
+      const { labels, data, tooltipLabels, flatX } = series;
       updateRangePctFooter('xag', xagChartRange, data);
       const unitSym = xagUnitMode === 'eur_g' ? '€/g' : '$/oz';
 
@@ -3362,12 +3391,18 @@
               legend: { display: false },
               tooltip: {
                 callbacks: {
+                  title: (items) => {
+                    const i = items && items[0] ? items[0].dataIndex : -1;
+                    if (tooltipLabels && tooltipLabels[i]) return tooltipLabels[i];
+                    const lbl = items && items[0] ? items[0].label : '';
+                    return Array.isArray(lbl) ? lbl.join(', ') : lbl;
+                  },
                   label: (ctx) => `${fmtNum(ctx.parsed.y, 2)} ${unitSym}`
                 }
               }
             },
             scales: {
-              x: { ticks: { color: '#94a3b8', font: { size: 11 } }, grid: { color: 'rgba(148,163,184,0.08)' } },
+              x: { ticks: { color: '#94a3b8', font: { size: 10.5 }, maxRotation: flatX ? 0 : 45, minRotation: 0, autoSkip: !flatX, padding: 6 }, grid: { color: 'rgba(148,163,184,0.08)' } },
               y: {
                 ticks: {
                   color: '#94a3b8',
@@ -3386,6 +3421,18 @@
         xagRangeChartInstance.data.datasets[0].label = `Srebro (${unitSym})`;
         xagRangeChartInstance.data.datasets[0].data = data;
         xagRangeChartInstance.options.plugins.tooltip.callbacks.label = (ctx) => `${fmtNum(ctx.parsed.y, 2)} ${unitSym}`;
+        xagRangeChartInstance.options.plugins.tooltip.callbacks.title = (items) => {
+          const i = items && items[0] ? items[0].dataIndex : -1;
+          if (tooltipLabels && tooltipLabels[i]) return tooltipLabels[i];
+          const lbl = items && items[0] ? items[0].label : '';
+          return Array.isArray(lbl) ? lbl.join(', ') : lbl;
+        };
+        if (xagRangeChartInstance.options.scales && xagRangeChartInstance.options.scales.x && xagRangeChartInstance.options.scales.x.ticks) {
+          xagRangeChartInstance.options.scales.x.ticks.maxRotation = flatX ? 0 : 45;
+          xagRangeChartInstance.options.scales.x.ticks.minRotation = 0;
+          xagRangeChartInstance.options.scales.x.ticks.autoSkip = !flatX;
+          xagRangeChartInstance.options.scales.x.ticks.font = { size: flatX ? 10.5 : 11 };
+        }
         xagRangeChartInstance.update('none');
       }
     }
@@ -3450,7 +3497,8 @@
     function renderXauRangeChart() {
       const canvas = document.getElementById('xauRangeChart');
       if (!canvas) return;
-      const { labels, data } = buildXauRangeSeries(xauChartRange);
+      const series = buildXauRangeSeries(xauChartRange);
+      const { labels, data, tooltipLabels, flatX } = series;
       updateRangePctFooter('xau', xauChartRange, data);
       const unitSym = xauUnitMode === 'eur_g' ? '€/g' : '$/oz';
 
@@ -3478,12 +3526,18 @@
               legend: { display: false },
               tooltip: {
                 callbacks: {
+                  title: (items) => {
+                    const i = items && items[0] ? items[0].dataIndex : -1;
+                    if (tooltipLabels && tooltipLabels[i]) return tooltipLabels[i];
+                    const lbl = items && items[0] ? items[0].label : '';
+                    return Array.isArray(lbl) ? lbl.join(', ') : lbl;
+                  },
                   label: (ctx) => `${fmtNum(ctx.parsed.y, 2)} ${unitSym}`
                 }
               }
             },
             scales: {
-              x: { ticks: { color: '#94a3b8', font: { size: 11 } }, grid: { color: 'rgba(148,163,184,0.08)' } },
+              x: { ticks: { color: '#94a3b8', font: { size: 10.5 }, maxRotation: flatX ? 0 : 45, minRotation: 0, autoSkip: !flatX, padding: 6 }, grid: { color: 'rgba(148,163,184,0.08)' } },
               y: {
                 ticks: {
                   color: '#94a3b8',
@@ -3502,6 +3556,18 @@
         xauRangeChartInstance.data.datasets[0].label = `Zlato (${unitSym})`;
         xauRangeChartInstance.data.datasets[0].data = data;
         xauRangeChartInstance.options.plugins.tooltip.callbacks.label = (ctx) => `${fmtNum(ctx.parsed.y, 2)} ${unitSym}`;
+        xauRangeChartInstance.options.plugins.tooltip.callbacks.title = (items) => {
+          const i = items && items[0] ? items[0].dataIndex : -1;
+          if (tooltipLabels && tooltipLabels[i]) return tooltipLabels[i];
+          const lbl = items && items[0] ? items[0].label : '';
+          return Array.isArray(lbl) ? lbl.join(', ') : lbl;
+        };
+        if (xauRangeChartInstance.options.scales && xauRangeChartInstance.options.scales.x && xauRangeChartInstance.options.scales.x.ticks) {
+          xauRangeChartInstance.options.scales.x.ticks.maxRotation = flatX ? 0 : 45;
+          xauRangeChartInstance.options.scales.x.ticks.minRotation = 0;
+          xauRangeChartInstance.options.scales.x.ticks.autoSkip = !flatX;
+          xauRangeChartInstance.options.scales.x.ticks.font = { size: flatX ? 10.5 : 11 };
+        }
         if (xauRangeChartInstance.options.scales && xauRangeChartInstance.options.scales.y && xauRangeChartInstance.options.scales.y.ticks) {
           xauRangeChartInstance.options.scales.y.ticks.callback = (v) => `${fmtNum(v, xauUnitMode === 'eur_g' ? 2 : 0)}`;
         }
