@@ -1,28 +1,28 @@
 {
-  "updated": "21.12.2026 10:48",
+  "updated": "21.12.2026 11:43",
   "dealers": {
     "ah5": [
       {
         "id": "gaga",
         "name": "Gaga",
-        "sell": 70025,
-        "buy": 64579,
+        "sell": 69909,
+        "buy": 64473,
         "stale": false,
         "unavailable": false
       },
       {
         "id": "zs",
         "name": "Zlatni Standard",
-        "sell": 70225,
-        "buy": 65244,
+        "sell": 70103,
+        "buy": 65128,
         "stale": false,
         "unavailable": false
       },
       {
         "id": "tavex",
         "name": "Tavex",
-        "sell": 70555,
-        "buy": 67038,
+        "sell": 70500,
+        "buy": 66996,
         "stale": false,
         "unavailable": false
       },
@@ -40,24 +40,24 @@
       {
         "id": "gaga",
         "name": "Gaga",
-        "sell": 135963,
-        "buy": 129158,
+        "sell": 135731,
+        "buy": 128946,
         "stale": false,
         "unavailable": false
       },
       {
         "id": "zs",
         "name": "Zlatni Standard",
-        "sell": 137220,
-        "buy": 129196,
+        "sell": 136966,
+        "buy": 128956,
         "stale": false,
         "unavailable": false
       },
       {
         "id": "tavex",
         "name": "Tavex",
-        "sell": 137495,
-        "buy": 131368,
+        "sell": 137388,
+        "buy": 131285,
         "stale": false,
         "unavailable": false
       },
@@ -75,24 +75,24 @@
       {
         "id": "gaga",
         "name": "Gaga",
-        "sell": 418691,
-        "buy": 401725,
+        "sell": 417969,
+        "buy": 401066,
         "stale": false,
         "unavailable": false
       },
       {
         "id": "zs",
         "name": "Zlatni Standard",
-        "sell": 421536,
-        "buy": 401042,
+        "sell": 420757,
+        "buy": 400295,
         "stale": false,
         "unavailable": false
       },
       {
         "id": "tavex",
         "name": "Tavex",
-        "sell": 405784,
-        "buy": 405784,
+        "sell": 405527,
+        "buy": 405527,
         "stale": false,
         "unavailable": false
       },
@@ -110,8 +110,8 @@
       {
         "id": "gaga",
         "name": "Gaga",
-        "sell": 6937,
-        "buy": 4708,
+        "sell": 6933,
+        "buy": 4703,
         "stale": false,
         "unavailable": false
       },
@@ -127,8 +127,8 @@
       {
         "id": "tavex",
         "name": "Tavex",
-        "sell": 7004,
-        "buy": 5030,
+        "sell": 7008,
+        "buy": 5036,
         "stale": false,
         "unavailable": false
       },
@@ -167,8 +167,8 @@
     }
   },
   "spot": {
-    "xau": 3648.81,
-    "xag": 42.71,
+    "xau": 3645.7,
+    "xag": 42.86,
     "eurUsd": 1.0683,
     "eurRsd": 117.74,
     "usdRsd": 110.21
@@ -178,7 +178,7 @@
       "title": "Gold Steadies as Traders Track Higher Dollar Ahead of Key Data",
       "source": "Bloomberg",
       "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOUjc4REdsMTEtbTM5RWR0MENPRU9aWGhFM2hYdjhfWFdhOVFVNGFSSFNoSXhmQjBJb2dFWXdzU2lORDRIYUQzN1dIMjhuTlV1Ty12TWotVC1wOWxDUVJKWmlQVGgyZkthWjJPZFNlVUZrdlpQTXBibHZIQXd4cld6ZWc3T2s4R1h1Q1lqU2lYYlZ0Ri1Qa2lMWW5vNEgtMjhaNkE1ZEtjVDBlMmFLYTliZ1dEdw?oc=5",
-      "time": "07:47"
+      "time": "09:59"
     },
     {
       "title": "World’s Largest Gold Mine Set to Grow Even Bigger",
@@ -213,11 +213,6 @@
   ],
   "history": {
     "hourly": [
-      {
-        "ts": "2026-12-16T08:00",
-        "xau": 3681.17,
-        "xag": 42.41
-      },
       {
         "ts": "2026-12-16T09:00",
         "xau": 3665.01,
@@ -572,6 +567,11 @@
         "ts": "2026-12-21T10:00",
         "xau": 3648.81,
         "xag": 42.71
+      },
+      {
+        "ts": "2026-12-21T11:00",
+        "xau": 3645.7,
+        "xag": 42.86
       }
     ],
     "daily": [
@@ -607,8 +607,8 @@
       },
       {
         "date": "2026-12-21",
-        "xau": 3648.81,
-        "xag": 42.71
+        "xau": 3645.7,
+        "xag": 42.86
       }
     ]
   }
