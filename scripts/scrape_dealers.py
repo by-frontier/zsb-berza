@@ -334,37 +334,84 @@ def _fetch_zlatara_as_playwright(url: str) -> dict[str, tuple[int, int]]:
                     except Exception:
                         pass
 
-            # Switch to "Srebro" tab/button/select for silver Filharmonija 1 oz
+            # Switch to "Investiciono srebro" / "Srebro" tab (skip "ZLATO I SREBRO" header links)
             if "phil1oz" not in out:
                 try:
-                    clicked_srebro = page.evaluate("""() => {
-                        const els = Array.from(document.querySelectorAll('button, a, [role="tab"], li, div, span'));
-                        for (const el of els) {
-                            const t = (el.innerText || el.textContent || '').trim();
-                            if (/^srebro$/i.test(t) && el.children.length === 0) {
-                                el.click();
-                                return true;
-                            }
-                        }
-                        return false;
-                    }""")
-                    if not clicked_srebro:
-                        s_loc = page.locator("button, a, [role='tab']").filter(has_text=re.compile(r"\bSrebro\b", re.I)).first
-                        if s_loc.count() > 0:
-                            s_loc.click(timeout=3000)
-                    page.wait_for_timeout(2000)
-                    _wait_prices(10)
+                    # First wait a moment in case phil1oz row is already on the page and still resolving
+                    _wait_prices(5)
                     for k, v in _parse_zlatara_as_html(page.content()).items():
                         out.setdefault(k, v)
-                except Exception:
-                    pass
+
+                    if "phil1oz" not in out:
+                        # Prefer returning to brzi-cenovnik if an earlier click navigated away
+                        if "brzi-cenovnik" not in page.url:
+                            page.goto(url, wait_until="domcontentloaded", timeout=30000)
+                            _wait_prices(10)
+
+                        # Try exact tab/button/label matches for silver (never "zlato i srebro")
+                        clicked_label = page.evaluate("""() => {
+                            const cands = Array.from(document.querySelectorAll('button, [role="tab"], label, li, span, a'));
+                            const patterns = [/^srebro$/i, /^investiciono\s+srebro$/i, /^srebrn[ei]\s+kovanic/i];
+                            for (const pat of patterns) {
+                                for (const el of cands) {
+                                    const t = (el.innerText || el.textContent || '').trim();
+                                    if (!t || /zlato/i.test(t)) continue;
+                                    if (pat.test(t) && el.children.length <= 1) {
+                                        const tag = el.tagName.toLowerCase();
+                                        const href = el.getAttribute('href') || '';
+                                        if (tag === 'a' && href && !href.startsWith('#') && !/brzi-cenovnik/i.test(href)) {
+                                            continue;
+                                        }
+                                        el.click();
+                                        return `${tag}:${t}`;
+                                    }
+                                }
+                            }
+                            return null;
+                        }""")
+                        print(f"[as] srebro click: {clicked_label}")
+                        page.wait_for_timeout(2000)
+                        _wait_prices(10)
+                        for k, v in _parse_zlatara_as_html(page.content()).items():
+                            out.setdefault(k, v)
+
+                    if "phil1oz" not in out:
+                        # Also try clicking "Svi proizvodi" / resetting Argor-Heraeus filter (Bečka Filharmonija is Münze Österreich)
+                        reset_label = page.evaluate("""() => {
+                            const cands = Array.from(document.querySelectorAll('button, [role="tab"], label, li, span, a'));
+                            for (const el of cands) {
+                                const t = (el.innerText || el.textContent || '').trim();
+                                if (/^(svi|svi\s+proizvodi|svi\s+proizvođači|svi\s+zlatnici|münze|munze)/i.test(t) && el.children.length <= 1) {
+                                    const tag = el.tagName.toLowerCase();
+                                    const href = el.getAttribute('href') || '';
+                                    if (tag === 'a' && href && !href.startsWith('#') && !/brzi-cenovnik/i.test(href)) continue;
+                                    el.click();
+                                    return `${tag}:${t}`;
+                                }
+                            }
+                            return null;
+                        }""")
+                        print(f"[as] reset/silver click: {reset_label}")
+                        page.wait_for_timeout(2000)
+                        _wait_prices(8)
+                        for k, v in _parse_zlatara_as_html(page.content()).items():
+                            out.setdefault(k, v)
+                except Exception as exc_s:
+                    print(f"[as] srebro step error: {exc_s}")
 
             if len(out) < 4:
                 try:
-                    diag = page.evaluate("""() => ({
-                        selects: Array.from(document.querySelectorAll('select')).map(s => Array.from(s.options).map(o => o.text.trim())),
-                        tabs: Array.from(document.querySelectorAll('button, [role="tab"], a')).map(e => (e.innerText || '').trim()).filter(t => /svi|argor|srebro|polug/i.test(t)).slice(0, 15)
-                    })""")
+                    diag = page.evaluate("""() => {
+                        const philRow = Array.from(document.querySelectorAll('tr')).find(tr => /filharmon/i.test(tr.innerText || ''));
+                        return {
+                            url: location.href,
+                            philRow: philRow ? (philRow.innerText || '').replace(/\s+/g, ' ').slice(0, 320) : null,
+                            silverBtns: Array.from(document.querySelectorAll('button, [role="tab"], label, a'))
+                                .map(e => `${e.tagName.toLowerCase()}:${(e.innerText || '').trim()}:${e.getAttribute('href') || ''}`)
+                                .filter(t => /srebr|filharmon|münze|munze|svi/i.test(t) && !/zlato\s+i\s+srebro/i.test(t))
+                                .slice(0, 15)
+                        };
+                    }""")
                     print("[as] diag:", diag)
                 except Exception:
                     pass
