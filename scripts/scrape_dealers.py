@@ -86,6 +86,7 @@ def fetch_zlatni_standard_product(url: str, min_val: int, max_val: int) -> tuple
 
         sell_v = None
         for pat in (
+            r"Lager\s+cena\s*[:\-]?\s*([\d.\s]+(?:,\d{2})?)\s*(?:dinara|din|RSD)",
             r"Spot\s*/\s*Lager\s*(?:Prodajna\s*)?Cena\s*[:\-]?\s*([\d.\s]+(?:,\d{2})?)\s*(?:dinara|din|RSD)",
             r"Lager\s*osnovica\s*[:\-]?\s*([\d.\s]+(?:,\d{2})?)\s*(?:dinara|din|RSD)",
             r"([\d.]+(?:,\d{2})?)\s*(?:dinara|din|RSD)\s*(?=SMART otkup|Lager|Dodaj u korpu)",
@@ -218,22 +219,32 @@ def fetch_zlatara_as_all() -> dict[str, tuple[int, int]]:
                 print(f"[as] row miss for {key}")
                 continue
 
-            # Cut off bulk discount section ("10+ komada", "Popust")
+            # Cut off bulk discount section ("10+ komada", "Popust na količinu")
             m_bulk = re.search(r"\b\d+\+\s*kom|\bPopust\s+na\s+količinu|\bPopust\s+\d", matched_row, re.I)
             zone = matched_row[:m_bulk.start()] if m_bulk else matched_row
 
-            # Extract "X RSD / kom." prices (skip per-gram "RSD / g")
-            kom_prices = [
-                _to_int_rsd(m.group(1))
-                for m in re.finditer(r"([\d.]+(?:,\d{2})?)\s*RSD\s*/\s*kom\.?", zone, re.I)
-            ]
-            kom_prices = [p for p in kom_prices if p and lo_b <= p <= hi_b]
+            # Collect all valid per-unit RSD prices (skip per-gram "RSD / g" and out-of-range values)
+            kom_prices = []
+            for m in re.finditer(r"([\d.]+(?:,\d{2})?)\s*RSD(?!\s*/\s*g\b)", zone, re.I):
+                cand = _to_int_rsd(m.group(1))
+                if cand and lo_b <= cand <= hi_b:
+                    kom_prices.append(cand)
+
+            # Fallback: if fewer than 2 RSD-suffixed numbers found in zone, scan formatted prices left-to-right
+            if len(kom_prices) < 2:
+                plain_prices = []
+                for m in re.finditer(r"(?<![\d.,])(\d{1,3}(?:\.\d{3})+,\d{2})(?![\d.,])", zone):
+                    cand = _to_int_rsd(m.group(1))
+                    if cand and lo_b <= cand <= hi_b and cand not in plain_prices:
+                        plain_prices.append(cand)
+                if len(plain_prices) >= 2:
+                    kom_prices = plain_prices
 
             sell_v = kom_prices[0] if len(kom_prices) >= 1 else None
             buy_v = kom_prices[1] if len(kom_prices) >= 2 else None
 
             if not buy_v:
-                m_buy = re.search(r"Otkupna\s+cena[^\d]{0,20}([\d.]+(?:,\d{2})?)\s*RSD", zone, re.I)
+                m_buy = re.search(r"Otkupna\s+cena[^\d]{0,30}([\d.]+(?:,\d{2})?)", matched_row, re.I)
                 if m_buy:
                     cand_b = _to_int_rsd(m_buy.group(1))
                     if cand_b and lo_b <= cand_b <= hi_b:
@@ -242,7 +253,7 @@ def fetch_zlatara_as_all() -> dict[str, tuple[int, int]]:
             if sell_v and buy_v and lo_b <= sell_v <= hi_b and lo_b <= buy_v <= hi_b and sell_v >= buy_v:
                 out[key] = (sell_v, buy_v)
             else:
-                print(f"[as] parse miss for {key}: sell={sell_v}, buy={buy_v}")
+                print(f"[as] parse miss for {key}: sell={sell_v}, buy={buy_v} | row={matched_row[:260]}")
     except Exception as exc:
         print(f"[as] error: {exc}")
     return out
