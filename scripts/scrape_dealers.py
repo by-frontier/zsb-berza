@@ -187,75 +187,159 @@ def fetch_gaga_all() -> dict[str, tuple[int, int]]:
 
 
 
-def fetch_zlatara_as_all() -> dict[str, tuple[int, int]]:
-    """Parse Zlatara AS brzi-cenovnik table rows (ignoring bulk discounts and per-gram prices)."""
+def _parse_zlatara_as_html(html_str: str) -> dict[str, tuple[int, int]]:
+    """Parse Zlatara AS brzi-cenovnik table rows (strictly avoiding bulk/promo/per-gram prices)."""
     out: dict[str, tuple[int, int]] = {}
+    soup = BeautifulSoup(html_str, "html.parser")
+    for tag in soup(["script", "style", "noscript"]):
+        tag.decompose()
+
+    specs = {
+        "ah5": (re.compile(r"Zlatna\s+poluga\s+od\s+5\s*g\s+Argor\s*[-–]?\s*Heraeus", re.I), 45000, 140000),
+        "ah10": (re.compile(r"Zlatna\s+poluga\s+od\s+10\s*g\s+Argor\s*[-–]?\s*Heraeus", re.I), 90000, 260000),
+        "ah1oz": (re.compile(r"(?:Zlatna\s+poluga\s+od\s+31[.,]1\s*g\s+Argor\s*[-–]?\s*Heraeus|Argor\s*[-–]?\s*Heraeus.*?(?:31[.,]1\s*g|1\s*unca|1\s*oz))", re.I), 260000, 750000),
+        "phil1oz": (re.compile(r"Srebrna\s+kovanica\s+Bečka\s+Filharmonija\s+1\s*(?:unca|oz)", re.I), 3500, 25000),
+    }
+
+    rows = soup.find_all("tr")
+    for key, (title_re, lo_b, hi_b) in specs.items():
+        matched_row = None
+        for tr in rows:
+            txt = tr.get_text(" ", strip=True)
+            if title_re.search(txt) and re.search(r"RSD", txt, re.I):
+                matched_row = txt
+                break
+        if not matched_row:
+            continue
+        if "provera cene" in matched_row.lower():
+            continue
+
+        # Strictly cut off bulk-discount & promotional columns ("10+ komada", "Popust", "Akcijska cena")
+        m_bulk = re.search(r"\b\d+\+\s*kom|\bPopust\s+na\s+količinu|\bPopust\s+\d|\bAkcijsk[ae]\s+cen[ae]|\bSpread\s*:", matched_row, re.I)
+        zone = matched_row[:m_bulk.start()] if m_bulk else matched_row
+
+        # Skip per-gram prices ("RSD / g") and promotional/discounted text
+        kom_prices = []
+        for m in re.finditer(r"([\d.]+(?:,\d{2})?)\s*RSD(?!\s*/\s*g\b)", zone, re.I):
+            prefix_ctx = zone[max(0, m.start() - 28):m.start()]
+            if re.search(r"po\s+gramu|akcijsk|popust", prefix_ctx, re.I):
+                continue
+            cand = _to_int_rsd(m.group(1))
+            if cand and lo_b <= cand <= hi_b:
+                kom_prices.append(cand)
+
+        if len(kom_prices) < 2:
+            plain_prices = []
+            for m in re.finditer(r"(?<![\d.,])(\d{1,3}(?:\.\d{3})+,\d{2})(?![\d.,])", zone):
+                prefix_ctx = zone[max(0, m.start() - 28):m.start()]
+                if re.search(r"po\s+gramu|akcijsk|popust", prefix_ctx, re.I):
+                    continue
+                cand = _to_int_rsd(m.group(1))
+                if cand and lo_b <= cand <= hi_b and cand not in plain_prices:
+                    plain_prices.append(cand)
+            if len(plain_prices) >= 2:
+                kom_prices = plain_prices
+
+        sell_v = kom_prices[0] if len(kom_prices) >= 1 else None
+        buy_v = kom_prices[1] if len(kom_prices) >= 2 else None
+
+        if not buy_v:
+            m_buy = re.search(r"Otkupna\s+cena[^\d]{0,30}([\d.]+(?:,\d{2})?)", zone, re.I)
+            if m_buy:
+                cand_b = _to_int_rsd(m_buy.group(1))
+                if cand_b and lo_b <= cand_b <= hi_b:
+                    buy_v = cand_b
+
+        if sell_v and buy_v and lo_b <= sell_v <= hi_b and lo_b <= buy_v <= hi_b and sell_v >= buy_v:
+            out[key] = (sell_v, buy_v)
+    return out
+
+
+def _fetch_zlatara_as_playwright(url: str) -> dict[str, tuple[int, int]]:
+    """Render brzi-cenovnik in headless Chromium until JS replaces 'Provera cene...'."""
+    out: dict[str, tuple[int, int]] = {}
+    try:
+        from playwright.sync_api import sync_playwright
+    except Exception as exc:
+        print(f"[as] playwright unavailable: {exc}")
+        return out
+
+    try:
+        with sync_playwright() as p:
+            browser = p.chromium.launch(headless=True)
+            context = browser.new_context(
+                user_agent=HEADERS["User-Agent"],
+                locale="sr-RS",
+            )
+            page = context.new_page()
+            page.goto(url, wait_until="domcontentloaded", timeout=30000)
+
+            for _ in range(15):
+                try:
+                    txt_now = page.inner_text("body")
+                    if "Provera cene" not in txt_now and re.search(r"\d{1,3}(?:\.\d{3})+,\d{2}", txt_now):
+                        break
+                except Exception:
+                    pass
+                page.wait_for_timeout(1000)
+
+            out.update(_parse_zlatara_as_html(page.content()))
+
+            if len([k for k in ("ah5", "ah10", "ah1oz") if k in out]) < 3:
+                try:
+                    all_btn = page.get_by_text(re.compile(r"Svi proizvodi", re.I)).first
+                    if all_btn.count() > 0:
+                        all_btn.click(timeout=3000)
+                        page.wait_for_timeout(1500)
+                        for k, v in _parse_zlatara_as_html(page.content()).items():
+                            out.setdefault(k, v)
+                except Exception:
+                    pass
+
+            if "phil1oz" not in out:
+                try:
+                    srebro_btn = page.get_by_text(re.compile(r"^\s*Srebro\s*$", re.I)).first
+                    if srebro_btn.count() > 0:
+                        srebro_btn.click(timeout=3000)
+                        page.wait_for_timeout(2000)
+                        for _ in range(8):
+                            txt_s = page.inner_text("body")
+                            if "Provera cene" not in txt_s:
+                                break
+                            page.wait_for_timeout(1000)
+                        for k, v in _parse_zlatara_as_html(page.content()).items():
+                            out.setdefault(k, v)
+                except Exception:
+                    pass
+
+            browser.close()
+    except Exception as exc:
+        print(f"[as] playwright error: {exc}")
+    return out
+
+
+def fetch_zlatara_as_all() -> dict[str, tuple[int, int]]:
+    """Fetch Zlatara AS brzi-cenovnik prices (static HTML first, Playwright JS fallback)."""
     url = "https://www.zlatara-as.rs/investiciono-zlato/brzi-cenovnik/"
+    out: dict[str, tuple[int, int]] = {}
     try:
         r = requests.get(url, headers=HEADERS, timeout=15)
-        if not r.ok:
+        if r.ok:
+            out.update(_parse_zlatara_as_html(r.text))
+        else:
             print(f"[as] HTTP {r.status_code} for {url}")
-            return out
-        soup = BeautifulSoup(r.text, "html.parser")
-        for tag in soup(["script", "style", "noscript"]):
-            tag.decompose()
-
-        specs = {
-            "ah5": (re.compile(r"Zlatna\s+poluga\s+od\s+5\s*g\s+Argor\s*[-–]?\s*Heraeus", re.I), 45000, 140000),
-            "ah10": (re.compile(r"Zlatna\s+poluga\s+od\s+10\s*g\s+Argor\s*[-–]?\s*Heraeus", re.I), 90000, 260000),
-            "ah1oz": (re.compile(r"(?:Zlatna\s+poluga\s+od\s+31[.,]1\s*g\s+Argor\s*[-–]?\s*Heraeus|Argor\s*[-–]?\s*Heraeus.*?(?:31[.,]1\s*g|1\s*unca|1\s*oz))", re.I), 260000, 750000),
-            "phil1oz": (re.compile(r"Srebrna\s+kovanica\s+Bečka\s+Filharmonija\s+1\s*(?:unca|oz)", re.I), 3500, 25000),
-        }
-
-        rows = soup.find_all("tr")
-        for key, (title_re, lo_b, hi_b) in specs.items():
-            matched_row = None
-            for tr in rows:
-                txt = tr.get_text(" ", strip=True)
-                if title_re.search(txt) and re.search(r"RSD", txt, re.I):
-                    matched_row = txt
-                    break
-            if not matched_row:
-                print(f"[as] row miss for {key}")
-                continue
-
-            # Cut off bulk discount section ("10+ komada", "Popust na količinu")
-            m_bulk = re.search(r"\b\d+\+\s*kom|\bPopust\s+na\s+količinu|\bPopust\s+\d", matched_row, re.I)
-            zone = matched_row[:m_bulk.start()] if m_bulk else matched_row
-
-            # Collect all valid per-unit RSD prices (skip per-gram "RSD / g" and out-of-range values)
-            kom_prices = []
-            for m in re.finditer(r"([\d.]+(?:,\d{2})?)\s*RSD(?!\s*/\s*g\b)", zone, re.I):
-                cand = _to_int_rsd(m.group(1))
-                if cand and lo_b <= cand <= hi_b:
-                    kom_prices.append(cand)
-
-            # Fallback: if fewer than 2 RSD-suffixed numbers found in zone, scan formatted prices left-to-right
-            if len(kom_prices) < 2:
-                plain_prices = []
-                for m in re.finditer(r"(?<![\d.,])(\d{1,3}(?:\.\d{3})+,\d{2})(?![\d.,])", zone):
-                    cand = _to_int_rsd(m.group(1))
-                    if cand and lo_b <= cand <= hi_b and cand not in plain_prices:
-                        plain_prices.append(cand)
-                if len(plain_prices) >= 2:
-                    kom_prices = plain_prices
-
-            sell_v = kom_prices[0] if len(kom_prices) >= 1 else None
-            buy_v = kom_prices[1] if len(kom_prices) >= 2 else None
-
-            if not buy_v:
-                m_buy = re.search(r"Otkupna\s+cena[^\d]{0,30}([\d.]+(?:,\d{2})?)", matched_row, re.I)
-                if m_buy:
-                    cand_b = _to_int_rsd(m_buy.group(1))
-                    if cand_b and lo_b <= cand_b <= hi_b:
-                        buy_v = cand_b
-
-            if sell_v and buy_v and lo_b <= sell_v <= hi_b and lo_b <= buy_v <= hi_b and sell_v >= buy_v:
-                out[key] = (sell_v, buy_v)
-            else:
-                print(f"[as] parse miss for {key}: sell={sell_v}, buy={buy_v} | row={matched_row[:260]}")
     except Exception as exc:
-        print(f"[as] error: {exc}")
+        print(f"[as] static fetch error: {exc}")
+
+    if len(out) < 4:
+        print(f"[as] static got {len(out)}/4, switching to Playwright for JS prices...")
+        pw_out = _fetch_zlatara_as_playwright(url)
+        for k, v in pw_out.items():
+            out.setdefault(k, v)
+
+    for key in ("ah5", "ah10", "ah1oz", "phil1oz"):
+        if key not in out:
+            print(f"[as] miss for {key}")
     return out
 
 
