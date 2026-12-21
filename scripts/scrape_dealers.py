@@ -112,7 +112,7 @@ def fetch_zlatni_standard_product(url: str, min_val: int, max_val: int) -> tuple
 
         if sell_v and buy_v and sell_v >= buy_v:
             return sell_v, buy_v
-        print(f"[zs] parse miss {url}: sell={sell_v}, buy={buy_v}")
+        print(f"[zs] parse miss {url}: sell={sell_v}, buy={buy_v} | sample={text[:180]!r}")
     except Exception as exc:
         print(f"[zs] error {url}: {exc}")
     return None
@@ -334,87 +334,71 @@ def _fetch_zlatara_as_playwright(url: str) -> dict[str, tuple[int, int]]:
                     except Exception:
                         pass
 
-            # Switch to "Investiciono srebro" / "Srebro" tab (skip "ZLATO I SREBRO" header links)
+            # Fetch silver Filharmonija 1 oz directly from its product page (avoids clicking nav menus)
             if "phil1oz" not in out:
+                phil_url = "https://www.zlatara-as.rs/product/srebrna-kovanica-1-unca-becka-filharmonija/"
                 try:
-                    # First wait a moment in case phil1oz row is already on the page and still resolving
-                    _wait_prices(5)
-                    for k, v in _parse_zlatara_as_html(page.content()).items():
-                        out.setdefault(k, v)
+                    page.goto(phil_url, wait_until="domcontentloaded", timeout=30000)
+                    for _ in range(15):
+                        try:
+                            t_now = page.inner_text("body")
+                            if "Provera cene" not in t_now and re.search(r"\d{1,3}(?:\.\d{3})+,\d{2}", t_now):
+                                break
+                        except Exception:
+                            pass
+                        page.wait_for_timeout(1000)
+                    page.wait_for_timeout(1000)
+                    phil_txt = page.inner_text("body")
+                    # Cut off bulk/promo/upsell sections so we only read the main product price (1 kom.)
+                    clean_txt = re.sub(r"\s+", " ", phil_txt)
+                    sell_v = None
+                    buy_v = None
+                    lo_b, hi_b = 3500, 25000
 
-                    if "phil1oz" not in out:
-                        # Prefer returning to brzi-cenovnik if an earlier click navigated away
-                        if "brzi-cenovnik" not in page.url:
-                            page.goto(url, wait_until="domcontentloaded", timeout=30000)
-                            _wait_prices(10)
+                    # Try explicit buy/otkup label first
+                    m_buy = re.search(
+                        r"Otkupna\s+cena[^\d]{0,40}([\d.]+(?:,\d{2})?)\s*(?:RSD|din)(?!\s*/\s*g\b)",
+                        clean_txt,
+                        re.I,
+                    )
+                    if m_buy:
+                        cand_b = _to_int_rsd(m_buy.group(1))
+                        if cand_b and lo_b <= cand_b <= hi_b:
+                            buy_v = cand_b
 
-                        # Try exact tab/button/label matches for silver (never "zlato i srebro")
-                        clicked_label = page.evaluate("""() => {
-                            const cands = Array.from(document.querySelectorAll('button, [role="tab"], label, li, span, a'));
-                            const patterns = [/^srebro$/i, /^investiciono\s+srebro$/i, /^srebrn[ei]\s+kovanic/i];
-                            for (const pat of patterns) {
-                                for (const el of cands) {
-                                    const t = (el.innerText || el.textContent || '').trim();
-                                    if (!t || /zlato/i.test(t)) continue;
-                                    if (pat.test(t) && el.children.length <= 1) {
-                                        const tag = el.tagName.toLowerCase();
-                                        const href = el.getAttribute('href') || '';
-                                        if (tag === 'a' && href && !href.startsWith('#') && !/brzi-cenovnik/i.test(href)) {
-                                            continue;
-                                        }
-                                        el.click();
-                                        return `${tag}:${t}`;
-                                    }
-                                }
-                            }
-                            return null;
-                        }""")
-                        print(f"[as] srebro click: {clicked_label}")
-                        page.wait_for_timeout(2000)
-                        _wait_prices(10)
-                        for k, v in _parse_zlatara_as_html(page.content()).items():
-                            out.setdefault(k, v)
+                    # Try explicit single-unit sell price before any bulk/promo text
+                    m_sell_zone = re.search(r"\b10\+\s*kom|\bPopust\s+na\s+količinu|\bAkcijsk[ae]\s+cen[ae]", clean_txt, re.I)
+                    sell_zone = clean_txt[:m_sell_zone.start()] if m_sell_zone else clean_txt
+                    for pat in (
+                        r"Cena\s+proizvoda[^\d]{0,40}([\d.]+(?:,\d{2})?)\s*(?:RSD|din)(?!\s*/\s*g\b)",
+                        r"([\d.]+(?:,\d{2})?)\s*RSD\s*/\s*kom\.?",
+                    ):
+                        for m_s in re.finditer(pat, sell_zone, re.I):
+                            prefix_ctx = sell_zone[max(0, m_s.start() - 32):m_s.start()]
+                            if re.search(r"otkup|po\s+gramu|akcijsk|popust", prefix_ctx, re.I):
+                                continue
+                            cand_s = _to_int_rsd(m_s.group(1))
+                            if cand_s and lo_b <= cand_s <= hi_b:
+                                sell_v = cand_s
+                                break
+                        if sell_v:
+                            break
 
-                    if "phil1oz" not in out:
-                        # Also try clicking "Svi proizvodi" / resetting Argor-Heraeus filter (Bečka Filharmonija is Münze Österreich)
-                        reset_label = page.evaluate("""() => {
-                            const cands = Array.from(document.querySelectorAll('button, [role="tab"], label, li, span, a'));
-                            for (const el of cands) {
-                                const t = (el.innerText || el.textContent || '').trim();
-                                if (/^(svi|svi\s+proizvodi|svi\s+proizvođači|svi\s+zlatnici|münze|munze)/i.test(t) && el.children.length <= 1) {
-                                    const tag = el.tagName.toLowerCase();
-                                    const href = el.getAttribute('href') || '';
-                                    if (tag === 'a' && href && !href.startsWith('#') && !/brzi-cenovnik/i.test(href)) continue;
-                                    el.click();
-                                    return `${tag}:${t}`;
-                                }
-                            }
-                            return null;
-                        }""")
-                        print(f"[as] reset/silver click: {reset_label}")
-                        page.wait_for_timeout(2000)
-                        _wait_prices(8)
-                        for k, v in _parse_zlatara_as_html(page.content()).items():
-                            out.setdefault(k, v)
-                except Exception as exc_s:
-                    print(f"[as] srebro step error: {exc_s}")
+                    # Fallback: try parsing any table rows on the product page
+                    if not (sell_v and buy_v):
+                        parsed_phil = _parse_zlatara_as_html(page.content())
+                        if "phil1oz" in parsed_phil:
+                            sell_v, buy_v = parsed_phil["phil1oz"]
 
-            if len(out) < 4:
-                try:
-                    diag = page.evaluate("""() => {
-                        const philRow = Array.from(document.querySelectorAll('tr')).find(tr => /filharmon/i.test(tr.innerText || ''));
-                        return {
-                            url: location.href,
-                            philRow: philRow ? (philRow.innerText || '').replace(/\s+/g, ' ').slice(0, 320) : null,
-                            silverBtns: Array.from(document.querySelectorAll('button, [role="tab"], label, a'))
-                                .map(e => `${e.tagName.toLowerCase()}:${(e.innerText || '').trim()}:${e.getAttribute('href') || ''}`)
-                                .filter(t => /srebr|filharmon|münze|munze|svi/i.test(t) && !/zlato\s+i\s+srebro/i.test(t))
-                                .slice(0, 15)
-                        };
-                    }""")
-                    print("[as] diag:", diag)
-                except Exception:
-                    pass
+                    if sell_v and buy_v and lo_b <= sell_v <= hi_b and lo_b <= buy_v <= hi_b and sell_v >= buy_v:
+                        out["phil1oz"] = (sell_v, buy_v)
+                    else:
+                        # Print short diagnostic snippet so we can see exact wording if still missed
+                        m_ctx = re.search(r"Otkupna\s+cena|Cena\s+proizvoda|\d\.\d{3},\d{2}\s*RSD", clean_txt, re.I)
+                        snippet = clean_txt[max(0, m_ctx.start() - 80):m_ctx.start() + 260] if m_ctx else clean_txt[:260]
+                        print(f"[as] phil1oz diag: sell={sell_v}, buy={buy_v} | {snippet}")
+                except Exception as exc_p:
+                    print(f"[as] phil1oz direct error: {exc_p}")
 
             browser.close()
     except Exception as exc:
