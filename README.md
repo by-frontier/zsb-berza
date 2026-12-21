@@ -1,12 +1,41 @@
-# ZSB — Zlato & Srebro Berza (GitHub Pages + Automatsko ažuriranje)
+# ZSB — Zlato & Srebro Berza
 
-## Brzo podešavanje (4 koraka)
+Prati uživo berzanske cene zlata i srebra (**XAU/USD**, **XAG/USD**, **€/g**), kurseve valuta, grafikone. 
 
-1. Napravi novi **javni (Public)** repozitorijum na GitHub-u (npr. `zsb-berza`).
-2. Raspakuj ovu ZIP arhivu i otpremi **sve fajlove** (uključujući skriveni folder `.github/`) u taj repozitorijum.
-3. U repozitorijumu otvori **Settings → Pages**:
-   - Source: **Deploy from a branch**
-   - Branch: **main** / **(root)** → **Save**.
-4. Otvori tab **Actions** u repozitorijumu i dozvoli workflow **ZSB Automatsko azuriranje cena** (možeš kliknuti **Run workflow** za prvu proveru odmah).
+## Link ka aplikaciji
 
-Nakon toga tvoja aplikacija ima trajni **HTTPS** link (za instalaciju na telefon sa push alarmima) i sama svakog dana ujutru učitava svež `podaci.json`!
+**[https://by-frontier.github.io/zsb-berza/](https://by-frontier.github.io/zsb-berza/)**
+
+---
+
+## Kako instalirati aplikaciju na telefon ili računar
+
+### Android (Google Chrome)
+1. Otvori link **[by-frontier.github.io/zsb-berza](https://by-frontier.github.io/zsb-berza/)** u **Chrome** pregledaču.
+2. Tapni na **tri tačkice (`⋮`)** u gornjem desnom uglu.
+3. Izaberi **Dodaj na početni ekran** (ili **Instaliraj aplikaciju**).
+4. Potvrdi na **Instaliraj** (ili **Dodaj**).
+5. Ikonica **ZSB** pojaviće se na početnom ekranu i aplikacija će se otvarati kao prava mobilna aplikacija (bez adresne trake).
+
+### iPhone / iPad (Safari)
+1. Otvori link **[by-frontier.github.io/zsb-berza](https://by-frontier.github.io/zsb-berza/)** u **Safari** pregledaču.
+2. Tapni na ikonicu **Podeli** (kvadrat sa strelicom nagore).
+3. Izaberi **Dodaj na početni ekran** (*Add to Home Screen*).
+4. Tapni **Dodaj** (*Add*) u gornjem desnom uglu.
+
+### Računar (Chrome / Edge)
+1. Otvori link **[by-frontier.github.io/zsb-berza](https://by-frontier.github.io/zsb-berza/)** u Chrome-u ili Edge-u.
+2. U desnom delu adresne trake klikni na ikonicu za instalaciju (**monitor sa strelicom** ili **`+`**) → **Instaliraj**.
+
+---
+
+## Ažuriranje aplikacije
+- **Nije potrebna ponovna instalacija.** Aplikacija sama povlači najnoviju verziju i podatke sa mreže.
+- Ako želiš ručno da osvežiš cene, tapni na **zelenu ikonicu sa kružnom strelicom** u aplikaciji ili je potpuno zatvori i ponovo otvori. 
+
+## Privatnost
+Sva lična podešavanja (izabrana tema, portfolio u kalkulatoru, PIN kod, alarmi i istorija) čuvaju se isključivo lokalno na tvom uređaju.
+
+---
+
+*by FRONTIER*
