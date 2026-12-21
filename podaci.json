@@ -1,36 +1,36 @@
 {
-  "updated": "21.12.2026 13:36",
+  "updated": "21.12.2026 13:43",
   "dealers": {
     "ah5": [
       {
         "id": "gaga",
         "name": "Gaga",
-        "sell": 69748,
-        "buy": 64293,
+        "sell": 69734,
+        "buy": 64310,
         "stale": false,
         "unavailable": false
       },
       {
         "id": "zs",
         "name": "Zlatni Standard",
-        "sell": 69991,
-        "buy": 65028,
-        "stale": true,
+        "sell": 69892,
+        "buy": 64935,
+        "stale": false,
         "unavailable": false
       },
       {
         "id": "tavex",
         "name": "Tavex",
-        "sell": 70334,
-        "buy": 66831,
+        "sell": 70213,
+        "buy": 66725,
         "stale": false,
         "unavailable": false
       },
       {
         "id": "as",
         "name": "Zlatara AS",
-        "sell": 69890,
-        "buy": 64350,
+        "sell": 69849,
+        "buy": 64300,
         "stale": false,
         "unavailable": false
       }
@@ -39,32 +39,32 @@
       {
         "id": "gaga",
         "name": "Gaga",
-        "sell": 135410,
-        "buy": 128586,
+        "sell": 135382,
+        "buy": 128620,
         "stale": false,
         "unavailable": false
       },
       {
         "id": "zs",
         "name": "Zlatni Standard",
-        "sell": 136763,
-        "buy": 128768,
-        "stale": true,
+        "sell": 136569,
+        "buy": 128584,
+        "stale": false,
         "unavailable": false
       },
       {
         "id": "tavex",
         "name": "Tavex",
-        "sell": 137066,
-        "buy": 130961,
+        "sell": 136829,
+        "buy": 130755,
         "stale": false,
         "unavailable": false
       },
       {
         "id": "as",
         "name": "Zlatara AS",
-        "sell": 135740,
-        "buy": 128700,
+        "sell": 135659,
+        "buy": 128600,
         "stale": false,
         "unavailable": false
       }
@@ -73,17 +73,17 @@
       {
         "id": "gaga",
         "name": "Gaga",
-        "sell": 416971,
-        "buy": 399947,
+        "sell": 416882,
+        "buy": 400053,
         "stale": false,
         "unavailable": false
       },
       {
         "id": "zs",
         "name": "Zlatni Standard",
-        "sell": 420133,
-        "buy": 399712,
-        "stale": true,
+        "sell": 419538,
+        "buy": 399142,
+        "stale": false,
         "unavailable": false
       },
       {
@@ -97,8 +97,8 @@
       {
         "id": "as",
         "name": "Zlatara AS",
-        "sell": 417102,
-        "buy": 400257,
+        "sell": 416851,
+        "buy": 399946,
         "stale": false,
         "unavailable": false
       }
@@ -107,8 +107,8 @@
       {
         "id": "gaga",
         "name": "Gaga",
-        "sell": 6923,
-        "buy": 4692,
+        "sell": 6924,
+        "buy": 4697,
         "stale": false,
         "unavailable": false
       },
@@ -124,8 +124,8 @@
       {
         "id": "tavex",
         "name": "Tavex",
-        "sell": 6994,
-        "buy": 5022,
+        "sell": 6983,
+        "buy": 5018,
         "stale": false,
         "unavailable": false
       },
@@ -164,8 +164,8 @@
     }
   },
   "spot": {
-    "xau": 3638.69,
-    "xag": 42.66,
+    "xau": 3636.38,
+    "xag": 42.68,
     "eurUsd": 1.0683,
     "eurRsd": 117.74,
     "usdRsd": 110.21
@@ -567,8 +567,8 @@
       },
       {
         "ts": "2026-12-21T13:00",
-        "xau": 3638.69,
-        "xag": 42.66
+        "xau": 3636.38,
+        "xag": 42.68
       }
     ],
     "daily": [
@@ -604,8 +604,8 @@
       },
       {
         "date": "2026-12-21",
-        "xau": 3638.69,
-        "xag": 42.66
+        "xau": 3636.38,
+        "xag": 42.68
       }
     ]
   }
