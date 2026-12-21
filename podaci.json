@@ -1,20 +1,20 @@
 {
-  "updated": "21.12.2026 13:49",
+  "updated": "21.12.2026 13:55",
   "dealers": {
     "ah5": [
       {
         "id": "gaga",
         "name": "Gaga",
-        "sell": 69749,
-        "buy": 64291,
+        "sell": 69751,
+        "buy": 64276,
         "stale": false,
         "unavailable": false
       },
       {
         "id": "zs",
         "name": "Zlatni Standard",
-        "sell": 69910,
-        "buy": 64952,
+        "sell": 69889,
+        "buy": 64932,
         "stale": false,
         "unavailable": false
       },
@@ -29,7 +29,7 @@
       {
         "id": "as",
         "name": "Zlatara AS",
-        "sell": 69864,
+        "sell": 69868,
         "buy": 64300,
         "stale": false,
         "unavailable": false
@@ -39,16 +39,16 @@
       {
         "id": "gaga",
         "name": "Gaga",
-        "sell": 135411,
-        "buy": 128582,
+        "sell": 135415,
+        "buy": 128552,
         "stale": false,
         "unavailable": false
       },
       {
         "id": "zs",
         "name": "Zlatni Standard",
-        "sell": 136604,
-        "buy": 128617,
+        "sell": 136563,
+        "buy": 128578,
         "stale": false,
         "unavailable": false
       },
@@ -63,7 +63,7 @@
       {
         "id": "as",
         "name": "Zlatara AS",
-        "sell": 135688,
+        "sell": 135696,
         "buy": 128600,
         "stale": false,
         "unavailable": false
@@ -73,16 +73,16 @@
       {
         "id": "gaga",
         "name": "Gaga",
-        "sell": 416974,
-        "buy": 399935,
+        "sell": 416986,
+        "buy": 399841,
         "stale": false,
         "unavailable": false
       },
       {
         "id": "zs",
         "name": "Zlatni Standard",
-        "sell": 419645,
-        "buy": 399244,
+        "sell": 419519,
+        "buy": 399122,
         "stale": false,
         "unavailable": false
       },
@@ -97,7 +97,7 @@
       {
         "id": "as",
         "name": "Zlatara AS",
-        "sell": 416941,
+        "sell": 416965,
         "buy": 399946,
         "stale": false,
         "unavailable": false
@@ -107,8 +107,8 @@
       {
         "id": "gaga",
         "name": "Gaga",
-        "sell": 6924,
-        "buy": 4692,
+        "sell": 6922,
+        "buy": 4689,
         "stale": false,
         "unavailable": false
       },
@@ -164,8 +164,8 @@
     }
   },
   "spot": {
-    "xau": 3636.46,
-    "xag": 42.67,
+    "xau": 3636.43,
+    "xag": 42.68,
     "eurUsd": 1.0683,
     "eurRsd": 117.74,
     "usdRsd": 110.21
@@ -567,8 +567,8 @@
       },
       {
         "ts": "2026-12-21T13:00",
-        "xau": 3636.46,
-        "xag": 42.67
+        "xau": 3636.43,
+        "xag": 42.68
       }
     ],
     "daily": [
@@ -604,8 +604,8 @@
       },
       {
         "date": "2026-12-21",
-        "xau": 3636.46,
-        "xag": 42.67
+        "xau": 3636.43,
+        "xag": 42.68
       }
     ]
   }
