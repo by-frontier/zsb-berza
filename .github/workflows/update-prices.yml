@@ -21,7 +21,9 @@ jobs:
           python-version: '3.11'
 
       - name: Instaliraj biblioteke
-        run: pip install requests beautifulsoup4
+        run: |
+          pip install requests beautifulsoup4 playwright
+          python -m playwright install chromium --with-deps
 
       - name: Azuriraj podaci.json
         run: python scripts/scrape_dealers.py
@@ -33,5 +35,4 @@ jobs:
           git add podaci.json
           git diff --staged --quiet || git commit -m "Automatsko azuriranje podaci.json"
           git pull --rebase --autostash
-
           git push
