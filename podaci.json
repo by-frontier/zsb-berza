@@ -1,12 +1,12 @@
 {
-  "updated": "20.12.2026 21:35",
+  "updated": "21.12.2026 09:18",
   "dealers": {
     "ah5": [
       {
         "id": "gaga",
         "name": "Gaga",
-        "sell": 70150,
-        "buy": 64929,
+        "sell": 70126,
+        "buy": 64679,
         "stale": false,
         "unavailable": false
       },
@@ -15,14 +15,14 @@
         "name": "Zlatni Standard",
         "sell": 70546,
         "buy": 65543,
-        "stale": false,
+        "stale": true,
         "unavailable": false
       },
       {
         "id": "tavex",
         "name": "Tavex",
-        "sell": 70987,
-        "buy": 67253,
+        "sell": 70702,
+        "buy": 67178,
         "stale": false,
         "unavailable": false
       },
@@ -40,8 +40,8 @@
       {
         "id": "gaga",
         "name": "Gaga",
-        "sell": 136214,
-        "buy": 129858,
+        "sell": 136165,
+        "buy": 129358,
         "stale": false,
         "unavailable": false
       },
@@ -50,14 +50,14 @@
         "name": "Zlatni Standard",
         "sell": 137847,
         "buy": 129789,
-        "stale": false,
+        "stale": true,
         "unavailable": false
       },
       {
         "id": "tavex",
         "name": "Tavex",
-        "sell": 138339,
-        "buy": 131790,
+        "sell": 137782,
+        "buy": 131642,
         "stale": false,
         "unavailable": false
       },
@@ -75,8 +75,8 @@
       {
         "id": "gaga",
         "name": "Gaga",
-        "sell": 419474,
-        "buy": 403904,
+        "sell": 419319,
+        "buy": 402350,
         "stale": false,
         "unavailable": false
       },
@@ -85,14 +85,14 @@
         "name": "Zlatni Standard",
         "sell": 423463,
         "buy": 402881,
-        "stale": false,
+        "stale": true,
         "unavailable": false
       },
       {
         "id": "tavex",
         "name": "Tavex",
-        "sell": 407087,
-        "buy": 407087,
+        "sell": 406632,
+        "buy": 406632,
         "stale": false,
         "unavailable": false
       },
@@ -110,8 +110,8 @@
       {
         "id": "gaga",
         "name": "Gaga",
-        "sell": 6940,
-        "buy": 4742,
+        "sell": 6934,
+        "buy": 4703,
         "stale": false,
         "unavailable": false
       },
@@ -127,8 +127,8 @@
       {
         "id": "tavex",
         "name": "Tavex",
-        "sell": 7038,
-        "buy": 5058,
+        "sell": 7012,
+        "buy": 5037,
         "stale": false,
         "unavailable": false
       },
@@ -167,13 +167,19 @@
     }
   },
   "spot": {
-    "xau": 3657.75,
-    "xag": 42.91,
-    "eurUsd": 1.0688,
-    "eurRsd": 117.77,
-    "usdRsd": 110.19
+    "xau": 3647.1,
+    "xag": 42.74,
+    "eurUsd": 1.0683,
+    "eurRsd": 117.74,
+    "usdRsd": 110.21
   },
   "news": [
+    {
+      "title": "Gold Steadies as Traders Track Higher Dollar Ahead of Key Data",
+      "source": "Bloomberg",
+      "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOUjc4REdsMTEtbTM5RWR0MENPRU9aWGhFM2hYdjhfWFdhOVFVNGFSSFNoSXhmQjBJb2dFWXdzU2lORDRIYUQzN1dIMjhuTlV1Ty12TWotVC1wOWxDUVJKWmlQVGgyZkthWjJPZFNlVUZrdlpQTXBibHZIQXd4cld6ZWc3T2s4R1h1Q1lqU2lYYlZ0Ri1Qa2lMWW5vNEgtMjhaNkE1ZEtjVDBlMmFLYTliZ1dEdw?oc=5",
+      "time": "07:47"
+    },
     {
       "title": "World’s Largest Gold Mine Set to Grow Even Bigger",
       "source": "Bloomberg",
@@ -203,21 +209,10 @@
       "source": "Bloomberg",
       "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPdzZzR0tpS0JSSkk0cmpDR3Qwc0lFS09IWENhS2FNLUxvVzhiRXo2WDhvdU9sRVZQbjNXZ2lTYTlXRnNsenBxWTIxTm5rMFNYcFRVbjA2eFVjdmsxRzdrdDVnb3VUX0ZaMUQ4SGtYQ0lsNThZT3JDeS13bWxOZElSbFIwNnBhRmRJdUowbzkzcV8xS0hod2hiS0NHWmVwdklUMk9IQ21yVy1JR29ZYkZza3JSNUlBUQ?oc=5",
       "time": "21:36"
-    },
-    {
-      "title": "Rolex and Gold Gifts for Trump Draw Swiss Lawmakers’ Rebuke",
-      "source": "Bloomberg",
-      "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNbjhyNU9KcGZ4Nmt0RXhxdnNKZUlQR2xKZHdOdFgwcEVQU2x5bVVjMlVYSDAzNTU5TjVfSGQycEpERUdieksxNEMxWHBaYTR4YzlYc05zUEhSOWRMMWRRV3lwTENDbGY0T0RNUUhPUjRtUUtkZTFDSHFpclRBcTBPdWtMcUNLQkdNTk15WEowVnJnVHVpN2dUa3hETkQ0ZHJhVlRzUnduN250eGlKVTFKRk9vZ0w?oc=5",
-      "time": "13:50"
     }
   ],
   "history": {
     "hourly": [
-      {
-        "ts": "2026-12-15T19:00",
-        "xau": 3724.78,
-        "xag": 43.38
-      },
       {
         "ts": "2026-12-15T21:00",
         "xau": 3720.42,
@@ -572,6 +567,11 @@
         "ts": "2026-12-20T21:00",
         "xau": 3657.75,
         "xag": 42.91
+      },
+      {
+        "ts": "2026-12-21T09:00",
+        "xau": 3647.1,
+        "xag": 42.74
       }
     ],
     "daily": [
@@ -604,6 +604,11 @@
         "date": "2026-12-20",
         "xau": 3657.75,
         "xag": 42.91
+      },
+      {
+        "date": "2026-12-21",
+        "xau": 3647.1,
+        "xag": 42.74
       }
     ]
   }
