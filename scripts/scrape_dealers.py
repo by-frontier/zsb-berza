@@ -3,6 +3,7 @@ import html as html_lib
 import re
 import xml.etree.ElementTree as ET
 from datetime import datetime
+from email.utils import parsedate_to_datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
@@ -147,7 +148,7 @@ def fetch_gaga_all() -> dict[str, tuple[int, int]]:
                 txt = el.get_text(" ", strip=True)
                 if len(txt) < 20 or len(txt) > 1200:
                     continue
-                if title_re.search(txt) and "Otkupljujemo" in txt:
+                if title_re.search(txt) and re.search(r"otkupljujemo", txt, re.I):
                     if len(txt) < best_len:
                         best_len = len(txt)
                         best_chunk = txt
@@ -181,6 +182,69 @@ def fetch_gaga_all() -> dict[str, tuple[int, int]]:
                 print(f"[gaga] range miss for {key}: sell={sell_v}, buy={buy_v}")
     except Exception as exc:
         print(f"[gaga] error: {exc}")
+    return out
+
+
+
+def fetch_zlatara_as_all() -> dict[str, tuple[int, int]]:
+    """Parse Zlatara AS brzi-cenovnik table rows (ignoring bulk discounts and per-gram prices)."""
+    out: dict[str, tuple[int, int]] = {}
+    url = "https://www.zlatara-as.rs/investiciono-zlato/brzi-cenovnik/"
+    try:
+        r = requests.get(url, headers=HEADERS, timeout=15)
+        if not r.ok:
+            print(f"[as] HTTP {r.status_code} for {url}")
+            return out
+        soup = BeautifulSoup(r.text, "html.parser")
+        for tag in soup(["script", "style", "noscript"]):
+            tag.decompose()
+
+        specs = {
+            "ah5": (re.compile(r"Zlatna\s+poluga\s+od\s+5\s*g\s+Argor\s*[-–]?\s*Heraeus", re.I), 45000, 140000),
+            "ah10": (re.compile(r"Zlatna\s+poluga\s+od\s+10\s*g\s+Argor\s*[-–]?\s*Heraeus", re.I), 90000, 260000),
+            "ah1oz": (re.compile(r"(?:Zlatna\s+poluga\s+od\s+31[.,]1\s*g\s+Argor\s*[-–]?\s*Heraeus|Argor\s*[-–]?\s*Heraeus.*?(?:31[.,]1\s*g|1\s*unca|1\s*oz))", re.I), 260000, 750000),
+            "phil1oz": (re.compile(r"Srebrna\s+kovanica\s+Bečka\s+Filharmonija\s+1\s*(?:unca|oz)", re.I), 3500, 25000),
+        }
+
+        rows = soup.find_all("tr")
+        for key, (title_re, lo_b, hi_b) in specs.items():
+            matched_row = None
+            for tr in rows:
+                txt = tr.get_text(" ", strip=True)
+                if title_re.search(txt) and re.search(r"RSD", txt, re.I):
+                    matched_row = txt
+                    break
+            if not matched_row:
+                print(f"[as] row miss for {key}")
+                continue
+
+            # Cut off bulk discount section ("10+ komada", "Popust")
+            m_bulk = re.search(r"\b\d+\+\s*kom|\bPopust\s+na\s+količinu|\bPopust\s+\d", matched_row, re.I)
+            zone = matched_row[:m_bulk.start()] if m_bulk else matched_row
+
+            # Extract "X RSD / kom." prices (skip per-gram "RSD / g")
+            kom_prices = [
+                _to_int_rsd(m.group(1))
+                for m in re.finditer(r"([\d.]+(?:,\d{2})?)\s*RSD\s*/\s*kom\.?", zone, re.I)
+            ]
+            kom_prices = [p for p in kom_prices if p and lo_b <= p <= hi_b]
+
+            sell_v = kom_prices[0] if len(kom_prices) >= 1 else None
+            buy_v = kom_prices[1] if len(kom_prices) >= 2 else None
+
+            if not buy_v:
+                m_buy = re.search(r"Otkupna\s+cena[^\d]{0,20}([\d.]+(?:,\d{2})?)\s*RSD", zone, re.I)
+                if m_buy:
+                    cand_b = _to_int_rsd(m_buy.group(1))
+                    if cand_b and lo_b <= cand_b <= hi_b:
+                        buy_v = cand_b
+
+            if sell_v and buy_v and lo_b <= sell_v <= hi_b and lo_b <= buy_v <= hi_b and sell_v >= buy_v:
+                out[key] = (sell_v, buy_v)
+            else:
+                print(f"[as] parse miss for {key}: sell={sell_v}, buy={buy_v}")
+    except Exception as exc:
+        print(f"[as] error: {exc}")
     return out
 
 
@@ -286,9 +350,15 @@ def fetch_market_news(max_items: int = 6) -> list[dict]:
                     clean_title = clean_title[:107].rstrip() + "..."
                 time_str = ""
                 if pub_raw:
-                    m_t = re.search(r"(\d{2}:\d{2})", pub_raw)
-                    if m_t:
-                        time_str = m_t.group(1)
+                    try:
+                        dt_pub = parsedate_to_datetime(pub_raw)
+                        if dt_pub.tzinfo is not None:
+                            dt_pub = dt_pub.astimezone(ZoneInfo("Europe/Belgrade"))
+                        time_str = dt_pub.strftime("%H:%M")
+                    except Exception:
+                        m_t = re.search(r"(\d{2}:\d{2})", pub_raw)
+                        if m_t:
+                            time_str = m_t.group(1)
                 if "bloomberg" in src_name.lower():
                     src_name = "Bloomberg"
                 elif "kitco" in src_name.lower():
@@ -311,6 +381,7 @@ def main():
     dealers = data.get("dealers", {})
 
     gaga_prices = fetch_gaga_all()
+    as_prices = fetch_zlatara_as_all()
     targets = {
         "ah5": {
             "tavex": (fetch_tavex_product, "https://tavex.rs/zlato/zlatna-poluga-5g-argor-heraeus/", 45000, 140000),
@@ -335,11 +406,19 @@ def main():
         for row in rows:
             rid = row.get("id")
             if rid == "as":
-                row["sell"] = None
-                row["buy"] = None
-                row["stale"] = False
-                row["unavailable"] = True
-                row["note"] = "Cena na upit"
+                if prod_key in as_prices:
+                    row["sell"], row["buy"] = as_prices[prod_key]
+                    row["stale"] = False
+                    row["unavailable"] = False
+                    row.pop("note", None)
+                elif row.get("sell") and row.get("buy"):
+                    row["stale"] = True
+                else:
+                    row["sell"] = None
+                    row["buy"] = None
+                    row["stale"] = False
+                    row["unavailable"] = True
+                    row["note"] = "Cena na upit"
                 continue
             if rid == "gaga":
                 if prod_key in gaga_prices:
@@ -375,8 +454,8 @@ def main():
         data["spot"] = prev_spot
 
     now_dt = datetime.now(ZoneInfo("Europe/Belgrade"))
-    xau_val = (data.get("spot") or {}).get("xau")
-    xag_val = (data.get("spot") or {}).get("xag")
+    xau_val = spot.get("xau") if spot else None
+    xag_val = spot.get("xag") if spot else None
     if isinstance(xau_val, (int, float)) and isinstance(xag_val, (int, float)):
         hist = data.get("history") if isinstance(data.get("history"), dict) else {}
         hourly = hist.get("hourly") if isinstance(hist.get("hourly"), list) else []
@@ -403,7 +482,7 @@ def main():
     now_bg = datetime.now(ZoneInfo("Europe/Belgrade")).strftime("%d.%m.%Y %H:%M")
     data["updated"] = now_bg
     PODACI_PATH.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
-    print("Azurirano:", now_bg, "gaga:", gaga_prices, "spot:", spot)
+    print("Azurirano:", now_bg, "gaga:", gaga_prices, "as:", as_prices, "spot:", spot)
 
 
 if __name__ == "__main__":
