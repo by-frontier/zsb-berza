@@ -1,20 +1,20 @@
 {
-  "updated": "21.12.2026 13:17",
+  "updated": "21.12.2026 13:28",
   "dealers": {
     "ah5": [
       {
         "id": "gaga",
         "name": "Gaga",
-        "sell": 69846,
-        "buy": 64394,
+        "sell": 69812,
+        "buy": 64359,
         "stale": false,
         "unavailable": false
       },
       {
         "id": "zs",
         "name": "Zlatni Standard",
-        "sell": 70024,
-        "buy": 65057,
+        "sell": 69991,
+        "buy": 65028,
         "stale": false,
         "unavailable": false
       },
@@ -29,27 +29,26 @@
       {
         "id": "as",
         "name": "Zlatara AS",
-        "sell": null,
-        "buy": null,
+        "sell": 69927,
+        "buy": 64400,
         "stale": false,
-        "unavailable": true,
-        "note": "Cena na upit"
+        "unavailable": false
       }
     ],
     "ah10": [
       {
         "id": "gaga",
         "name": "Gaga",
-        "sell": 135606,
-        "buy": 128789,
+        "sell": 135537,
+        "buy": 128718,
         "stale": false,
         "unavailable": false
       },
       {
         "id": "zs",
         "name": "Zlatni Standard",
-        "sell": 136827,
-        "buy": 128827,
+        "sell": 136763,
+        "buy": 128768,
         "stale": false,
         "unavailable": false
       },
@@ -64,8 +63,8 @@
       {
         "id": "as",
         "name": "Zlatara AS",
-        "sell": 135922,
-        "buy": 128900,
+        "sell": 135813,
+        "buy": 128800,
         "stale": false,
         "unavailable": false
       }
@@ -74,16 +73,16 @@
       {
         "id": "gaga",
         "name": "Gaga",
-        "sell": 417578,
-        "buy": 400578,
+        "sell": 417364,
+        "buy": 400359,
         "stale": false,
         "unavailable": false
       },
       {
         "id": "zs",
         "name": "Zlatni Standard",
-        "sell": 420329,
-        "buy": 399894,
+        "sell": 420133,
+        "buy": 399712,
         "stale": false,
         "unavailable": false
       },
@@ -98,19 +97,18 @@
       {
         "id": "as",
         "name": "Zlatara AS",
-        "sell": null,
-        "buy": null,
+        "sell": 417327,
+        "buy": 400568,
         "stale": false,
-        "unavailable": true,
-        "note": "Cena na upit"
+        "unavailable": false
       }
     ],
     "phil1oz": [
       {
         "id": "gaga",
         "name": "Gaga",
-        "sell": 6927,
-        "buy": 4697,
+        "sell": 6929,
+        "buy": 4698,
         "stale": false,
         "unavailable": false
       },
@@ -166,8 +164,8 @@
     }
   },
   "spot": {
-    "xau": 3641.62,
-    "xag": 42.72,
+    "xau": 3640.31,
+    "xag": 42.71,
     "eurUsd": 1.0683,
     "eurRsd": 117.74,
     "usdRsd": 110.21
@@ -569,8 +567,8 @@
       },
       {
         "ts": "2026-12-21T13:00",
-        "xau": 3641.62,
-        "xag": 42.72
+        "xau": 3640.31,
+        "xag": 42.71
       }
     ],
     "daily": [
@@ -606,8 +604,8 @@
       },
       {
         "date": "2026-12-21",
-        "xau": 3641.62,
-        "xag": 42.72
+        "xau": 3640.31,
+        "xag": 42.71
       }
     ]
   }
