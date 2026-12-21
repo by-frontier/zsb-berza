@@ -334,65 +334,47 @@ def _fetch_zlatara_as_playwright(url: str) -> dict[str, tuple[int, int]]:
                     except Exception:
                         pass
 
-            # Fetch silver Filharmonija 1 oz from a clean brzi-cenovnik load (no Argor-Heraeus filter applied!)
-            # Note: the individual product page does NOT show the buyback price (otkupna cena), only brzi-cenovnik does.
+            # Fetch silver Filharmonija 1 oz by clicking the exact <button> "Srebro — Srebrne poluge i kovanice"
             if "phil1oz" not in out:
                 try:
-                    page.goto(url, wait_until="domcontentloaded", timeout=30000)
-                    # Try selecting "Svi proizvodi" / "Srebro" ONLY in <select> or scrolling the Filharmonija row into view
-                    for _ in range(15):
-                        try:
-                            state = page.evaluate("""() => {
-                                const tr = Array.from(document.querySelectorAll('tr')).find(r => /filharmon/i.test(r.innerText || ''));
-                                if (tr) {
-                                    tr.scrollIntoView({ behavior: 'instant', block: 'center' });
-                                    return (tr.innerText || '').replace(/\s+/g, ' ').trim();
-                                }
-                                return null;
-                            }""")
-                            if state and "provera cene" not in state.lower() and re.search(r"\d{1,3}(?:\.\d{3})+,\d{2}", state):
-                                break
-                        except Exception:
-                            pass
-                        page.wait_for_timeout(1000)
+                    if "brzi-cenovnik" not in page.url:
+                        page.goto(url, wait_until="domcontentloaded", timeout=30000)
+                    _wait_prices(10)
 
-                    parsed_clean = _parse_zlatara_as_html(page.content())
-                    if "phil1oz" in parsed_clean:
-                        out["phil1oz"] = parsed_clean["phil1oz"]
-                    else:
-                        # Log the exact Filharmonija row from brzi-cenovnik if still missed
-                        row_txt = page.evaluate("""() => {
-                            const tr = Array.from(document.querySelectorAll('tr')).find(r => /filharmon/i.test(r.innerText || ''));
-                            return tr ? (tr.innerText || '').replace(/\s+/g, ' ').slice(0, 320) : null;
-                        }""")
-                        if row_txt is None:
-                            # Try clicking the exact brzi-cenovnik tab/button labeled "Srebro" (NOT header <a> links)
-                            clicked_tab = page.evaluate("""() => {
-                                const els = Array.from(document.querySelectorAll('button, [role="tab"]'));
-                                for (const el of els) {
-                                    const t = (el.innerText || '').trim();
-                                    if (/^srebro$/i.test(t) || /investiciono\s+srebro/i.test(t)) {
-                                        el.click();
-                                        return t;
-                                    }
-                                }
-                                return null;
+                    clicked = False
+                    for btn_pat in (r"Srebrne\s+poluge\s+i\s+kovanice", r"\bSrebro\b"):
+                        loc = page.locator("button").filter(has_text=re.compile(btn_pat, re.I)).first
+                        if loc.count() > 0:
+                            loc.scroll_into_view_if_needed(timeout=5000)
+                            loc.click(timeout=5000)
+                            clicked = True
+                            break
+
+                    print(f"[as] phil1oz silver button clicked: {clicked}")
+                    if clicked:
+                        for _ in range(15):
+                            try:
+                                row_now = page.evaluate("""() => {
+                                    const tr = Array.from(document.querySelectorAll('tr')).find(r => /filharmon/i.test(r.innerText || ''));
+                                    return tr ? (tr.innerText || '').replace(/\s+/g, ' ').trim() : null;
+                                }""")
+                                if row_now and "provera cene" not in row_now.lower() and re.search(r"\d{1,3}(?:\.\d{3})+,\d{2}", row_now):
+                                    break
+                            except Exception:
+                                pass
+                            page.wait_for_timeout(1000)
+
+                        parsed_srebro = _parse_zlatara_as_html(page.content())
+                        if "phil1oz" in parsed_srebro:
+                            out["phil1oz"] = parsed_srebro["phil1oz"]
+                        else:
+                            row_dbg = page.evaluate("""() => {
+                                const tr = Array.from(document.querySelectorAll('tr')).find(r => /filharmon/i.test(r.innerText || ''));
+                                return tr ? (tr.innerText || '').replace(/\s+/g, ' ').slice(0, 320) : null;
                             }""")
-                            if clicked_tab:
-                                page.wait_for_timeout(2000)
-                                _wait_prices(10)
-                                parsed_tab = _parse_zlatara_as_html(page.content())
-                                if "phil1oz" in parsed_tab:
-                                    out["phil1oz"] = parsed_tab["phil1oz"]
-                                else:
-                                    row_txt = page.evaluate("""() => {
-                                        const tr = Array.from(document.querySelectorAll('tr')).find(r => /filharmon/i.test(r.innerText || ''));
-                                        return tr ? (tr.innerText || '').replace(/\s+/g, ' ').slice(0, 320) : null;
-                                    }""")
-                        if "phil1oz" not in out:
-                            print(f"[as] phil1oz brzi-cenovnik row: {row_txt}")
+                            print(f"[as] phil1oz row after click: {row_dbg}")
                 except Exception as exc_p:
-                    print(f"[as] phil1oz reload error: {exc_p}")
+                    print(f"[as] phil1oz button error: {exc_p}")
 
             browser.close()
     except Exception as exc:
