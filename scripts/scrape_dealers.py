@@ -285,30 +285,87 @@ def _fetch_zlatara_as_playwright(url: str) -> dict[str, tuple[int, int]]:
 
             out.update(_parse_zlatara_as_html(page.content()))
 
+            def _wait_prices(max_s=10):
+                for _ in range(max_s):
+                    try:
+                        t_body = page.inner_text("body")
+                        if "Provera cene" not in t_body:
+                            break
+                    except Exception:
+                        pass
+                    page.wait_for_timeout(1000)
+
+            # Handle <select> dropdowns for "Prikaz: Svi proizvodi" and "Proizvođač: Argor Heraeus"
             if len([k for k in ("ah5", "ah10", "ah1oz") if k in out]) < 3:
                 try:
-                    all_btn = page.get_by_text(re.compile(r"Svi proizvodi", re.I)).first
-                    if all_btn.count() > 0:
-                        all_btn.click(timeout=3000)
-                        page.wait_for_timeout(1500)
-                        for k, v in _parse_zlatara_as_html(page.content()).items():
-                            out.setdefault(k, v)
+                    page.evaluate("""() => {
+                        document.querySelectorAll('select').forEach(sel => {
+                            const opts = Array.from(sel.options);
+                            const allOpt = opts.find(o => /svi\s+proizvodi/i.test(o.text));
+                            if (allOpt) {
+                                sel.value = allOpt.value;
+                                sel.dispatchEvent(new Event('change', { bubbles: true }));
+                            }
+                            const argOpt = opts.find(o => /argor/i.test(o.text));
+                            if (argOpt) {
+                                sel.value = argOpt.value;
+                                sel.dispatchEvent(new Event('change', { bubbles: true }));
+                            }
+                        });
+                    }""")
+                    page.wait_for_timeout(1500)
+                    _wait_prices(8)
+                    for k, v in _parse_zlatara_as_html(page.content()).items():
+                        out.setdefault(k, v)
                 except Exception:
                     pass
 
+            # Fallback: click button/tab/label containing "Svi proizvodi" or "Argor Heraeus"
+            if len([k for k in ("ah5", "ah10", "ah1oz") if k in out]) < 3:
+                for label_pat in (r"Svi\s+proizvodi", r"Argor\s+Heraeus"):
+                    try:
+                        loc = page.locator("button, a, label, [role='tab'], li, span").filter(has_text=re.compile(label_pat, re.I)).first
+                        if loc.count() > 0:
+                            loc.click(timeout=3000)
+                            page.wait_for_timeout(1500)
+                            _wait_prices(8)
+                            for k, v in _parse_zlatara_as_html(page.content()).items():
+                                out.setdefault(k, v)
+                    except Exception:
+                        pass
+
+            # Switch to "Srebro" tab/button/select for silver Filharmonija 1 oz
             if "phil1oz" not in out:
                 try:
-                    srebro_btn = page.get_by_text(re.compile(r"^\s*Srebro\s*$", re.I)).first
-                    if srebro_btn.count() > 0:
-                        srebro_btn.click(timeout=3000)
-                        page.wait_for_timeout(2000)
-                        for _ in range(8):
-                            txt_s = page.inner_text("body")
-                            if "Provera cene" not in txt_s:
-                                break
-                            page.wait_for_timeout(1000)
-                        for k, v in _parse_zlatara_as_html(page.content()).items():
-                            out.setdefault(k, v)
+                    clicked_srebro = page.evaluate("""() => {
+                        const els = Array.from(document.querySelectorAll('button, a, [role="tab"], li, div, span'));
+                        for (const el of els) {
+                            const t = (el.innerText || el.textContent || '').trim();
+                            if (/^srebro$/i.test(t) && el.children.length === 0) {
+                                el.click();
+                                return true;
+                            }
+                        }
+                        return false;
+                    }""")
+                    if not clicked_srebro:
+                        s_loc = page.locator("button, a, [role='tab']").filter(has_text=re.compile(r"\bSrebro\b", re.I)).first
+                        if s_loc.count() > 0:
+                            s_loc.click(timeout=3000)
+                    page.wait_for_timeout(2000)
+                    _wait_prices(10)
+                    for k, v in _parse_zlatara_as_html(page.content()).items():
+                        out.setdefault(k, v)
+                except Exception:
+                    pass
+
+            if len(out) < 4:
+                try:
+                    diag = page.evaluate("""() => ({
+                        selects: Array.from(document.querySelectorAll('select')).map(s => Array.from(s.options).map(o => o.text.trim())),
+                        tabs: Array.from(document.querySelectorAll('button, [role="tab"], a')).map(e => (e.innerText || '').trim()).filter(t => /svi|argor|srebro|polug/i.test(t)).slice(0, 15)
+                    })""")
+                    print("[as] diag:", diag)
                 except Exception:
                     pass
 
