@@ -1,36 +1,36 @@
 {
-  "updated": "22.12.2026 14:52",
+  "updated": "22.12.2026 15:41",
   "dealers": {
     "ah5": [
       {
         "id": "gaga",
         "name": "Gaga",
-        "sell": 68801,
-        "buy": 63329,
+        "sell": 69014,
+        "buy": 63634,
         "stale": false,
         "unavailable": false
       },
       {
         "id": "zs",
         "name": "Zlatni Standard",
-        "sell": 68855,
-        "buy": 63971,
+        "sell": 69162,
+        "buy": 64254,
         "stale": false,
         "unavailable": false
       },
       {
         "id": "tavex",
         "name": "Tavex",
-        "sell": 69199,
-        "buy": 65756,
+        "sell": 69424,
+        "buy": 65976,
         "stale": false,
         "unavailable": false
       },
       {
         "id": "as",
         "name": "Zlatara AS",
-        "sell": 68909,
-        "buy": 63350,
+        "sell": 69093,
+        "buy": 63600,
         "stale": false,
         "unavailable": false
       }
@@ -39,32 +39,32 @@
       {
         "id": "gaga",
         "name": "Gaga",
-        "sell": 133516,
-        "buy": 126658,
+        "sell": 133941,
+        "buy": 127268,
         "stale": false,
         "unavailable": false
       },
       {
         "id": "zs",
         "name": "Zlatni Standard",
-        "sell": 134544,
-        "buy": 126676,
+        "sell": 135142,
+        "buy": 127237,
         "stale": false,
         "unavailable": false
       },
       {
         "id": "tavex",
         "name": "Tavex",
-        "sell": 128854,
-        "buy": 128854,
+        "sell": 129286,
+        "buy": 129286,
         "stale": false,
         "unavailable": false
       },
       {
         "id": "as",
         "name": "Zlatara AS",
-        "sell": 133804,
-        "buy": 126700,
+        "sell": 134168,
+        "buy": 127200,
         "stale": false,
         "unavailable": false
       }
@@ -73,32 +73,32 @@
       {
         "id": "gaga",
         "name": "Gaga",
-        "sell": 411079,
-        "buy": 393951,
+        "sell": 412401,
+        "buy": 395847,
         "stale": false,
         "unavailable": false
       },
       {
         "id": "zs",
         "name": "Zlatni Standard",
-        "sell": 413315,
-        "buy": 393219,
+        "sell": 415153,
+        "buy": 394958,
         "stale": false,
         "unavailable": false
       },
       {
         "id": "tavex",
         "name": "Tavex",
-        "sell": 398020,
-        "buy": 398020,
+        "sell": 399352,
+        "buy": 399352,
         "stale": false,
         "unavailable": false
       },
       {
         "id": "as",
         "name": "Zlatara AS",
-        "sell": 411129,
-        "buy": 394037,
+        "sell": 412253,
+        "buy": 395592,
         "stale": false,
         "unavailable": false
       }
@@ -107,8 +107,8 @@
       {
         "id": "gaga",
         "name": "Gaga",
-        "sell": 6730,
-        "buy": 4493,
+        "sell": 6767,
+        "buy": 4549,
         "stale": false,
         "unavailable": false
       },
@@ -124,16 +124,16 @@
       {
         "id": "tavex",
         "name": "Tavex",
-        "sell": 6701,
-        "buy": 4816,
+        "sell": 6743,
+        "buy": 4846,
         "stale": false,
         "unavailable": false
       },
       {
         "id": "as",
         "name": "Zlatara AS",
-        "sell": 6698,
-        "buy": 4490,
+        "sell": 6738,
+        "buy": 4540,
         "stale": false,
         "unavailable": false
       }
@@ -163,15 +163,15 @@
     }
   },
   "spot": {
-    "xau": 3578.82,
-    "xag": 40.82,
+    "xau": 3594.07,
+    "xag": 41.26,
     "eurUsd": 1.0699,
     "eurRsd": 117.8,
     "usdRsd": 110.1
   },
   "news": [
     {
-      "title": "Gold Extends Loss as Rally in Crude Oil Revives Inflation Risks",
+      "title": "Gold Holds Loss as Rally in Crude Oil Revives Inflation Risks",
       "source": "Bloomberg",
       "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPYjZ3QWgyTU9pU3FtMHFCODREQThKempoNFBEZlBOc19vZHdNdnBmajg1X1BMX0NOcHF1MjRsVGVud0w3b01UUENhWE5xUGFKZ3B6c2d6OEZpNkUtNUpKNUVFQ3ItTUVidkJQdUJmbDR0RVRzeXlPRHE1YWEzcHYtdkFUYnE5N2xJSDRUakxLanZzYTk2MGdMQXlROHpNQzdOVEg0UVB4djc5X3RrXzMzWHN3?oc=5",
       "time": "11:50"
@@ -183,16 +183,16 @@
       "time": "21:17"
     },
     {
-      "title": "Australia’s LNG Exports Set to Eclipse Gold as War Lifts Prices",
-      "source": "Bloomberg",
-      "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNQjhsRDJTNUdQQTAydldlZncxbUxBX0ZRMFIwTjhwWlExZUlBUTlaQXR1di1DTFpiN0JnMnJHY2tsUW4telRMM0V5ZHE3dWpSQXJGTmJicFFfUHNaaGhqenBwZ2xSLWUydzNJUDJ6eTJ1a25NTUUxRjhYRkxWX1Y0NGFPMXhVZXFLZkVBNm1yQkFERnJiZlMwVjhTWVZ3N2dhV1Z5ZktjVVI4d2ZpbGI3SnlMSXI?oc=5",
-      "time": "06:28"
-    },
-    {
       "title": "World’s Largest Gold Mine Set to Grow Even Bigger",
       "source": "Bloomberg",
       "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOS0Y0T1pyYnVnVC1QWGh6ZTAyNUh3OE1fbFp0VnFKMVdrdi1WQWdkNjF0WF9ueGhVOVhUb2Npa2xGRE1Gd2RmOUxWalV6cVV0azJnVmZucUdIYmcwS0d1UDE4TGZCRUh2a0hxVmZxQlNRWVpDYlNmbzRFT2k1MFFYUXF0YzBWN3JVcVRZRk84Q3Y1ajZrSW1uZjdBMU51RGp5RUpSSDJtNEcxQU1lWGw1ZUU5M1kxZw?oc=5",
       "time": "06:00"
+    },
+    {
+      "title": "Australia’s LNG Exports Set to Eclipse Gold as War Lifts Prices",
+      "source": "Bloomberg",
+      "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNQjhsRDJTNUdQQTAydldlZncxbUxBX0ZRMFIwTjhwWlExZUlBUTlaQXR1di1DTFpiN0JnMnJHY2tsUW4telRMM0V5ZHE3dWpSQXJGTmJicFFfUHNaaGhqenBwZ2xSLWUydzNJUDJ6eTJ1a25NTUUxRjhYRkxWX1Y0NGFPMXhVZXFLZkVBNm1yQkFERnJiZlMwVjhTWVZ3N2dhV1Z5ZktjVVI4d2ZpbGI3SnlMSXI?oc=5",
+      "time": "06:28"
     },
     {
       "title": "‘Give Back the Gold!’ Milei Under Pressure After Argentina Sends Bars to UK",
@@ -209,11 +209,6 @@
   ],
   "history": {
     "hourly": [
-      {
-        "ts": "2026-12-17T12:00",
-        "xau": 3673.91,
-        "xag": 43.12
-      },
       {
         "ts": "2026-12-17T13:00",
         "xau": 3685.5,
@@ -568,6 +563,11 @@
         "ts": "2026-12-22T14:00",
         "xau": 3578.82,
         "xag": 40.82
+      },
+      {
+        "ts": "2026-12-22T15:00",
+        "xau": 3594.07,
+        "xag": 41.26
       }
     ],
     "daily": [
@@ -608,8 +608,8 @@
       },
       {
         "date": "2026-12-22",
-        "xau": 3578.82,
-        "xag": 40.82
+        "xau": 3594.07,
+        "xag": 41.26
       }
     ]
   }
