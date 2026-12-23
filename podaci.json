@@ -1,36 +1,36 @@
 {
-  "updated": "23.12.2026 17:40",
+  "updated": "23.12.2026 18:37",
   "dealers": {
     "ah5": [
       {
         "id": "gaga",
         "name": "Gaga",
-        "sell": 69117,
-        "buy": 63671,
+        "sell": 69364,
+        "buy": 63914,
         "stale": false,
         "unavailable": false
       },
       {
         "id": "zs",
         "name": "Zlatni Standard",
-        "sell": 69227,
-        "buy": 64316,
+        "sell": 69492,
+        "buy": 64564,
         "stale": false,
         "unavailable": false
       },
       {
         "id": "tavex",
         "name": "Tavex",
-        "sell": 69512,
-        "buy": 66055,
+        "sell": 69775,
+        "buy": 66299,
         "stale": false,
         "unavailable": false
       },
       {
         "id": "as",
         "name": "Zlatara AS",
-        "sell": 69208,
-        "buy": 63700,
+        "sell": 69458,
+        "buy": 63950,
         "stale": false,
         "unavailable": false
       }
@@ -39,32 +39,32 @@
       {
         "id": "gaga",
         "name": "Gaga",
-        "sell": 134146,
-        "buy": 127343,
+        "sell": 134640,
+        "buy": 127828,
         "stale": false,
         "unavailable": false
       },
       {
         "id": "zs",
         "name": "Zlatni Standard",
-        "sell": 135270,
-        "buy": 127359,
+        "sell": 135788,
+        "buy": 127849,
         "stale": false,
         "unavailable": false
       },
       {
         "id": "tavex",
         "name": "Tavex",
-        "sell": 129441,
-        "buy": 129441,
+        "sell": 129919,
+        "buy": 129919,
         "stale": false,
         "unavailable": false
       },
       {
         "id": "as",
         "name": "Zlatara AS",
-        "sell": 134394,
-        "buy": 127400,
+        "sell": 134887,
+        "buy": 127900,
         "stale": false,
         "unavailable": false
       }
@@ -73,32 +73,32 @@
       {
         "id": "gaga",
         "name": "Gaga",
-        "sell": 413038,
-        "buy": 396081,
+        "sell": 414573,
+        "buy": 397589,
         "stale": false,
         "unavailable": false
       },
       {
         "id": "zs",
         "name": "Zlatni Standard",
-        "sell": 415547,
-        "buy": 395339,
+        "sell": 417137,
+        "buy": 396860,
         "stale": false,
         "unavailable": false
       },
       {
         "id": "tavex",
         "name": "Tavex",
-        "sell": 399832,
-        "buy": 399832,
+        "sell": 401309,
+        "buy": 401309,
         "stale": false,
         "unavailable": false
       },
       {
         "id": "as",
         "name": "Zlatara AS",
-        "sell": 412948,
-        "buy": 396214,
+        "sell": 414471,
+        "buy": 397769,
         "stale": false,
         "unavailable": false
       }
@@ -107,8 +107,8 @@
       {
         "id": "gaga",
         "name": "Gaga",
-        "sell": 6793,
-        "buy": 4563,
+        "sell": 6823,
+        "buy": 4591,
         "stale": false,
         "unavailable": false
       },
@@ -124,16 +124,16 @@
       {
         "id": "tavex",
         "name": "Tavex",
-        "sell": 6792,
-        "buy": 4877,
+        "sell": 6832,
+        "buy": 4909,
         "stale": false,
         "unavailable": false
       },
       {
         "id": "as",
         "name": "Zlatara AS",
-        "sell": 6775,
-        "buy": 4560,
+        "sell": 6814,
+        "buy": 4590,
         "stale": false,
         "unavailable": false
       }
@@ -163,8 +163,8 @@
     }
   },
   "spot": {
-    "xau": 3589.65,
-    "xag": 41.34,
+    "xau": 3602.95,
+    "xag": 41.61,
     "eurUsd": 1.0702,
     "eurRsd": 117.79,
     "usdRsd": 110.06
@@ -195,25 +195,20 @@
       "time": "23:02"
     },
     {
-      "title": "‘Give Back the Gold!’ Milei Under Pressure After Argentina Sends Bars to UK",
-      "source": "Bloomberg",
-      "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPQ1hRTXlLTjQzSC1uM25ITTIzWHhHWjdodWNmbk5aUzk2ZTRPRHFXV3RBczdaamlJQlczU1RRX0o2LThGd0dUa2FtNHBCMU9HaWJEWmY0NnV1SGxrQUEyY3VnbHNlRXBnZm5fcnR6LVVNTHF3YkExVW9aWFNoM1dPN1JNdG1QUGlQcXhpREF1V1k3WktfTEMwZDcwTjhaNS0yaXppY0Z1WDAyR29PaGhYR3hyUQ?oc=5",
-      "time": "18:36"
-    },
-    {
       "title": "Australia’s LNG Exports Set to Eclipse Gold as War Lifts Prices",
       "source": "Bloomberg",
       "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNQjhsRDJTNUdQQTAydldlZncxbUxBX0ZRMFIwTjhwWlExZUlBUTlaQXR1di1DTFpiN0JnMnJHY2tsUW4telRMM0V5ZHE3dWpSQXJGTmJicFFfUHNaaGhqenBwZ2xSLWUydzNJUDJ6eTJ1a25NTUUxRjhYRkxWX1Y0NGFPMXhVZXFLZkVBNm1yQkFERnJiZlMwVjhTWVZ3N2dhV1Z5ZktjVVI4d2ZpbGI3SnlMSXI?oc=5",
       "time": "06:28"
+    },
+    {
+      "title": "Lloyds Named ‘Irrevocable’ Partner for Giant PNG Copper Mine",
+      "source": "Bloomberg",
+      "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNZmVycy0xenZJMVhYZVl2NFNJZWNrVndvcnZodmlOTmFrMjEzNGMtT2xiQkpLZk9fbEN2YXRtekw3UTJZU2FqamVTRV9xSWo2SWlqQmpuWVpiYlYyNXQ1RTRveTZXeEVGUG1CX3Frdl84T016dk5oVlA5dW9XSGpBcE1GcFNaZjl4RzhrckRHZTYwaG5QTWUzTzBuYVhiRWV1aS11ZXZWMnl5bHJWQ2c?oc=5",
+      "time": "16:09"
     }
   ],
   "history": {
     "hourly": [
-      {
-        "ts": "2026-12-18T15:00",
-        "xau": 3640.39,
-        "xag": 42.28
-      },
       {
         "ts": "2026-12-18T16:00",
         "xau": 3633.8,
@@ -568,6 +563,11 @@
         "ts": "2026-12-23T17:00",
         "xau": 3589.65,
         "xag": 41.34
+      },
+      {
+        "ts": "2026-12-23T18:00",
+        "xau": 3602.95,
+        "xag": 41.61
       }
     ],
     "daily": [
@@ -613,8 +613,8 @@
       },
       {
         "date": "2026-12-23",
-        "xau": 3589.65,
-        "xag": 41.34
+        "xau": 3602.95,
+        "xag": 41.61
       }
     ]
   }
