@@ -1,36 +1,36 @@
 {
-  "updated": "22.12.2026 21:33",
+  "updated": "23.12.2026 08:57",
   "dealers": {
     "ah5": [
       {
         "id": "gaga",
         "name": "Gaga",
-        "sell": 69053,
-        "buy": 63585,
+        "sell": 69384,
+        "buy": 63955,
         "stale": false,
         "unavailable": false
       },
       {
         "id": "zs",
         "name": "Zlatni Standard",
-        "sell": 69149,
-        "buy": 64246,
+        "sell": 69534,
+        "buy": 64601,
         "stale": false,
         "unavailable": false
       },
       {
         "id": "tavex",
         "name": "Tavex",
-        "sell": 69429,
-        "buy": 65973,
+        "sell": 69844,
+        "buy": 66361,
         "stale": false,
         "unavailable": false
       },
       {
         "id": "as",
         "name": "Zlatara AS",
-        "sell": 69096,
-        "buy": 63600,
+        "sell": 69520,
+        "buy": 64000,
         "stale": false,
         "unavailable": false
       }
@@ -39,32 +39,32 @@
       {
         "id": "gaga",
         "name": "Gaga",
-        "sell": 134020,
-        "buy": 127169,
+        "sell": 134681,
+        "buy": 127909,
         "stale": false,
         "unavailable": false
       },
       {
         "id": "zs",
         "name": "Zlatni Standard",
-        "sell": 135117,
-        "buy": 127219,
+        "sell": 135869,
+        "buy": 127924,
         "stale": false,
         "unavailable": false
       },
       {
         "id": "tavex",
         "name": "Tavex",
-        "sell": 129280,
-        "buy": 129280,
+        "sell": 130041,
+        "buy": 130041,
         "stale": false,
         "unavailable": false
       },
       {
         "id": "as",
         "name": "Zlatara AS",
-        "sell": 134174,
-        "buy": 127200,
+        "sell": 135010,
+        "buy": 128000,
         "stale": false,
         "unavailable": false
       }
@@ -73,32 +73,32 @@
       {
         "id": "gaga",
         "name": "Gaga",
-        "sell": 412644,
-        "buy": 395541,
+        "sell": 414704,
+        "buy": 397842,
         "stale": false,
         "unavailable": false
       },
       {
         "id": "zs",
         "name": "Zlatni Standard",
-        "sell": 415076,
-        "buy": 394904,
+        "sell": 417386,
+        "buy": 397091,
         "stale": false,
         "unavailable": false
       },
       {
         "id": "tavex",
         "name": "Tavex",
-        "sell": 399334,
-        "buy": 399334,
+        "sell": 401684,
+        "buy": 401684,
         "stale": false,
         "unavailable": false
       },
       {
         "id": "as",
         "name": "Zlatara AS",
-        "sell": 412270,
-        "buy": 395592,
+        "sell": 414849,
+        "buy": 398080,
         "stale": false,
         "unavailable": false
       }
@@ -107,8 +107,8 @@
       {
         "id": "gaga",
         "name": "Gaga",
-        "sell": 6782,
-        "buy": 4550,
+        "sell": 6799,
+        "buy": 4571,
         "stale": false,
         "unavailable": false
       },
@@ -124,16 +124,16 @@
       {
         "id": "tavex",
         "name": "Tavex",
-        "sell": 6763,
-        "buy": 4860,
+        "sell": 6800,
+        "buy": 4887,
         "stale": false,
         "unavailable": false
       },
       {
         "id": "as",
         "name": "Zlatara AS",
-        "sell": 6758,
-        "buy": 4550,
+        "sell": 6783,
+        "buy": 4570,
         "stale": false,
         "unavailable": false
       }
@@ -163,24 +163,24 @@
     }
   },
   "spot": {
-    "xau": 3593.15,
-    "xag": 41.24,
-    "eurUsd": 1.0699,
-    "eurRsd": 117.8,
-    "usdRsd": 110.1
+    "xau": 3607.65,
+    "xag": 41.45,
+    "eurUsd": 1.0702,
+    "eurRsd": 117.79,
+    "usdRsd": 110.06
   },
   "news": [
+    {
+      "title": "Gold Holds Three-Day Drop as Higher Oil Fans Inflation Risks",
+      "source": "Bloomberg",
+      "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPVDgyc296Nm9GRVhTNUhPc3RONGhjSmx1d2VhNDduQ0dVUEtsRVlCNkJ3WXhaRTVJUUV4OG4zOGJFT0oxNnIxOXBZNExvSU9ET0hnSW5idG4yY3F6c2M2YnVxdGlRSzNtNWtnZ2s2ZmhMVURNMGxsTzVSa3dSRklFY0Z0Sy11cC1mb1g3RDgtOFFaMHZyUnN0enNvR3oxV2t6WjNwd3ZZd3FmZmNFMlVWdA?oc=5",
+      "time": "04:36"
+    },
     {
       "title": "Silver Point’s Michael Gatto Steps Back From Private Credit Role",
       "source": "Bloomberg",
       "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxON2pvVEVjYUlybVJ5VlpkNTA3elYzaUpHLWc4YjB2WFhVSE5yeDFvbENiUEYtQ180WmdEWkNGS05NQk1sb3dFaER4eFJLZHN6UE9vRjRtdkJraXkwbUdNLW5ZWnc3VmJYMGFzOWVZYmVzclhsS0xvU25OSWFsQTlyTlk0VjZFcVpxUGhKVm9mLXhRR2MyVlUxZTV4WVZkS3g0bkpmcjhabTJaeEFsSWxELTNUR2oxdw?oc=5",
       "time": "14:30"
-    },
-    {
-      "title": "Gold Holds Loss as Rally in Crude Oil Revives Inflation Risks",
-      "source": "Bloomberg",
-      "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPYjZ3QWgyTU9pU3FtMHFCODREQThKempoNFBEZlBOc19vZHdNdnBmajg1X1BMX0NOcHF1MjRsVGVud0w3b01UUENhWE5xUGFKZ3B6c2d6OEZpNkUtNUpKNUVFQ3ItTUVidkJQdUJmbDR0RVRzeXlPRHE1YWEzcHYtdkFUYnE5N2xJSDRUakxLanZzYTk2MGdMQXlROHpNQzdOVEg0UVB4djc5X3RrXzMzWHN3?oc=5",
-      "time": "17:51"
     },
     {
       "title": "Gold Steadies as Traders Track Higher Dollar Ahead of Key Data",
@@ -189,31 +189,26 @@
       "time": "21:17"
     },
     {
-      "title": "World’s Largest Gold Mine Set to Grow Even Bigger",
+      "title": "Gold Holds Loss as Rally in Crude Oil Revives Inflation Risks",
       "source": "Bloomberg",
-      "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOS0Y0T1pyYnVnVC1QWGh6ZTAyNUh3OE1fbFp0VnFKMVdrdi1WQWdkNjF0WF9ueGhVOVhUb2Npa2xGRE1Gd2RmOUxWalV6cVV0azJnVmZucUdIYmcwS0d1UDE4TGZCRUh2a0hxVmZxQlNRWVpDYlNmbzRFT2k1MFFYUXF0YzBWN3JVcVRZRk84Q3Y1ajZrSW1uZjdBMU51RGp5RUpSSDJtNEcxQU1lWGw1ZUU5M1kxZw?oc=5",
-      "time": "06:00"
-    },
-    {
-      "title": "Australia’s LNG Exports Set to Eclipse Gold as War Lifts Prices",
-      "source": "Bloomberg",
-      "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNQjhsRDJTNUdQQTAydldlZncxbUxBX0ZRMFIwTjhwWlExZUlBUTlaQXR1di1DTFpiN0JnMnJHY2tsUW4telRMM0V5ZHE3dWpSQXJGTmJicFFfUHNaaGhqenBwZ2xSLWUydzNJUDJ6eTJ1a25NTUUxRjhYRkxWX1Y0NGFPMXhVZXFLZkVBNm1yQkFERnJiZlMwVjhTWVZ3N2dhV1Z5ZktjVVI4d2ZpbGI3SnlMSXI?oc=5",
-      "time": "06:28"
+      "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPYjZ3QWgyTU9pU3FtMHFCODREQThKempoNFBEZlBOc19vZHdNdnBmajg1X1BMX0NOcHF1MjRsVGVud0w3b01UUENhWE5xUGFKZ3B6c2d6OEZpNkUtNUpKNUVFQ3ItTUVidkJQdUJmbDR0RVRzeXlPRHE1YWEzcHYtdkFUYnE5N2xJSDRUakxLanZzYTk2MGdMQXlROHpNQzdOVEg0UVB4djc5X3RrXzMzWHN3?oc=5",
+      "time": "23:02"
     },
     {
       "title": "‘Give Back the Gold!’ Milei Under Pressure After Argentina Sends Bars to UK",
       "source": "Bloomberg",
       "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPQ1hRTXlLTjQzSC1uM25ITTIzWHhHWjdodWNmbk5aUzk2ZTRPRHFXV3RBczdaamlJQlczU1RRX0o2LThGd0dUa2FtNHBCMU9HaWJEWmY0NnV1SGxrQUEyY3VnbHNlRXBnZm5fcnR6LVVNTHF3YkExVW9aWFNoM1dPN1JNdG1QUGlQcXhpREF1V1k3WktfTEMwZDcwTjhaNS0yaXppY0Z1WDAyR29PaGhYR3hyUQ?oc=5",
       "time": "18:36"
+    },
+    {
+      "title": "Australia’s LNG Exports Set to Eclipse Gold as War Lifts Prices",
+      "source": "Bloomberg",
+      "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNQjhsRDJTNUdQQTAydldlZncxbUxBX0ZRMFIwTjhwWlExZUlBUTlaQXR1di1DTFpiN0JnMnJHY2tsUW4telRMM0V5ZHE3dWpSQXJGTmJicFFfUHNaaGhqenBwZ2xSLWUydzNJUDJ6eTJ1a25NTUUxRjhYRkxWX1Y0NGFPMXhVZXFLZkVBNm1yQkFERnJiZlMwVjhTWVZ3N2dhV1Z5ZktjVVI4d2ZpbGI3SnlMSXI?oc=5",
+      "time": "06:28"
     }
   ],
   "history": {
     "hourly": [
-      {
-        "ts": "2026-12-17T19:00",
-        "xau": 3716.93,
-        "xag": 43.58
-      },
       {
         "ts": "2026-12-17T20:00",
         "xau": 3707.93,
@@ -568,6 +563,11 @@
         "ts": "2026-12-22T21:00",
         "xau": 3593.15,
         "xag": 41.24
+      },
+      {
+        "ts": "2026-12-23T08:00",
+        "xau": 3607.65,
+        "xag": 41.45
       }
     ],
     "daily": [
@@ -610,6 +610,11 @@
         "date": "2026-12-22",
         "xau": 3593.15,
         "xag": 41.24
+      },
+      {
+        "date": "2026-12-23",
+        "xau": 3607.65,
+        "xag": 41.45
       }
     ]
   }
