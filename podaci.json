@@ -1,36 +1,36 @@
 {
-  "updated": "23.12.2026 21:32",
+  "updated": "24.12.2026 08:57",
   "dealers": {
     "ah5": [
       {
         "id": "gaga",
         "name": "Gaga",
-        "sell": 69631,
-        "buy": 64166,
+        "sell": 70248,
+        "buy": 64787,
         "stale": false,
         "unavailable": false
       },
       {
         "id": "zs",
         "name": "Zlatni Standard",
-        "sell": 69760,
-        "buy": 64813,
+        "sell": 70450,
+        "buy": 65456,
         "stale": false,
         "unavailable": false
       },
       {
         "id": "tavex",
         "name": "Tavex",
-        "sell": 70000,
-        "buy": 66515,
+        "sell": 70767,
+        "buy": 67233,
         "stale": false,
         "unavailable": false
       },
       {
         "id": "as",
         "name": "Zlatara AS",
-        "sell": 69679,
-        "buy": 64150,
+        "sell": 70391,
+        "buy": 64800,
         "stale": false,
         "unavailable": false
       }
@@ -39,32 +39,32 @@
       {
         "id": "gaga",
         "name": "Gaga",
-        "sell": 135176,
-        "buy": 128332,
+        "sell": 136408,
+        "buy": 129573,
         "stale": false,
         "unavailable": false
       },
       {
         "id": "zs",
         "name": "Zlatni Standard",
-        "sell": 136311,
-        "buy": 128343,
+        "sell": 137659,
+        "buy": 129616,
         "stale": false,
         "unavailable": false
       },
       {
         "id": "tavex",
         "name": "Tavex",
-        "sell": 130342,
-        "buy": 130342,
+        "sell": 131750,
+        "buy": 131750,
         "stale": false,
         "unavailable": false
       },
       {
         "id": "as",
         "name": "Zlatara AS",
-        "sell": 135324,
-        "buy": 128300,
+        "sell": 136729,
+        "buy": 129600,
         "stale": false,
         "unavailable": false
       }
@@ -73,32 +73,32 @@
       {
         "id": "gaga",
         "name": "Gaga",
-        "sell": 416240,
-        "buy": 399159,
+        "sell": 420074,
+        "buy": 403019,
         "stale": false,
         "unavailable": false
       },
       {
         "id": "zs",
         "name": "Zlatni Standard",
-        "sell": 418745,
-        "buy": 398393,
+        "sell": 422884,
+        "buy": 402344,
         "stale": false,
         "unavailable": false
       },
       {
         "id": "tavex",
         "name": "Tavex",
-        "sell": 402615,
-        "buy": 402615,
+        "sell": 406963,
+        "buy": 406963,
         "stale": false,
         "unavailable": false
       },
       {
         "id": "as",
         "name": "Zlatara AS",
-        "sell": 415817,
-        "buy": 399013,
+        "sell": 420153,
+        "buy": 403056,
         "stale": false,
         "unavailable": false
       }
@@ -107,8 +107,8 @@
       {
         "id": "gaga",
         "name": "Gaga",
-        "sell": 6858,
-        "buy": 4624,
+        "sell": 6920,
+        "buy": 4688,
         "stale": false,
         "unavailable": false
       },
@@ -124,16 +124,16 @@
       {
         "id": "tavex",
         "name": "Tavex",
-        "sell": 6866,
-        "buy": 4931,
+        "sell": 6985,
+        "buy": 5015,
         "stale": false,
         "unavailable": false
       },
       {
         "id": "as",
         "name": "Zlatara AS",
-        "sell": 6848,
-        "buy": 4620,
+        "sell": 6942,
+        "buy": 4690,
         "stale": false,
         "unavailable": false
       }
@@ -163,24 +163,30 @@
     }
   },
   "spot": {
-    "xau": 3616.16,
-    "xag": 41.92,
-    "eurUsd": 1.0702,
+    "xau": 3656.84,
+    "xag": 42.5,
+    "eurUsd": 1.0678,
     "eurRsd": 117.79,
-    "usdRsd": 110.06
+    "usdRsd": 110.31
   },
   "news": [
     {
-      "title": "Gold Holds Three-Day Drop as Higher Oil Fans Inflation Risks",
+      "title": "Gold Holds Gain as Inflation Data Offers Clues to Fed Rate Path",
       "source": "Bloomberg",
-      "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPVDgyc296Nm9GRVhTNUhPc3RONGhjSmx1d2VhNDduQ0dVUEtsRVlCNkJ3WXhaRTVJUUV4OG4zOGJFT0oxNnIxOXBZNExvSU9ET0hnSW5idG4yY3F6c2M2YnVxdGlRSzNtNWtnZ2s2ZmhMVURNMGxsTzVSa3dSRklFY0Z0Sy11cC1mb1g3RDgtOFFaMHZyUnN0enNvR3oxV2t6WjNwd3ZZd3FmZmNFMlVWdA?oc=5",
-      "time": "15:25"
+      "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPVWhNNkdXeHh1a1V4UU9XTHE4aThLazFwUm9hOXBkdWdSNEJkMEgxd1VyYXlKUjVfLTNBeGNnOGNPZmxDX0NkRlVYVmhuS2lyU1pSeW0xUkNZNnZoUDZzSVA2emdyeHdwWXY5ekd5WU9ORFZ5SXk3UU96TndwMDdsbTBkNXdvMmR2czYyQ0pVbEF0Mmc3RWgwcVg5ZmtaQ3NCZzlBdUJTZjJtX2dnSkt6cnMxeF8?oc=5",
+      "time": "07:36"
     },
     {
       "title": "Gold Steadies as Traders Track Higher Dollar Ahead of Key Data",
       "source": "Bloomberg",
       "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOUjc4REdsMTEtbTM5RWR0MENPRU9aWGhFM2hYdjhfWFdhOVFVNGFSSFNoSXhmQjBJb2dFWXdzU2lORDRIYUQzN1dIMjhuTlV1Ty12TWotVC1wOWxDUVJKWmlQVGgyZkthWjJPZFNlVUZrdlpQTXBibHZIQXd4cld6ZWc3T2s4R1h1Q1lqU2lYYlZ0Ri1Qa2lMWW5vNEgtMjhaNkE1ZEtjVDBlMmFLYTliZ1dEdw?oc=5",
       "time": "21:17"
+    },
+    {
+      "title": "Gold Holds Three-Day Drop as Higher Oil Fans Inflation Risks",
+      "source": "Bloomberg",
+      "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPVDgyc296Nm9GRVhTNUhPc3RONGhjSmx1d2VhNDduQ0dVUEtsRVlCNkJ3WXhaRTVJUUV4OG4zOGJFT0oxNnIxOXBZNExvSU9ET0hnSW5idG4yY3F6c2M2YnVxdGlRSzNtNWtnZ2s2ZmhMVURNMGxsTzVSa3dSRklFY0Z0Sy11cC1mb1g3RDgtOFFaMHZyUnN0enNvR3oxV2t6WjNwd3ZZd3FmZmNFMlVWdA?oc=5",
+      "time": "22:08"
     },
     {
       "title": "Silver Point’s Michael Gatto Steps Back From Private Credit Role",
@@ -199,21 +205,10 @@
       "source": "Bloomberg",
       "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNQjhsRDJTNUdQQTAydldlZncxbUxBX0ZRMFIwTjhwWlExZUlBUTlaQXR1di1DTFpiN0JnMnJHY2tsUW4telRMM0V5ZHE3dWpSQXJGTmJicFFfUHNaaGhqenBwZ2xSLWUydzNJUDJ6eTJ1a25NTUUxRjhYRkxWX1Y0NGFPMXhVZXFLZkVBNm1yQkFERnJiZlMwVjhTWVZ3N2dhV1Z5ZktjVVI4d2ZpbGI3SnlMSXI?oc=5",
       "time": "06:28"
-    },
-    {
-      "title": "Lloyds Named ‘Irrevocable’ Partner for Giant PNG Copper Mine",
-      "source": "Bloomberg",
-      "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNZmVycy0xenZJMVhYZVl2NFNJZWNrVndvcnZodmlOTmFrMjEzNGMtT2xiQkpLZk9fbEN2YXRtekw3UTJZU2FqamVTRV9xSWo2SWlqQmpuWVpiYlYyNXQ1RTRveTZXeEVGUG1CX3Frdl84T016dk5oVlA5dW9XSGpBcE1GcFNaZjl4RzhrckRHZTYwaG5QTWUzTzBuYVhiRWV1aS11ZXZWMnl5bHJWQ2c?oc=5",
-      "time": "16:09"
     }
   ],
   "history": {
     "hourly": [
-      {
-        "ts": "2026-12-18T19:00",
-        "xau": 3660.93,
-        "xag": 42.9
-      },
       {
         "ts": "2026-12-18T20:00",
         "xau": 3653.14,
@@ -568,6 +563,11 @@
         "ts": "2026-12-23T21:00",
         "xau": 3616.16,
         "xag": 41.92
+      },
+      {
+        "ts": "2026-12-24T08:00",
+        "xau": 3656.84,
+        "xag": 42.5
       }
     ],
     "daily": [
@@ -615,6 +615,11 @@
         "date": "2026-12-23",
         "xau": 3616.16,
         "xag": 41.92
+      },
+      {
+        "date": "2026-12-24",
+        "xau": 3656.84,
+        "xag": 42.5
       }
     ]
   }
