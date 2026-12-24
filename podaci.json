@@ -1,36 +1,36 @@
 {
-  "updated": "10.12.2026 17:15",
+  "updated": "24.12.2026 16:06",
   "dealers": {
     "ah5": [
       {
         "id": "gaga",
         "name": "Gaga",
-        "sell": 71005,
-        "buy": 65504,
+        "sell": 69842,
+        "buy": 64433,
         "stale": false,
         "unavailable": false
       },
       {
         "id": "zs",
         "name": "Zlatni Standard",
-        "sell": 71307,
-        "buy": 66249,
+        "sell": 70029,
+        "buy": 65063,
         "stale": false,
         "unavailable": false
       },
       {
         "id": "tavex",
         "name": "Tavex",
-        "sell": 71702,
-        "buy": 68199,
+        "sell": 70197,
+        "buy": 66695,
         "stale": false,
         "unavailable": false
       },
       {
         "id": "as",
         "name": "Zlatara AS",
-        "sell": 70035,
-        "buy": 64450,
+        "sell": 69969,
+        "buy": 64400,
         "stale": false,
         "unavailable": false
       }
@@ -39,32 +39,32 @@
       {
         "id": "gaga",
         "name": "Gaga",
-        "sell": 137625,
-        "buy": 131008,
+        "sell": 135597,
+        "buy": 128865,
         "stale": false,
         "unavailable": false
       },
       {
         "id": "zs",
         "name": "Zlatni Standard",
-        "sell": 138734,
-        "buy": 130608,
+        "sell": 136836,
+        "buy": 128837,
         "stale": false,
         "unavailable": false
       },
       {
         "id": "tavex",
         "name": "Tavex",
-        "sell": 139732,
-        "buy": 133646,
+        "sell": 130695,
+        "buy": 130695,
         "stale": false,
         "unavailable": false
       },
       {
         "id": "as",
         "name": "Zlatara AS",
-        "sell": 136026,
-        "buy": 128900,
+        "sell": 135896,
+        "buy": 128800,
         "stale": false,
         "unavailable": false
       }
@@ -73,32 +73,32 @@
       {
         "id": "gaga",
         "name": "Gaga",
-        "sell": 425641,
-        "buy": 407480,
+        "sell": 417553,
+        "buy": 400816,
         "stale": false,
         "unavailable": false
       },
       {
         "id": "zs",
         "name": "Zlatni Standard",
-        "sell": 430975,
-        "buy": 409014,
+        "sell": 420358,
+        "buy": 399927,
         "stale": false,
         "unavailable": false
       },
       {
         "id": "tavex",
         "name": "Tavex",
-        "sell": 429709,
-        "buy": 412822,
+        "sell": 403707,
+        "buy": 403707,
         "stale": false,
         "unavailable": false
       },
       {
         "id": "as",
         "name": "Zlatara AS",
-        "sell": 417983,
-        "buy": 400879,
+        "sell": 417582,
+        "buy": 400568,
         "stale": false,
         "unavailable": false
       }
@@ -107,8 +107,8 @@
       {
         "id": "gaga",
         "name": "Gaga",
-        "sell": 7220,
-        "buy": 4733,
+        "sell": 6922,
+        "buy": 4695,
         "stale": false,
         "unavailable": false
       },
@@ -124,16 +124,16 @@
       {
         "id": "tavex",
         "name": "Tavex",
-        "sell": 6959,
-        "buy": 4999,
+        "sell": 6964,
+        "buy": 5003,
         "stale": false,
         "unavailable": false
       },
       {
         "id": "as",
         "name": "Zlatara AS",
-        "sell": 6960,
-        "buy": 4700,
+        "sell": 6949,
+        "buy": 4690,
         "stale": false,
         "unavailable": false
       }
@@ -163,35 +163,65 @@
     }
   },
   "spot": {
-    "xau": 3769.2,
-    "xag": 44.99,
-    "eurUsd": 1.0852,
-    "eurRsd": 117.02,
-    "usdRsd": 107.83
+    "xau": 3643.1,
+    "xag": 42.66,
+    "eurUsd": 1.0678,
+    "eurRsd": 117.79,
+    "usdRsd": 110.31
   },
   "news": [
     {
-      "title": "Zlato i srebro prate očekivanja oko kamatnih stopa Fed-a i kursa dolara",
+      "title": "Gold Holds Gain as Inflation Data Offers Clues to Fed Rate Path",
       "source": "Bloomberg",
-      "url": "https://www.bloomberg.com/markets/commodities",
-      "time": "09:15"
+      "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPVWhNNkdXeHh1a1V4UU9XTHE4aThLazFwUm9hOXBkdWdSNEJkMEgxd1VyYXlKUjVfLTNBeGNnOGNPZmxDX0NkRlVYVmhuS2lyU1pSeW0xUkNZNnZoUDZzSVA2emdyeHdwWXY5ekd5WU9ORFZ5SXk3UU96TndwMDdsbTBkNXdvMmR2czYyQ0pVbEF0Mmc3RWgwcVg5ZmtaQ3NCZzlBdUJTZjJtX2dnSkt6cnMxeF8?oc=5",
+      "time": "12:24"
     },
     {
-      "title": "Potražnja centralnih banaka i ETF fondova drži podršku za XAU/USD",
-      "source": "Kitco",
-      "url": "https://www.kitco.com/news/gold/",
-      "time": "08:40"
+      "title": "Gold Steadies as Traders Track Higher Dollar Ahead of Key Data",
+      "source": "Bloomberg",
+      "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOUjc4REdsMTEtbTM5RWR0MENPRU9aWGhFM2hYdjhfWFdhOVFVNGFSSFNoSXhmQjBJb2dFWXdzU2lORDRIYUQzN1dIMjhuTlV1Ty12TWotVC1wOWxDUVJKWmlQVGgyZkthWjJPZFNlVUZrdlpQTXBibHZIQXd4cld6ZWc3T2s4R1h1Q1lqU2lYYlZ0Ri1Qa2lMWW5vNEgtMjhaNkE1ZEtjVDBlMmFLYTliZ1dEdw?oc=5",
+      "time": "21:17"
     },
     {
-      "title": "Industrijska potražnja za srebrom i odnos Au/Ag u fokusu investitora",
-      "source": "Berza",
-      "url": "https://www.bloomberg.com/markets",
-      "time": "08:05"
+      "title": "Gold Holds Three-Day Drop as Higher Oil Fans Inflation Risks",
+      "source": "Bloomberg",
+      "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPVDgyc296Nm9GRVhTNUhPc3RONGhjSmx1d2VhNDduQ0dVUEtsRVlCNkJ3WXhaRTVJUUV4OG4zOGJFT0oxNnIxOXBZNExvSU9ET0hnSW5idG4yY3F6c2M2YnVxdGlRSzNtNWtnZ2s2ZmhMVURNMGxsTzVSa3dSRklFY0Z0Sy11cC1mb1g3RDgtOFFaMHZyUnN0enNvR3oxV2t6WjNwd3ZZd3FmZmNFMlVWdA?oc=5",
+      "time": "22:08"
+    },
+    {
+      "title": "Silver Point’s Michael Gatto Steps Back From Private Credit Role",
+      "source": "Bloomberg",
+      "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxON2pvVEVjYUlybVJ5VlpkNTA3elYzaUpHLWc4YjB2WFhVSE5yeDFvbENiUEYtQ180WmdEWkNGS05NQk1sb3dFaER4eFJLZHN6UE9vRjRtdkJraXkwbUdNLW5ZWnc3VmJYMGFzOWVZYmVzclhsS0xvU25OSWFsQTlyTlk0VjZFcVpxUGhKVm9mLXhRR2MyVlUxZTV4WVZkS3g0bkpmcjhabTJaeEFsSWxELTNUR2oxdw?oc=5",
+      "time": "14:30"
+    },
+    {
+      "title": "Gold Holds Loss as Rally in Crude Oil Revives Inflation Risks",
+      "source": "Bloomberg",
+      "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPYjZ3QWgyTU9pU3FtMHFCODREQThKempoNFBEZlBOc19vZHdNdnBmajg1X1BMX0NOcHF1MjRsVGVud0w3b01UUENhWE5xUGFKZ3B6c2d6OEZpNkUtNUpKNUVFQ3ItTUVidkJQdUJmbDR0RVRzeXlPRHE1YWEzcHYtdkFUYnE5N2xJSDRUakxLanZzYTk2MGdMQXlROHpNQzdOVEg0UVB4djc5X3RrXzMzWHN3?oc=5",
+      "time": "23:02"
+    },
+    {
+      "title": "Australia’s LNG Exports Set to Eclipse Gold as War Lifts Prices",
+      "source": "Bloomberg",
+      "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNQjhsRDJTNUdQQTAydldlZncxbUxBX0ZRMFIwTjhwWlExZUlBUTlaQXR1di1DTFpiN0JnMnJHY2tsUW4telRMM0V5ZHE3dWpSQXJGTmJicFFfUHNaaGhqenBwZ2xSLWUydzNJUDJ6eTJ1a25NTUUxRjhYRkxWX1Y0NGFPMXhVZXFLZkVBNm1yQkFERnJiZlMwVjhTWVZ3N2dhV1Z5ZktjVVI4d2ZpbGI3SnlMSXI?oc=5",
+      "time": "06:28"
     }
   ],
   "history": {
-    "hourly": [],
-    "daily": [],
+    "hourly": [
+      {
+        "ts": "2026-12-24T16:00",
+        "xau": 3643.1,
+        "xag": 42.66
+      }
+    ],
+    "daily": [
+      {
+        "date": "2026-12-24",
+        "xau": 3643.1,
+        "xag": 42.66
+      }
+    ],
     "monthly": [
       {
         "month": "2024-01",
@@ -370,8 +400,8 @@
       },
       {
         "month": "2026-12",
-        "xau": 3781.81,
-        "xag": 45.62
+        "xau": 3643.1,
+        "xag": 42.66
       }
     ]
   }
