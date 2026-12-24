@@ -1,36 +1,36 @@
 {
-  "updated": "24.12.2026 12:38",
+  "updated": "24.12.2026 13:43",
   "dealers": {
     "ah5": [
       {
         "id": "gaga",
         "name": "Gaga",
-        "sell": 70053,
-        "buy": 64588,
+        "sell": 69868,
+        "buy": 64425,
         "stale": false,
         "unavailable": false
       },
       {
         "id": "zs",
         "name": "Zlatni Standard",
-        "sell": 70238,
-        "buy": 65251,
+        "sell": 70048,
+        "buy": 65077,
         "stale": false,
         "unavailable": false
       },
       {
         "id": "tavex",
         "name": "Tavex",
-        "sell": 70565,
-        "buy": 67054,
+        "sell": 70372,
+        "buy": 66873,
         "stale": false,
         "unavailable": false
       },
       {
         "id": "as",
         "name": "Zlatara AS",
-        "sell": 70201,
-        "buy": 64650,
+        "sell": 69991,
+        "buy": 64450,
         "stale": false,
         "unavailable": false
       }
@@ -39,32 +39,32 @@
       {
         "id": "gaga",
         "name": "Gaga",
-        "sell": 136018,
-        "buy": 129176,
+        "sell": 135649,
+        "buy": 128850,
         "stale": false,
         "unavailable": false
       },
       {
         "id": "zs",
         "name": "Zlatni Standard",
-        "sell": 137245,
-        "buy": 129210,
+        "sell": 136873,
+        "buy": 128866,
         "stale": false,
         "unavailable": false
       },
       {
         "id": "tavex",
         "name": "Tavex",
-        "sell": 131398,
-        "buy": 131398,
+        "sell": 131043,
+        "buy": 131043,
         "stale": false,
         "unavailable": false
       },
       {
         "id": "as",
         "name": "Zlatara AS",
-        "sell": 136354,
-        "buy": 129300,
+        "sell": 135939,
+        "buy": 128900,
         "stale": false,
         "unavailable": false
       }
@@ -73,32 +73,32 @@
       {
         "id": "gaga",
         "name": "Gaga",
-        "sell": 418861,
-        "buy": 401782,
+        "sell": 417712,
+        "buy": 400769,
         "stale": false,
         "unavailable": false
       },
       {
         "id": "zs",
         "name": "Zlatni Standard",
-        "sell": 421613,
-        "buy": 401083,
+        "sell": 420472,
+        "buy": 400016,
         "stale": false,
         "unavailable": false
       },
       {
         "id": "tavex",
         "name": "Tavex",
-        "sell": 405879,
-        "buy": 405879,
+        "sell": 404782,
+        "buy": 404782,
         "stale": false,
         "unavailable": false
       },
       {
         "id": "as",
         "name": "Zlatara AS",
-        "sell": 418995,
-        "buy": 402123,
+        "sell": 417716,
+        "buy": 400879,
         "stale": false,
         "unavailable": false
       }
@@ -107,8 +107,8 @@
       {
         "id": "gaga",
         "name": "Gaga",
-        "sell": 6911,
-        "buy": 4678,
+        "sell": 6905,
+        "buy": 4674,
         "stale": false,
         "unavailable": false
       },
@@ -124,16 +124,16 @@
       {
         "id": "tavex",
         "name": "Tavex",
-        "sell": 6965,
-        "buy": 5005,
+        "sell": 6956,
+        "buy": 5000,
         "stale": false,
         "unavailable": false
       },
       {
         "id": "as",
         "name": "Zlatara AS",
-        "sell": 6931,
-        "buy": 4680,
+        "sell": 6920,
+        "buy": 4670,
         "stale": false,
         "unavailable": false
       }
@@ -163,8 +163,8 @@
     }
   },
   "spot": {
-    "xau": 3644.9,
-    "xag": 42.45,
+    "xau": 3639.02,
+    "xag": 42.44,
     "eurUsd": 1.0678,
     "eurRsd": 117.79,
     "usdRsd": 110.31
@@ -174,7 +174,7 @@
       "title": "Gold Holds Gain as Inflation Data Offers Clues to Fed Rate Path",
       "source": "Bloomberg",
       "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPVWhNNkdXeHh1a1V4UU9XTHE4aThLazFwUm9hOXBkdWdSNEJkMEgxd1VyYXlKUjVfLTNBeGNnOGNPZmxDX0NkRlVYVmhuS2lyU1pSeW0xUkNZNnZoUDZzSVA2emdyeHdwWXY5ekd5WU9ORFZ5SXk3UU96TndwMDdsbTBkNXdvMmR2czYyQ0pVbEF0Mmc3RWgwcVg5ZmtaQ3NCZzlBdUJTZjJtX2dnSkt6cnMxeF8?oc=5",
-      "time": "07:36"
+      "time": "12:24"
     },
     {
       "title": "Gold Steadies as Traders Track Higher Dollar Ahead of Key Data",
@@ -209,11 +209,6 @@
   ],
   "history": {
     "hourly": [
-      {
-        "ts": "2026-12-19T10:00",
-        "xau": 3657.75,
-        "xag": 42.91
-      },
       {
         "ts": "2026-12-19T11:00",
         "xau": 3657.75,
@@ -568,6 +563,11 @@
         "ts": "2026-12-24T12:00",
         "xau": 3644.9,
         "xag": 42.45
+      },
+      {
+        "ts": "2026-12-24T13:00",
+        "xau": 3639.02,
+        "xag": 42.44
       }
     ],
     "daily": [
@@ -618,8 +618,8 @@
       },
       {
         "date": "2026-12-24",
-        "xau": 3644.9,
-        "xag": 42.45
+        "xau": 3639.02,
+        "xag": 42.44
       }
     ]
   }
