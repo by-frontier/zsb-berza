@@ -2,7 +2,7 @@ import json
 import html as html_lib
 import re
 import xml.etree.ElementTree as ET
-from datetime import datetime
+from datetime import datetime, timedelta
 from email.utils import parsedate_to_datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
@@ -632,12 +632,25 @@ def main():
         daily.sort(key=lambda p: str(p.get("date", "")))
         daily = daily[-35:]
 
-        monthly = hist.get("monthly") if isinstance(hist.get("monthly"), list) else []
+        monthly = [p for p in (hist.get("monthly") or []) if isinstance(p, dict)]
         month_key = now_dt.strftime("%Y-%m")
-        m_xau = spot.get("xauPrev") if isinstance(spot.get("xauPrev"), (int, float)) else xau_val
-        m_xag = spot.get("xagPrev") if isinstance(spot.get("xagPrev"), (int, float)) else xag_val
-        monthly = [p for p in monthly if isinstance(p, dict) and p.get("month") != month_key]
-        monthly.append({"month": month_key, "xau": round(float(m_xau), 2), "xag": round(float(m_xag), 2)})
+        month_exists = any(p.get("month") == month_key for p in monthly)
+
+        # Na prvom pokretanju 1. dana novog meseca (kad novi YYYY-MM jos nije upisan u history.monthly)
+        # zakljucaj prethodni mesec pomocu xauPrev/xagPrev (zatvaranje poslednjeg dana proslog meseca).
+        # Ako se 1. dan preskoci, prethodni mesec ostaje na poslednjoj stvarnoj ceni zabelezenoj krajem meseca.
+        if not month_exists and now_dt.day == 1:
+            prev_month_key = (now_dt.replace(day=1) - timedelta(days=1)).strftime("%Y-%m")
+            prev_xau = spot.get("xauPrev") if isinstance(spot.get("xauPrev"), (int, float)) else None
+            prev_xag = spot.get("xagPrev") if isinstance(spot.get("xagPrev"), (int, float)) else None
+            if prev_xau is not None and prev_xag is not None:
+                monthly = [p for p in monthly if p.get("month") != prev_month_key]
+                monthly.append({"month": prev_month_key, "xau": round(float(prev_xau), 2), "xag": round(float(prev_xag), 2)})
+                print(f"locked_close: {prev_month_key} xau={round(float(prev_xau), 2)} xag={round(float(prev_xag), 2)}")
+
+        # Tekuci mesec se azurira uzivo (a na sledecem prelazu meseca bice zakljucan preko xauPrev/xagPrev).
+        monthly = [p for p in monthly if p.get("month") != month_key]
+        monthly.append({"month": month_key, "xau": round(float(xau_val), 2), "xag": round(float(xag_val), 2)})
         monthly.sort(key=lambda p: str(p.get("month", "")))
         monthly = monthly[-36:]
 
