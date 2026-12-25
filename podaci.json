@@ -1,5 +1,5 @@
 {
-  "updated": "25.12.2026 15:39",
+  "updated": "25.12.2026 16:34",
   "dealers": {
     "ah5": [
       {
@@ -13,8 +13,8 @@
       {
         "id": "zs",
         "name": "Zlatni Standard",
-        "sell": 69893,
-        "buy": 64929,
+        "sell": 69897,
+        "buy": 64932,
         "stale": false,
         "unavailable": false
       },
@@ -29,7 +29,7 @@
       {
         "id": "as",
         "name": "Zlatara AS",
-        "sell": 69846,
+        "sell": 69849,
         "buy": 64300,
         "stale": false,
         "unavailable": false
@@ -47,8 +47,8 @@
       {
         "id": "zs",
         "name": "Zlatni Standard",
-        "sell": 136572,
-        "buy": 128571,
+        "sell": 136579,
+        "buy": 128578,
         "stale": false,
         "unavailable": false
       },
@@ -63,7 +63,7 @@
       {
         "id": "as",
         "name": "Zlatara AS",
-        "sell": 135653,
+        "sell": 135658,
         "buy": 128600,
         "stale": false,
         "unavailable": false
@@ -81,8 +81,8 @@
       {
         "id": "zs",
         "name": "Zlatni Standard",
-        "sell": 419545,
-        "buy": 399102,
+        "sell": 419568,
+        "buy": 399124,
         "stale": false,
         "unavailable": false
       },
@@ -97,7 +97,7 @@
       {
         "id": "as",
         "name": "Zlatara AS",
-        "sell": 416834,
+        "sell": 416849,
         "buy": 399946,
         "stale": false,
         "unavailable": false
@@ -132,7 +132,7 @@
       {
         "id": "as",
         "name": "Zlatara AS",
-        "sell": 6939,
+        "sell": 6938,
         "buy": 4690,
         "stale": false,
         "unavailable": false
@@ -271,6 +271,11 @@
       },
       {
         "ts": "2026-12-25T15:00",
+        "xau": 3636.99,
+        "xag": 42.62
+      },
+      {
+        "ts": "2026-12-25T16:00",
         "xau": 3636.99,
         "xag": 42.62
       }
