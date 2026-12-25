@@ -1,5 +1,5 @@
 {
-  "updated": "25.12.2026 17:35",
+  "updated": "25.12.2026 18:29",
   "dealers": {
     "ah5": [
       {
@@ -13,9 +13,9 @@
       {
         "id": "zs",
         "name": "Zlatni Standard",
-        "sell": 69897,
-        "buy": 64932,
-        "stale": true,
+        "sell": 69894,
+        "buy": 64930,
+        "stale": false,
         "unavailable": false
       },
       {
@@ -29,7 +29,7 @@
       {
         "id": "as",
         "name": "Zlatara AS",
-        "sell": 69847,
+        "sell": 69846,
         "buy": 64300,
         "stale": false,
         "unavailable": false
@@ -47,9 +47,9 @@
       {
         "id": "zs",
         "name": "Zlatni Standard",
-        "sell": 136579,
-        "buy": 128578,
-        "stale": true,
+        "sell": 136574,
+        "buy": 128573,
+        "stale": false,
         "unavailable": false
       },
       {
@@ -63,7 +63,7 @@
       {
         "id": "as",
         "name": "Zlatara AS",
-        "sell": 135656,
+        "sell": 135653,
         "buy": 128600,
         "stale": false,
         "unavailable": false
@@ -81,9 +81,9 @@
       {
         "id": "zs",
         "name": "Zlatni Standard",
-        "sell": 419568,
-        "buy": 399124,
-        "stale": true,
+        "sell": 419552,
+        "buy": 399108,
+        "stale": false,
         "unavailable": false
       },
       {
@@ -97,7 +97,7 @@
       {
         "id": "as",
         "name": "Zlatara AS",
-        "sell": 416842,
+        "sell": 416834,
         "buy": 399946,
         "stale": false,
         "unavailable": false
@@ -171,16 +171,16 @@
   },
   "news": [
     {
-      "title": "Gold Steadies as Traders Track Higher Dollar Ahead of Key Data",
-      "source": "Bloomberg",
-      "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOUjc4REdsMTEtbTM5RWR0MENPRU9aWGhFM2hYdjhfWFdhOVFVNGFSSFNoSXhmQjBJb2dFWXdzU2lORDRIYUQzN1dIMjhuTlV1Ty12TWotVC1wOWxDUVJKWmlQVGgyZkthWjJPZFNlVUZrdlpQTXBibHZIQXd4cld6ZWc3T2s4R1h1Q1lqU2lYYlZ0Ri1Qa2lMWW5vNEgtMjhaNkE1ZEtjVDBlMmFLYTliZ1dEdw?oc=5",
-      "time": "21:17"
-    },
-    {
       "title": "Gold Holds Gain as Inflation Data Offers Clues to Fed Rate Path",
       "source": "Bloomberg",
       "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPVWhNNkdXeHh1a1V4UU9XTHE4aThLazFwUm9hOXBkdWdSNEJkMEgxd1VyYXlKUjVfLTNBeGNnOGNPZmxDX0NkRlVYVmhuS2lyU1pSeW0xUkNZNnZoUDZzSVA2emdyeHdwWXY5ekd5WU9ORFZ5SXk3UU96TndwMDdsbTBkNXdvMmR2czYyQ0pVbEF0Mmc3RWgwcVg5ZmtaQ3NCZzlBdUJTZjJtX2dnSkt6cnMxeF8?oc=5",
       "time": "19:56"
+    },
+    {
+      "title": "Gold Steadies as Traders Track Higher Dollar Ahead of Key Data",
+      "source": "Bloomberg",
+      "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOUjc4REdsMTEtbTM5RWR0MENPRU9aWGhFM2hYdjhfWFdhOVFVNGFSSFNoSXhmQjBJb2dFWXdzU2lORDRIYUQzN1dIMjhuTlV1Ty12TWotVC1wOWxDUVJKWmlQVGgyZkthWjJPZFNlVUZrdlpQTXBibHZIQXd4cld6ZWc3T2s4R1h1Q1lqU2lYYlZ0Ri1Qa2lMWW5vNEgtMjhaNkE1ZEtjVDBlMmFLYTliZ1dEdw?oc=5",
+      "time": "21:17"
     },
     {
       "title": "Gold Holds Three-Day Drop as Higher Oil Fans Inflation Risks",
@@ -281,6 +281,11 @@
       },
       {
         "ts": "2026-12-25T17:00",
+        "xau": 3636.99,
+        "xag": 42.62
+      },
+      {
+        "ts": "2026-12-25T18:00",
         "xau": 3636.99,
         "xag": 42.62
       }
