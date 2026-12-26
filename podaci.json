@@ -1,12 +1,12 @@
 {
-  "updated": "25.12.2026 21:29",
+  "updated": "26.12.2026 08:46",
   "dealers": {
     "ah5": [
       {
         "id": "gaga",
         "name": "Gaga",
-        "sell": 69828,
-        "buy": 64296,
+        "sell": 69665,
+        "buy": 64268,
         "stale": false,
         "unavailable": false
       },
@@ -14,7 +14,7 @@
         "id": "zs",
         "name": "Zlatni Standard",
         "sell": 69896,
-        "buy": 64931,
+        "buy": 64930,
         "stale": false,
         "unavailable": false
       },
@@ -29,7 +29,7 @@
       {
         "id": "as",
         "name": "Zlatara AS",
-        "sell": 69848,
+        "sell": 69846,
         "buy": 64300,
         "stale": false,
         "unavailable": false
@@ -39,16 +39,16 @@
       {
         "id": "gaga",
         "name": "Gaga",
-        "sell": 135569,
-        "buy": 128593,
+        "sell": 135243,
+        "buy": 128535,
         "stale": false,
         "unavailable": false
       },
       {
         "id": "zs",
         "name": "Zlatni Standard",
-        "sell": 136577,
-        "buy": 128576,
+        "sell": 136578,
+        "buy": 128575,
         "stale": false,
         "unavailable": false
       },
@@ -63,7 +63,7 @@
       {
         "id": "as",
         "name": "Zlatara AS",
-        "sell": 135656,
+        "sell": 135653,
         "buy": 128600,
         "stale": false,
         "unavailable": false
@@ -73,16 +73,16 @@
       {
         "id": "gaga",
         "name": "Gaga",
-        "sell": 416464,
-        "buy": 399968,
+        "sell": 415451,
+        "buy": 399790,
         "stale": false,
         "unavailable": false
       },
       {
         "id": "zs",
         "name": "Zlatni Standard",
-        "sell": 419561,
-        "buy": 399117,
+        "sell": 419564,
+        "buy": 399113,
         "stale": false,
         "unavailable": false
       },
@@ -97,7 +97,7 @@
       {
         "id": "as",
         "name": "Zlatara AS",
-        "sell": 416844,
+        "sell": 416832,
         "buy": 399946,
         "stale": false,
         "unavailable": false
@@ -107,8 +107,8 @@
       {
         "id": "gaga",
         "name": "Gaga",
-        "sell": 6906,
-        "buy": 4687,
+        "sell": 6893,
+        "buy": 4682,
         "stale": false,
         "unavailable": false
       },
@@ -132,8 +132,8 @@
       {
         "id": "as",
         "name": "Zlatara AS",
-        "sell": 6938,
-        "buy": 4690,
+        "sell": 6937,
+        "buy": 4680,
         "stale": false,
         "unavailable": false
       }
@@ -165,22 +165,22 @@
   "spot": {
     "xau": 3636.99,
     "xag": 42.62,
-    "eurUsd": 1.0704,
-    "eurRsd": 117.83,
-    "usdRsd": 110.08
+    "eurUsd": 1.07,
+    "eurRsd": 117.85,
+    "usdRsd": 110.14
   },
   "news": [
-    {
-      "title": "Gold Holds Gain as Inflation Data Offers Clues to Fed Rate Path",
-      "source": "Bloomberg",
-      "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPVWhNNkdXeHh1a1V4UU9XTHE4aThLazFwUm9hOXBkdWdSNEJkMEgxd1VyYXlKUjVfLTNBeGNnOGNPZmxDX0NkRlVYVmhuS2lyU1pSeW0xUkNZNnZoUDZzSVA2emdyeHdwWXY5ekd5WU9ORFZ5SXk3UU96TndwMDdsbTBkNXdvMmR2czYyQ0pVbEF0Mmc3RWgwcVg5ZmtaQ3NCZzlBdUJTZjJtX2dnSkt6cnMxeF8?oc=5",
-      "time": "19:56"
-    },
     {
       "title": "Gold Steadies as Traders Track Higher Dollar Ahead of Key Data",
       "source": "Bloomberg",
       "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOUjc4REdsMTEtbTM5RWR0MENPRU9aWGhFM2hYdjhfWFdhOVFVNGFSSFNoSXhmQjBJb2dFWXdzU2lORDRIYUQzN1dIMjhuTlV1Ty12TWotVC1wOWxDUVJKWmlQVGgyZkthWjJPZFNlVUZrdlpQTXBibHZIQXd4cld6ZWc3T2s4R1h1Q1lqU2lYYlZ0Ri1Qa2lMWW5vNEgtMjhaNkE1ZEtjVDBlMmFLYTliZ1dEdw?oc=5",
       "time": "21:17"
+    },
+    {
+      "title": "Gold Holds Gain as Inflation Data Offers Clues to Fed Rate Path",
+      "source": "Bloomberg",
+      "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPVWhNNkdXeHh1a1V4UU9XTHE4aThLazFwUm9hOXBkdWdSNEJkMEgxd1VyYXlKUjVfLTNBeGNnOGNPZmxDX0NkRlVYVmhuS2lyU1pSeW0xUkNZNnZoUDZzSVA2emdyeHdwWXY5ekd5WU9ORFZ5SXk3UU96TndwMDdsbTBkNXdvMmR2czYyQ0pVbEF0Mmc3RWgwcVg5ZmtaQ3NCZzlBdUJTZjJtX2dnSkt6cnMxeF8?oc=5",
+      "time": "19:56"
     },
     {
       "title": "Gold Holds Three-Day Drop as Higher Oil Fans Inflation Risks",
@@ -201,10 +201,10 @@
       "time": "23:02"
     },
     {
-      "title": "Australia’s LNG Exports Set to Eclipse Gold as War Lifts Prices",
+      "title": "Lloyds Named ‘Irrevocable’ Partner for Giant PNG Copper Mine",
       "source": "Bloomberg",
-      "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNQjhsRDJTNUdQQTAydldlZncxbUxBX0ZRMFIwTjhwWlExZUlBUTlaQXR1di1DTFpiN0JnMnJHY2tsUW4telRMM0V5ZHE3dWpSQXJGTmJicFFfUHNaaGhqenBwZ2xSLWUydzNJUDJ6eTJ1a25NTUUxRjhYRkxWX1Y0NGFPMXhVZXFLZkVBNm1yQkFERnJiZlMwVjhTWVZ3N2dhV1Z5ZktjVVI4d2ZpbGI3SnlMSXI?oc=5",
-      "time": "06:28"
+      "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNZmVycy0xenZJMVhYZVl2NFNJZWNrVndvcnZodmlOTmFrMjEzNGMtT2xiQkpLZk9fbEN2YXRtekw3UTJZU2FqamVTRV9xSWo2SWlqQmpuWVpiYlYyNXQ1RTRveTZXeEVGUG1CX3Frdl84T016dk5oVlA5dW9XSGpBcE1GcFNaZjl4RzhrckRHZTYwaG5QTWUzTzBuYVhiRWV1aS11ZXZWMnl5bHJWQ2c?oc=5",
+      "time": "16:09"
     }
   ],
   "history": {
@@ -303,6 +303,11 @@
         "ts": "2026-12-25T21:00",
         "xau": 3636.99,
         "xag": 42.62
+      },
+      {
+        "ts": "2026-12-26T08:00",
+        "xau": 3636.99,
+        "xag": 42.62
       }
     ],
     "daily": [
@@ -313,6 +318,11 @@
       },
       {
         "date": "2026-12-25",
+        "xau": 3636.99,
+        "xag": 42.62
+      },
+      {
+        "date": "2026-12-26",
         "xau": 3636.99,
         "xag": 42.62
       }
