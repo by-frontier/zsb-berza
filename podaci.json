@@ -1,5 +1,5 @@
 {
-  "updated": "26.12.2026 18:24",
+  "updated": "26.12.2026 19:29",
   "dealers": {
     "ah5": [
       {
@@ -13,8 +13,8 @@
       {
         "id": "zs",
         "name": "Zlatni Standard",
-        "sell": 69895,
-        "buy": 64929,
+        "sell": 69897,
+        "buy": 64930,
         "stale": false,
         "unavailable": false
       },
@@ -47,8 +47,8 @@
       {
         "id": "zs",
         "name": "Zlatni Standard",
-        "sell": 136576,
-        "buy": 128573,
+        "sell": 136578,
+        "buy": 128575,
         "stale": false,
         "unavailable": false
       },
@@ -81,8 +81,8 @@
       {
         "id": "zs",
         "name": "Zlatni Standard",
-        "sell": 419558,
-        "buy": 399107,
+        "sell": 419565,
+        "buy": 399114,
         "stale": false,
         "unavailable": false
       },
@@ -356,6 +356,11 @@
       },
       {
         "ts": "2026-12-26T18:00",
+        "xau": 3636.99,
+        "xag": 42.62
+      },
+      {
+        "ts": "2026-12-26T19:00",
         "xau": 3636.99,
         "xag": 42.62
       }
