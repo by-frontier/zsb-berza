@@ -1,5 +1,5 @@
 {
-  "updated": "27.12.2026 19:30",
+  "updated": "27.12.2026 20:29",
   "dealers": {
     "ah5": [
       {
@@ -13,8 +13,8 @@
       {
         "id": "zs",
         "name": "Zlatni Standard",
-        "sell": 69896,
-        "buy": 64930,
+        "sell": 69895,
+        "buy": 64929,
         "stale": false,
         "unavailable": false
       },
@@ -47,8 +47,8 @@
       {
         "id": "zs",
         "name": "Zlatni Standard",
-        "sell": 136578,
-        "buy": 128575,
+        "sell": 136575,
+        "buy": 128572,
         "stale": false,
         "unavailable": false
       },
@@ -81,8 +81,8 @@
       {
         "id": "zs",
         "name": "Zlatni Standard",
-        "sell": 419564,
-        "buy": 399113,
+        "sell": 419555,
+        "buy": 399105,
         "stale": false,
         "unavailable": false
       },
@@ -201,10 +201,10 @@
       "time": "23:02"
     },
     {
-      "title": "Watch Hiroshima and Nagasaki: The Radiation Secret",
+      "title": "US Farmers’ Biofuels Win Doesn’t Mean Fight Is Over",
       "source": "Bloomberg",
-      "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQaWFDZlVDSFY2NEdSUkVPVTZxMkV1WHhmekFHQ3dtbDNoQ3FBRElZV3VTRTQyc3kxYURnRkl6c2Z3d1hld0ZxbEFjdS1aTm9naXN2Ny01Tm1QQjR1ZkRCaW1HMk11VXBrdG4tVkVoY2RoOTZxMTZLR1dWWm9RREk3WFJ4NW5mMnYxbm1TallCUEliX0hkQ1VMUGZyTlpnV2c?oc=5",
-      "time": "10:02"
+      "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPRkxGSUk5UkRibjI0N3locktJWmFTTlN0WV9iS2lES19kT3BqaDhhT2ZBeldOWlQza3dWZUpuNGlySWItbS1ZblN5ZzkzZmRsejZaT2pMbHotM0JvZE5ERzlXUVdpbUZ4ekx4U0UxOThObEJ5bUs1cHRqaXNwQnhPU3JCdnZtb1lSMWY2RXRfRmNCVVlBZFR4ZnFBSmV6S19ydHRLWFBObw?oc=5",
+      "time": "13:19"
     }
   ],
   "history": {
@@ -431,6 +431,11 @@
       },
       {
         "ts": "2026-12-27T19:00",
+        "xau": 3636.99,
+        "xag": 42.62
+      },
+      {
+        "ts": "2026-12-27T20:00",
         "xau": 3636.99,
         "xag": 42.62
       }
