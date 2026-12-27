@@ -1,12 +1,12 @@
 {
-  "updated": "27.12.2026 10:29",
+  "updated": "27.12.2026 11:27",
   "dealers": {
     "ah5": [
       {
         "id": "gaga",
         "name": "Gaga",
         "sell": 69665,
-        "buy": 64268,
+        "buy": 64296,
         "stale": false,
         "unavailable": false
       },
@@ -15,7 +15,7 @@
         "name": "Zlatni Standard",
         "sell": 69895,
         "buy": 64929,
-        "stale": false,
+        "stale": true,
         "unavailable": false
       },
       {
@@ -40,7 +40,7 @@
         "id": "gaga",
         "name": "Gaga",
         "sell": 135243,
-        "buy": 128535,
+        "buy": 128593,
         "stale": false,
         "unavailable": false
       },
@@ -49,7 +49,7 @@
         "name": "Zlatni Standard",
         "sell": 136576,
         "buy": 128573,
-        "stale": false,
+        "stale": true,
         "unavailable": false
       },
       {
@@ -74,7 +74,7 @@
         "id": "gaga",
         "name": "Gaga",
         "sell": 415451,
-        "buy": 399790,
+        "buy": 399968,
         "stale": false,
         "unavailable": false
       },
@@ -83,7 +83,7 @@
         "name": "Zlatni Standard",
         "sell": 419558,
         "buy": 399107,
-        "stale": false,
+        "stale": true,
         "unavailable": false
       },
       {
@@ -386,6 +386,11 @@
       },
       {
         "ts": "2026-12-27T10:00",
+        "xau": 3636.99,
+        "xag": 42.62
+      },
+      {
+        "ts": "2026-12-27T11:00",
         "xau": 3636.99,
         "xag": 42.62
       }
