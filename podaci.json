@@ -1,5 +1,5 @@
 {
-  "updated": "26.12.2026 21:24",
+  "updated": "27.12.2026 08:45",
   "dealers": {
     "ah5": [
       {
@@ -165,9 +165,9 @@
   "spot": {
     "xau": 3636.99,
     "xag": 42.62,
-    "eurUsd": 1.07,
+    "eurUsd": 1.0702,
     "eurRsd": 117.85,
-    "usdRsd": 110.14
+    "usdRsd": 110.12
   },
   "news": [
     {
@@ -201,10 +201,10 @@
       "time": "23:02"
     },
     {
-      "title": "Lloyds Named ‘Irrevocable’ Partner for Giant PNG Copper Mine",
+      "title": "Australia’s LNG Exports Set to Eclipse Gold as War Lifts Prices",
       "source": "Bloomberg",
-      "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNZmVycy0xenZJMVhYZVl2NFNJZWNrVndvcnZodmlOTmFrMjEzNGMtT2xiQkpLZk9fbEN2YXRtekw3UTJZU2FqamVTRV9xSWo2SWlqQmpuWVpiYlYyNXQ1RTRveTZXeEVGUG1CX3Frdl84T016dk5oVlA5dW9XSGpBcE1GcFNaZjl4RzhrckRHZTYwaG5QTWUzTzBuYVhiRWV1aS11ZXZWMnl5bHJWQ2c?oc=5",
-      "time": "16:09"
+      "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNQjhsRDJTNUdQQTAydldlZncxbUxBX0ZRMFIwTjhwWlExZUlBUTlaQXR1di1DTFpiN0JnMnJHY2tsUW4telRMM0V5ZHE3dWpSQXJGTmJicFFfUHNaaGhqenBwZ2xSLWUydzNJUDJ6eTJ1a25NTUUxRjhYRkxWX1Y0NGFPMXhVZXFLZkVBNm1yQkFERnJiZlMwVjhTWVZ3N2dhV1Z5ZktjVVI4d2ZpbGI3SnlMSXI?oc=5",
+      "time": "06:28"
     }
   ],
   "history": {
@@ -373,6 +373,11 @@
         "ts": "2026-12-26T21:00",
         "xau": 3636.99,
         "xag": 42.62
+      },
+      {
+        "ts": "2026-12-27T08:00",
+        "xau": 3636.99,
+        "xag": 42.62
       }
     ],
     "daily": [
@@ -388,6 +393,11 @@
       },
       {
         "date": "2026-12-26",
+        "xau": 3636.99,
+        "xag": 42.62
+      },
+      {
+        "date": "2026-12-27",
         "xau": 3636.99,
         "xag": 42.62
       }
