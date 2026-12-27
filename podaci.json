@@ -1,5 +1,5 @@
 {
-  "updated": "27.12.2026 16:25",
+  "updated": "27.12.2026 17:27",
   "dealers": {
     "ah5": [
       {
@@ -14,7 +14,7 @@
         "id": "zs",
         "name": "Zlatni Standard",
         "sell": 69897,
-        "buy": 64931,
+        "buy": 64930,
         "stale": false,
         "unavailable": false
       },
@@ -81,7 +81,7 @@
       {
         "id": "zs",
         "name": "Zlatni Standard",
-        "sell": 419566,
+        "sell": 419565,
         "buy": 399114,
         "stale": false,
         "unavailable": false
@@ -201,10 +201,10 @@
       "time": "23:02"
     },
     {
-      "title": "Australia’s LNG Exports Set to Eclipse Gold as War Lifts Prices",
+      "title": "Watch Hiroshima and Nagasaki: The Radiation Secret",
       "source": "Bloomberg",
-      "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNQjhsRDJTNUdQQTAydldlZncxbUxBX0ZRMFIwTjhwWlExZUlBUTlaQXR1di1DTFpiN0JnMnJHY2tsUW4telRMM0V5ZHE3dWpSQXJGTmJicFFfUHNaaGhqenBwZ2xSLWUydzNJUDJ6eTJ1a25NTUUxRjhYRkxWX1Y0NGFPMXhVZXFLZkVBNm1yQkFERnJiZlMwVjhTWVZ3N2dhV1Z5ZktjVVI4d2ZpbGI3SnlMSXI?oc=5",
-      "time": "06:28"
+      "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQaWFDZlVDSFY2NEdSUkVPVTZxMkV1WHhmekFHQ3dtbDNoQ3FBRElZV3VTRTQyc3kxYURnRkl6c2Z3d1hld0ZxbEFjdS1aTm9naXN2Ny01Tm1QQjR1ZkRCaW1HMk11VXBrdG4tVkVoY2RoOTZxMTZLR1dWWm9RREk3WFJ4NW5mMnYxbm1TallCUEliX0hkQ1VMUGZyTlpnV2c?oc=5",
+      "time": "10:02"
     }
   ],
   "history": {
@@ -416,6 +416,11 @@
       },
       {
         "ts": "2026-12-27T16:00",
+        "xau": 3636.99,
+        "xag": 42.62
+      },
+      {
+        "ts": "2026-12-27T17:00",
         "xau": 3636.99,
         "xag": 42.62
       }
