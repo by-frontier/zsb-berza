@@ -1,36 +1,36 @@
 {
-  "updated": "28.12.2026 16:41",
+  "updated": "28.12.2026 17:41",
   "dealers": {
     "ah5": [
       {
         "id": "gaga",
         "name": "Gaga",
-        "sell": 69078,
-        "buy": 63763,
+        "sell": 68908,
+        "buy": 63621,
         "stale": false,
         "unavailable": false
       },
       {
         "id": "zs",
         "name": "Zlatni Standard",
-        "sell": 68958,
-        "buy": 64065,
-        "stale": true,
+        "sell": 69002,
+        "buy": 64107,
+        "stale": false,
         "unavailable": false
       },
       {
         "id": "tavex",
         "name": "Tavex",
-        "sell": 69417,
-        "buy": 65955,
+        "sell": 69352,
+        "buy": 65886,
         "stale": false,
         "unavailable": false
       },
       {
         "id": "as",
         "name": "Zlatara AS",
-        "sell": 69165,
-        "buy": 63650,
+        "sell": 68973,
+        "buy": 63450,
         "stale": false,
         "unavailable": false
       }
@@ -39,32 +39,32 @@
       {
         "id": "gaga",
         "name": "Gaga",
-        "sell": 134074,
-        "buy": 127527,
+        "sell": 133734,
+        "buy": 127243,
         "stale": false,
         "unavailable": false
       },
       {
         "id": "zs",
         "name": "Zlatni Standard",
-        "sell": 134744,
-        "buy": 126860,
-        "stale": true,
+        "sell": 134831,
+        "buy": 126945,
+        "stale": false,
         "unavailable": false
       },
       {
         "id": "tavex",
         "name": "Tavex",
-        "sell": 135279,
-        "buy": 129246,
+        "sell": 135152,
+        "buy": 129110,
         "stale": false,
         "unavailable": false
       },
       {
         "id": "as",
         "name": "Zlatara AS",
-        "sell": 134310,
-        "buy": 127300,
+        "sell": 133932,
+        "buy": 126900,
         "stale": false,
         "unavailable": false
       }
@@ -73,32 +73,32 @@
       {
         "id": "gaga",
         "name": "Gaga",
-        "sell": 411829,
-        "buy": 396654,
+        "sell": 410772,
+        "buy": 395770,
         "stale": false,
         "unavailable": false
       },
       {
         "id": "zs",
         "name": "Zlatni Standard",
-        "sell": 413930,
-        "buy": 393791,
-        "stale": true,
+        "sell": 414197,
+        "buy": 394053,
+        "stale": false,
         "unavailable": false
       },
       {
         "id": "tavex",
         "name": "Tavex",
-        "sell": 399229,
-        "buy": 399229,
+        "sell": 398810,
+        "buy": 398810,
         "stale": false,
         "unavailable": false
       },
       {
         "id": "as",
         "name": "Zlatara AS",
-        "sell": 412689,
-        "buy": 395903,
+        "sell": 411522,
+        "buy": 394659,
         "stale": false,
         "unavailable": false
       }
@@ -107,8 +107,8 @@
       {
         "id": "gaga",
         "name": "Gaga",
-        "sell": 6839,
-        "buy": 4617,
+        "sell": 6823,
+        "buy": 4603,
         "stale": false,
         "unavailable": false
       },
@@ -124,16 +124,16 @@
       {
         "id": "tavex",
         "name": "Tavex",
-        "sell": 6859,
-        "buy": 4925,
+        "sell": 6833,
+        "buy": 4909,
         "stale": false,
         "unavailable": false
       },
       {
         "id": "as",
         "name": "Zlatara AS",
-        "sell": 6838,
-        "buy": 4610,
+        "sell": 6811,
+        "buy": 4590,
         "stale": false,
         "unavailable": false
       }
@@ -163,8 +163,8 @@
     }
   },
   "spot": {
-    "xau": 3595.49,
-    "xag": 41.84,
+    "xau": 3586.11,
+    "xag": 41.74,
     "eurUsd": 1.0698,
     "eurRsd": 117.74,
     "usdRsd": 110.06
@@ -174,7 +174,7 @@
       "title": "Gold Edges Lower as Investors Assess Rising Mideast Tensions",
       "source": "Bloomberg",
       "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOazRxWjU0NXdxZW9wbVlESU1ZYS1mN0tzRjVRRXVjMmtLUW5lWmVOZEFpNEN1YjVVSHhmMUVyQm5FR29PSGJoQXpMcjBFeDI0WjJuQ2hXUkdjSktmTjBPZDRvcXBhYU1ublF2Y1pkZnZWZ3dpZ1hXZEo4WDR3aWlMdTJ2R3BTb2poNmlzRUt4ZVRZdGlXRDJ1ZlM5WXVMZEhIUWR3Wmt2cWMxVkVFYjIzeQ?oc=5",
-      "time": "14:12"
+      "time": "16:47"
     },
     {
       "title": "Where to Invest 10 Lakh: How Top Bets Fared In Rough 2026",
@@ -483,6 +483,11 @@
         "ts": "2026-12-28T16:00",
         "xau": 3595.49,
         "xag": 41.84
+      },
+      {
+        "ts": "2026-12-28T17:00",
+        "xau": 3586.11,
+        "xag": 41.74
       }
     ],
     "daily": [
@@ -508,8 +513,8 @@
       },
       {
         "date": "2026-12-28",
-        "xau": 3595.49,
-        "xag": 41.84
+        "xau": 3586.11,
+        "xag": 41.74
       }
     ],
     "monthly": [
@@ -690,8 +695,8 @@
       },
       {
         "month": "2026-12",
-        "xau": 3595.49,
-        "xag": 41.84
+        "xau": 3586.11,
+        "xag": 41.74
       }
     ]
   }
