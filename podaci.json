@@ -1,36 +1,36 @@
 {
-  "updated": "28.12.2026 20:41",
+  "updated": "28.12.2026 21:30",
   "dealers": {
     "ah5": [
       {
         "id": "gaga",
         "name": "Gaga",
-        "sell": 68960,
-        "buy": 63687,
+        "sell": 68981,
+        "buy": 63712,
         "stale": false,
         "unavailable": false
       },
       {
         "id": "zs",
         "name": "Zlatni Standard",
-        "sell": 69081,
-        "buy": 64188,
+        "sell": 69121,
+        "buy": 64216,
         "stale": false,
         "unavailable": false
       },
       {
         "id": "tavex",
         "name": "Tavex",
-        "sell": 69384,
-        "buy": 65923,
+        "sell": 69438,
+        "buy": 65988,
         "stale": false,
         "unavailable": false
       },
       {
         "id": "as",
         "name": "Zlatara AS",
-        "sell": 69067,
-        "buy": 63550,
+        "sell": 69116,
+        "buy": 63600,
         "stale": false,
         "unavailable": false
       }
@@ -39,32 +39,32 @@
       {
         "id": "gaga",
         "name": "Gaga",
-        "sell": 133839,
-        "buy": 127375,
+        "sell": 133880,
+        "buy": 127424,
         "stale": false,
         "unavailable": false
       },
       {
         "id": "zs",
         "name": "Zlatni Standard",
-        "sell": 134985,
-        "buy": 127105,
+        "sell": 135063,
+        "buy": 127161,
         "stale": false,
         "unavailable": false
       },
       {
         "id": "tavex",
         "name": "Tavex",
-        "sell": 135214,
-        "buy": 129183,
+        "sell": 135319,
+        "buy": 129309,
         "stale": false,
         "unavailable": false
       },
       {
         "id": "as",
         "name": "Zlatara AS",
-        "sell": 134117,
-        "buy": 127100,
+        "sell": 134213,
+        "buy": 127200,
         "stale": false,
         "unavailable": false
       }
@@ -73,32 +73,32 @@
       {
         "id": "gaga",
         "name": "Gaga",
-        "sell": 411097,
-        "buy": 396180,
+        "sell": 411226,
+        "buy": 396333,
         "stale": false,
         "unavailable": false
       },
       {
         "id": "zs",
         "name": "Zlatni Standard",
-        "sell": 414672,
-        "buy": 394549,
+        "sell": 414912,
+        "buy": 394724,
         "stale": false,
         "unavailable": false
       },
       {
         "id": "tavex",
         "name": "Tavex",
-        "sell": 399036,
-        "buy": 399036,
+        "sell": 399425,
+        "buy": 399425,
         "stale": false,
         "unavailable": false
       },
       {
         "id": "as",
         "name": "Zlatara AS",
-        "sell": 412094,
-        "buy": 395281,
+        "sell": 412391,
+        "buy": 395592,
         "stale": false,
         "unavailable": false
       }
@@ -108,7 +108,7 @@
         "id": "gaga",
         "name": "Gaga",
         "sell": 6835,
-        "buy": 4618,
+        "buy": 4617,
         "stale": false,
         "unavailable": false
       },
@@ -124,16 +124,16 @@
       {
         "id": "tavex",
         "name": "Tavex",
-        "sell": 6851,
-        "buy": 4923,
+        "sell": 6860,
+        "buy": 4931,
         "stale": false,
         "unavailable": false
       },
       {
         "id": "as",
         "name": "Zlatara AS",
-        "sell": 6832,
-        "buy": 4600,
+        "sell": 6835,
+        "buy": 4610,
         "stale": false,
         "unavailable": false
       }
@@ -163,8 +163,8 @@
     }
   },
   "spot": {
-    "xau": 3590.03,
-    "xag": 41.83,
+    "xau": 3591.68,
+    "xag": 41.87,
     "eurUsd": 1.0698,
     "eurRsd": 117.74,
     "usdRsd": 110.06
@@ -183,12 +183,6 @@
       "time": "04:30"
     },
     {
-      "title": "Gold Steadies as Traders Track Higher Dollar Ahead of Key Data",
-      "source": "Bloomberg",
-      "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOUjc4REdsMTEtbTM5RWR0MENPRU9aWGhFM2hYdjhfWFdhOVFVNGFSSFNoSXhmQjBJb2dFWXdzU2lORDRIYUQzN1dIMjhuTlV1Ty12TWotVC1wOWxDUVJKWmlQVGgyZkthWjJPZFNlVUZrdlpQTXBibHZIQXd4cld6ZWc3T2s4R1h1Q1lqU2lYYlZ0Ri1Qa2lMWW5vNEgtMjhaNkE1ZEtjVDBlMmFLYTliZ1dEdw?oc=5",
-      "time": "21:17"
-    },
-    {
       "title": "Gold Holds Gain as Inflation Data Offers Clues to Fed Rate Path",
       "source": "Bloomberg",
       "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPVWhNNkdXeHh1a1V4UU9XTHE4aThLazFwUm9hOXBkdWdSNEJkMEgxd1VyYXlKUjVfLTNBeGNnOGNPZmxDX0NkRlVYVmhuS2lyU1pSeW0xUkNZNnZoUDZzSVA2emdyeHdwWXY5ekd5WU9ORFZ5SXk3UU96TndwMDdsbTBkNXdvMmR2czYyQ0pVbEF0Mmc3RWgwcVg5ZmtaQ3NCZzlBdUJTZjJtX2dnSkt6cnMxeF8?oc=5",
@@ -205,6 +199,12 @@
       "source": "Bloomberg",
       "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxNSUNfNXJMdmRkbE85R1NsSmtwM0dOdTZkd1U4TGk5am1CdUVaU090eWdvUG9SVWlsUDNEU3FQbTRleUNvd3Q4S053OGtzTUV0cWlOUzF6RDljYU9QbXoxc29Gd1EzeDBNS2x1UnZfZTEzN3gwSElXSjY5Vi0xOUhhVDROZzdZRjRJUzdzNmtn?oc=5",
       "time": "17:45"
+    },
+    {
+      "title": "Silver Point’s Michael Gatto Steps Back From Private Credit Role",
+      "source": "Bloomberg",
+      "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxON2pvVEVjYUlybVJ5VlpkNTA3elYzaUpHLWc4YjB2WFhVSE5yeDFvbENiUEYtQ180WmdEWkNGS05NQk1sb3dFaER4eFJLZHN6UE9vRjRtdkJraXkwbUdNLW5ZWnc3VmJYMGFzOWVZYmVzclhsS0xvU25OSWFsQTlyTlk0VjZFcVpxUGhKVm9mLXhRR2MyVlUxZTV4WVZkS3g0bkpmcjhabTJaeEFsSWxELTNUR2oxdw?oc=5",
+      "time": "14:30"
     }
   ],
   "history": {
@@ -503,6 +503,11 @@
         "ts": "2026-12-28T20:00",
         "xau": 3590.03,
         "xag": 41.83
+      },
+      {
+        "ts": "2026-12-28T21:00",
+        "xau": 3591.68,
+        "xag": 41.87
       }
     ],
     "daily": [
@@ -528,8 +533,8 @@
       },
       {
         "date": "2026-12-28",
-        "xau": 3590.03,
-        "xag": 41.83
+        "xau": 3591.68,
+        "xag": 41.87
       }
     ],
     "monthly": [
@@ -710,8 +715,8 @@
       },
       {
         "month": "2026-12",
-        "xau": 3590.03,
-        "xag": 41.83
+        "xau": 3591.68,
+        "xag": 41.87
       }
     ]
   }
