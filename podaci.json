@@ -1,36 +1,36 @@
 {
-  "updated": "29.12.2026 16:40",
+  "updated": "29.12.2026 17:40",
   "dealers": {
     "ah5": [
       {
         "id": "gaga",
         "name": "Gaga",
-        "sell": 68495,
-        "buy": 63041,
+        "sell": 68534,
+        "buy": 63124,
         "stale": false,
         "unavailable": false
       },
       {
         "id": "zs",
         "name": "Zlatni Standard",
-        "sell": 68535,
-        "buy": 63673,
+        "sell": 68635,
+        "buy": 63766,
         "stale": false,
         "unavailable": false
       },
       {
         "id": "tavex",
         "name": "Tavex",
-        "sell": 68790,
-        "buy": 65361,
+        "sell": 68938,
+        "buy": 65507,
         "stale": false,
         "unavailable": false
       },
       {
         "id": "as",
         "name": "Zlatara AS",
-        "sell": 68518,
-        "buy": 63050,
+        "sell": 68629,
+        "buy": 63150,
         "stale": false,
         "unavailable": false
       }
@@ -39,32 +39,32 @@
       {
         "id": "gaga",
         "name": "Gaga",
-        "sell": 132909,
-        "buy": 126082,
+        "sell": 132987,
+        "buy": 126249,
         "stale": false,
         "unavailable": false
       },
       {
         "id": "zs",
         "name": "Zlatni Standard",
-        "sell": 133917,
-        "buy": 126085,
+        "sell": 134113,
+        "buy": 126269,
         "stale": false,
         "unavailable": false
       },
       {
         "id": "tavex",
         "name": "Tavex",
-        "sell": 134056,
-        "buy": 128081,
+        "sell": 134344,
+        "buy": 128367,
         "stale": false,
         "unavailable": false
       },
       {
         "id": "as",
         "name": "Zlatara AS",
-        "sell": 133033,
-        "buy": 126100,
+        "sell": 133252,
+        "buy": 126300,
         "stale": false,
         "unavailable": false
       }
@@ -73,32 +73,32 @@
       {
         "id": "gaga",
         "name": "Gaga",
-        "sell": 408204,
-        "buy": 392160,
+        "sell": 408449,
+        "buy": 392677,
         "stale": false,
         "unavailable": false
       },
       {
         "id": "zs",
         "name": "Zlatni Standard",
-        "sell": 411391,
-        "buy": 391383,
+        "sell": 411993,
+        "buy": 391956,
         "stale": false,
         "unavailable": false
       },
       {
         "id": "tavex",
         "name": "Tavex",
-        "sell": 412255,
-        "buy": 395632,
+        "sell": 413141,
+        "buy": 396516,
         "stale": false,
         "unavailable": false
       },
       {
         "id": "as",
         "name": "Zlatara AS",
-        "sell": 408751,
-        "buy": 392171,
+        "sell": 409427,
+        "buy": 392793,
         "stale": false,
         "unavailable": false
       }
@@ -107,8 +107,8 @@
       {
         "id": "gaga",
         "name": "Gaga",
-        "sell": 6833,
-        "buy": 4600,
+        "sell": 6804,
+        "buy": 4574,
         "stale": false,
         "unavailable": false
       },
@@ -124,16 +124,16 @@
       {
         "id": "tavex",
         "name": "Tavex",
-        "sell": 6839,
-        "buy": 4914,
+        "sell": 6808,
+        "buy": 4891,
         "stale": false,
         "unavailable": false
       },
       {
         "id": "as",
         "name": "Zlatara AS",
-        "sell": 6820,
-        "buy": 4600,
+        "sell": 6788,
+        "buy": 4570,
         "stale": false,
         "unavailable": false
       }
@@ -163,8 +163,8 @@
     }
   },
   "spot": {
-    "xau": 3562.16,
-    "xag": 41.82,
+    "xau": 3558.38,
+    "xag": 41.41,
     "eurUsd": 1.0679,
     "eurRsd": 117.53,
     "usdRsd": 110.06
@@ -180,7 +180,7 @@
       "title": "Gold Edges Higher as Traders Look Beyond US Airstrikes on Cuba",
       "source": "Bloomberg",
       "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQZjE1LVRXbTdCaF9YbFgzeXQ1YWRPX0dWMGF2UkFndGFZOGZYZjRsRFU0QjNrMzRaeXQ4b1pESXo1MGR3bVpiS3FSdjU0NndhNzNGZjFZWmJiaV9sejVXd1JKUjhidkNISk9ySTF0SkJUUjdScGNZeWFzeUNHNlJ3Y1k2V2RoempFTjZ6NnI4SWFzeU5CbnBTVXVmelY4X3hkYTJwYzZTR3RpeHhXanU1cHhBSQ?oc=5",
-      "time": "13:19"
+      "time": "16:39"
     },
     {
       "title": "Gold Edges Lower as Investors Assess Rising Mideast Tensions",
@@ -548,6 +548,11 @@
         "ts": "2026-12-29T16:00",
         "xau": 3562.16,
         "xag": 41.82
+      },
+      {
+        "ts": "2026-12-29T17:00",
+        "xau": 3558.38,
+        "xag": 41.41
       }
     ],
     "daily": [
@@ -578,8 +583,8 @@
       },
       {
         "date": "2026-12-29",
-        "xau": 3562.16,
-        "xag": 41.82
+        "xau": 3558.38,
+        "xag": 41.41
       }
     ],
     "monthly": [
@@ -760,8 +765,8 @@
       },
       {
         "month": "2026-12",
-        "xau": 3562.16,
-        "xag": 41.82
+        "xau": 3558.38,
+        "xag": 41.41
       }
     ]
   }
