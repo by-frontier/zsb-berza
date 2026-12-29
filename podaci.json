@@ -1,12 +1,12 @@
 {
-  "updated": "29.12.2026 13:45",
+  "updated": "29.12.2026 14:53",
   "dealers": {
     "ah5": [
       {
         "id": "gaga",
         "name": "Gaga",
-        "sell": 68934,
-        "buy": 63534,
+        "sell": 68967,
+        "buy": 63557,
         "stale": false,
         "unavailable": false
       },
@@ -21,15 +21,15 @@
       {
         "id": "tavex",
         "name": "Tavex",
-        "sell": 69386,
-        "buy": 65933,
+        "sell": 69441,
+        "buy": 65986,
         "stale": false,
         "unavailable": false
       },
       {
         "id": "as",
         "name": "Zlatara AS",
-        "sell": 69059,
+        "sell": 69101,
         "buy": 63550,
         "stale": false,
         "unavailable": false
@@ -39,8 +39,8 @@
       {
         "id": "gaga",
         "name": "Gaga",
-        "sell": 133789,
-        "buy": 127068,
+        "sell": 133853,
+        "buy": 127114,
         "stale": false,
         "unavailable": false
       },
@@ -55,15 +55,15 @@
       {
         "id": "tavex",
         "name": "Tavex",
-        "sell": 135217,
-        "buy": 129202,
+        "sell": 135325,
+        "buy": 129305,
         "stale": false,
         "unavailable": false
       },
       {
         "id": "as",
         "name": "Zlatara AS",
-        "sell": 134101,
+        "sell": 134183,
         "buy": 127100,
         "stale": false,
         "unavailable": false
@@ -73,8 +73,8 @@
       {
         "id": "gaga",
         "name": "Gaga",
-        "sell": 410943,
-        "buy": 395227,
+        "sell": 411144,
+        "buy": 395367,
         "stale": false,
         "unavailable": false
       },
@@ -89,15 +89,15 @@
       {
         "id": "tavex",
         "name": "Tavex",
-        "sell": 399094,
-        "buy": 399094,
+        "sell": 416159,
+        "buy": 399413,
         "stale": false,
         "unavailable": false
       },
       {
         "id": "as",
         "name": "Zlatara AS",
-        "sell": 412045,
+        "sell": 412297,
         "buy": 395281,
         "stale": false,
         "unavailable": false
@@ -107,8 +107,8 @@
       {
         "id": "gaga",
         "name": "Gaga",
-        "sell": 6881,
-        "buy": 4653,
+        "sell": 6884,
+        "buy": 4655,
         "stale": false,
         "unavailable": false
       },
@@ -124,8 +124,8 @@
       {
         "id": "tavex",
         "name": "Tavex",
-        "sell": 6964,
-        "buy": 5000,
+        "sell": 6934,
+        "buy": 4983,
         "stale": false,
         "unavailable": false
       },
@@ -133,7 +133,7 @@
         "id": "as",
         "name": "Zlatara AS",
         "sell": 6902,
-        "buy": 4660,
+        "buy": 4650,
         "stale": false,
         "unavailable": false
       }
@@ -163,8 +163,8 @@
     }
   },
   "spot": {
-    "xau": 3589.9,
-    "xag": 42.44,
+    "xau": 3592.31,
+    "xag": 42.29,
     "eurUsd": 1.0679,
     "eurRsd": 117.53,
     "usdRsd": 110.06
@@ -195,16 +195,16 @@
       "time": "04:30"
     },
     {
+      "title": "War and Rates: Hindsight’s Biggest Trades in 2026",
+      "source": "Bloomberg",
+      "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQLTNXQ0J1OWNOUkt6ZzRNZ0FlTUZnUXhvcnpSS194amI2cmNXd1huTFc3NGpPT3cxV2dDQXM3STA3bVVBTFFRSmdCdF9tV0RLeFR6S01YMGtfX19weW9UZkFZQk43Y1h3S2RHTVZ2bFBpRDFDanZpclFjQWlXWlc1a0lrQUZTVWZHQmVUN0dVN0pwZUNLZFRjVkJiTnVQcUV4NmEybHJGbTU?oc=5",
+      "time": "11:11"
+    },
+    {
       "title": "Gold Holds Gain as Inflation Data Offers Clues to Fed Rate Path",
       "source": "Bloomberg",
       "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPVWhNNkdXeHh1a1V4UU9XTHE4aThLazFwUm9hOXBkdWdSNEJkMEgxd1VyYXlKUjVfLTNBeGNnOGNPZmxDX0NkRlVYVmhuS2lyU1pSeW0xUkNZNnZoUDZzSVA2emdyeHdwWXY5ekd5WU9ORFZ5SXk3UU96TndwMDdsbTBkNXdvMmR2czYyQ0pVbEF0Mmc3RWgwcVg5ZmtaQ3NCZzlBdUJTZjJtX2dnSkt6cnMxeF8?oc=5",
       "time": "19:56"
-    },
-    {
-      "title": "US Strike on Cuba Sends Dollar Higher, Equity Futures Lower",
-      "source": "Bloomberg",
-      "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQeGJKNDhFR1NReEpINGF1RU5pNGpRRXJxNmFSWHlzRUhkQW5jd0MxYTY4WU5fZ3pFLTh6OWxNOXhsMDd6NzhsRzJHdkozeU50dGlFS0RsMFBjejZ3dXpYUzFmVkdwNEFfZWNGWkR2VlBraDV6VWY0cGF5YXpWcUktbkZyMHg4MVRwX2l4WktJSktvdUdOMWRGb0V4MVVRVXlLU0c3aXd1aUEzN1h6YTF3R3hn?oc=5",
-      "time": "12:27"
     }
   ],
   "history": {
@@ -533,6 +533,11 @@
         "ts": "2026-12-29T13:00",
         "xau": 3589.9,
         "xag": 42.44
+      },
+      {
+        "ts": "2026-12-29T14:00",
+        "xau": 3592.31,
+        "xag": 42.29
       }
     ],
     "daily": [
@@ -563,8 +568,8 @@
       },
       {
         "date": "2026-12-29",
-        "xau": 3589.9,
-        "xag": 42.44
+        "xau": 3592.31,
+        "xag": 42.29
       }
     ],
     "monthly": [
@@ -745,8 +750,8 @@
       },
       {
         "month": "2026-12",
-        "xau": 3589.9,
-        "xag": 42.44
+        "xau": 3592.31,
+        "xag": 42.29
       }
     ]
   }
