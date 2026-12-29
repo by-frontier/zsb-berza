@@ -1,36 +1,36 @@
 {
-  "updated": "29.12.2026 09:03",
+  "updated": "29.12.2026 10:44",
   "dealers": {
     "ah5": [
       {
         "id": "gaga",
         "name": "Gaga",
-        "sell": 69381,
-        "buy": 64118,
+        "sell": 69329,
+        "buy": 63876,
         "stale": false,
         "unavailable": false
       },
       {
         "id": "zs",
         "name": "Zlatni Standard",
-        "sell": 69508,
-        "buy": 64579,
+        "sell": 69445,
+        "buy": 64521,
         "stale": false,
         "unavailable": false
       },
       {
         "id": "tavex",
         "name": "Tavex",
-        "sell": 69881,
-        "buy": 66404,
+        "sell": 69800,
+        "buy": 66331,
         "stale": false,
         "unavailable": false
       },
       {
         "id": "as",
         "name": "Zlatara AS",
-        "sell": 69505,
-        "buy": 64000,
+        "sell": 69420,
+        "buy": 63900,
         "stale": false,
         "unavailable": false
       }
@@ -39,32 +39,32 @@
       {
         "id": "gaga",
         "name": "Gaga",
-        "sell": 134682,
-        "buy": 128236,
+        "sell": 134578,
+        "buy": 127752,
         "stale": false,
         "unavailable": false
       },
       {
         "id": "zs",
         "name": "Zlatni Standard",
-        "sell": 135888,
-        "buy": 127933,
+        "sell": 135707,
+        "buy": 127768,
         "stale": false,
         "unavailable": false
       },
       {
         "id": "tavex",
         "name": "Tavex",
-        "sell": 136183,
-        "buy": 130125,
+        "sell": 136024,
+        "buy": 129981,
         "stale": false,
         "unavailable": false
       },
       {
         "id": "as",
         "name": "Zlatara AS",
-        "sell": 134981,
-        "buy": 128000,
+        "sell": 134813,
+        "buy": 127800,
         "stale": false,
         "unavailable": false
       }
@@ -73,32 +73,32 @@
       {
         "id": "gaga",
         "name": "Gaga",
-        "sell": 413722,
-        "buy": 398859,
+        "sell": 413394,
+        "buy": 397353,
         "stale": false,
         "unavailable": false
       },
       {
         "id": "zs",
         "name": "Zlatni Standard",
-        "sell": 417447,
-        "buy": 397121,
+        "sell": 416888,
+        "buy": 396609,
         "stale": false,
         "unavailable": false
       },
       {
         "id": "tavex",
         "name": "Tavex",
-        "sell": 401944,
-        "buy": 401944,
+        "sell": 401501,
+        "buy": 401501,
         "stale": false,
         "unavailable": false
       },
       {
         "id": "as",
         "name": "Zlatara AS",
-        "sell": 414760,
-        "buy": 398080,
+        "sell": 414242,
+        "buy": 397458,
         "stale": false,
         "unavailable": false
       }
@@ -107,8 +107,8 @@
       {
         "id": "gaga",
         "name": "Gaga",
-        "sell": 6908,
-        "buy": 4690,
+        "sell": 6922,
+        "buy": 4689,
         "stale": false,
         "unavailable": false
       },
@@ -124,16 +124,16 @@
       {
         "id": "tavex",
         "name": "Tavex",
-        "sell": 6971,
-        "buy": 5009,
+        "sell": 6992,
+        "buy": 5025,
         "stale": false,
         "unavailable": false
       },
       {
         "id": "as",
         "name": "Zlatara AS",
-        "sell": 6928,
-        "buy": 4680,
+        "sell": 6943,
+        "buy": 4690,
         "stale": false,
         "unavailable": false
       }
@@ -163,8 +163,8 @@
     }
   },
   "spot": {
-    "xau": 3612.23,
-    "xag": 42.44,
+    "xau": 3610.17,
+    "xag": 42.61,
     "eurUsd": 1.0679,
     "eurRsd": 117.53,
     "usdRsd": 110.06
@@ -204,7 +204,7 @@
       "title": "US Strike on Cuba Sends Dollar Higher, Equity Futures Lower",
       "source": "Bloomberg",
       "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQeGJKNDhFR1NReEpINGF1RU5pNGpRRXJxNmFSWHlzRUhkQW5jd0MxYTY4WU5fZ3pFLTh6OWxNOXhsMDd6NzhsRzJHdkozeU50dGlFS0RsMFBjejZ3dXpYUzFmVkdwNEFfZWNGWkR2VlBraDV6VWY0cGF5YXpWcUktbkZyMHg4MVRwX2l4WktJSktvdUdOMWRGb0V4MVVRVXlLU0c3aXd1aUEzN1h6YTF3R3hn?oc=5",
-      "time": "07:57"
+      "time": "09:38"
     }
   ],
   "history": {
@@ -513,6 +513,11 @@
         "ts": "2026-12-29T09:00",
         "xau": 3612.23,
         "xag": 42.44
+      },
+      {
+        "ts": "2026-12-29T10:00",
+        "xau": 3610.17,
+        "xag": 42.61
       }
     ],
     "daily": [
@@ -543,8 +548,8 @@
       },
       {
         "date": "2026-12-29",
-        "xau": 3612.23,
-        "xag": 42.44
+        "xau": 3610.17,
+        "xag": 42.61
       }
     ],
     "monthly": [
@@ -725,8 +730,8 @@
       },
       {
         "month": "2026-12",
-        "xau": 3612.23,
-        "xag": 42.44
+        "xau": 3610.17,
+        "xag": 42.61
       }
     ]
   }
