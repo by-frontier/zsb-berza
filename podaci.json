@@ -1,35 +1,35 @@
 {
-  "updated": "29.12.2026 11:43",
+  "updated": "29.12.2026 12:55",
   "dealers": {
     "ah5": [
       {
         "id": "gaga",
         "name": "Gaga",
-        "sell": 68918,
-        "buy": 63525,
+        "sell": 68880,
+        "buy": 63455,
         "stale": false,
         "unavailable": false
       },
       {
         "id": "zs",
         "name": "Zlatni Standard",
-        "sell": 69052,
-        "buy": 64128,
+        "sell": 68965,
+        "buy": 64074,
         "stale": false,
         "unavailable": false
       },
       {
         "id": "tavex",
         "name": "Tavex",
-        "sell": 69541,
-        "buy": 66085,
+        "sell": 69321,
+        "buy": 65878,
         "stale": false,
         "unavailable": false
       },
       {
         "id": "as",
         "name": "Zlatara AS",
-        "sell": 68958,
+        "sell": 68965,
         "buy": 63450,
         "stale": false,
         "unavailable": false
@@ -39,31 +39,31 @@
       {
         "id": "gaga",
         "name": "Gaga",
-        "sell": 133755,
-        "buy": 127049,
+        "sell": 133679,
+        "buy": 126910,
         "stale": false,
         "unavailable": false
       },
       {
         "id": "zs",
         "name": "Zlatni Standard",
-        "sell": 134928,
-        "buy": 126987,
+        "sell": 134757,
+        "buy": 126879,
         "stale": false,
         "unavailable": false
       },
       {
         "id": "tavex",
         "name": "Tavex",
-        "sell": 135519,
-        "buy": 129501,
+        "sell": 135092,
+        "buy": 129094,
         "stale": false,
         "unavailable": false
       },
       {
         "id": "as",
         "name": "Zlatara AS",
-        "sell": 133901,
+        "sell": 133915,
         "buy": 126900,
         "stale": false,
         "unavailable": false
@@ -73,31 +73,31 @@
       {
         "id": "gaga",
         "name": "Gaga",
-        "sell": 410839,
-        "buy": 395168,
+        "sell": 410603,
+        "buy": 394733,
         "stale": false,
         "unavailable": false
       },
       {
         "id": "zs",
         "name": "Zlatni Standard",
-        "sell": 414495,
-        "buy": 394184,
+        "sell": 413972,
+        "buy": 393850,
         "stale": false,
         "unavailable": false
       },
       {
         "id": "tavex",
         "name": "Tavex",
-        "sell": 400016,
-        "buy": 400016,
+        "sell": 398762,
+        "buy": 398762,
         "stale": false,
         "unavailable": false
       },
       {
         "id": "as",
         "name": "Zlatara AS",
-        "sell": 411429,
+        "sell": 411471,
         "buy": 394659,
         "stale": false,
         "unavailable": false
@@ -107,8 +107,8 @@
       {
         "id": "gaga",
         "name": "Gaga",
-        "sell": 6893,
-        "buy": 4666,
+        "sell": 6898,
+        "buy": 4667,
         "stale": false,
         "unavailable": false
       },
@@ -124,16 +124,16 @@
       {
         "id": "tavex",
         "name": "Tavex",
-        "sell": 6965,
-        "buy": 5005,
+        "sell": 6947,
+        "buy": 4992,
         "stale": false,
         "unavailable": false
       },
       {
         "id": "as",
         "name": "Zlatara AS",
-        "sell": 6902,
-        "buy": 4660,
+        "sell": 6913,
+        "buy": 4670,
         "stale": false,
         "unavailable": false
       }
@@ -163,8 +163,8 @@
     }
   },
   "spot": {
-    "xau": 3585.29,
-    "xag": 42.35,
+    "xau": 3592.04,
+    "xag": 42.44,
     "eurUsd": 1.0679,
     "eurRsd": 117.53,
     "usdRsd": 110.06
@@ -198,13 +198,13 @@
       "title": "US Strike on Cuba Sends Dollar Higher, Equity Futures Lower",
       "source": "Bloomberg",
       "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQeGJKNDhFR1NReEpINGF1RU5pNGpRRXJxNmFSWHlzRUhkQW5jd0MxYTY4WU5fZ3pFLTh6OWxNOXhsMDd6NzhsRzJHdkozeU50dGlFS0RsMFBjejZ3dXpYUzFmVkdwNEFfZWNGWkR2VlBraDV6VWY0cGF5YXpWcUktbkZyMHg4MVRwX2l4WktJSktvdUdOMWRGb0V4MVVRVXlLU0c3aXd1aUEzN1h6YTF3R3hn?oc=5",
-      "time": "10:57"
+      "time": "12:27"
     },
     {
-      "title": "Gold Holds Three-Day Drop as Higher Oil Fans Inflation Risks",
+      "title": "India Nifty Looks to Beat Odds for 11th Straight Year of Gains",
       "source": "Bloomberg",
-      "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPVDgyc296Nm9GRVhTNUhPc3RONGhjSmx1d2VhNDduQ0dVUEtsRVlCNkJ3WXhaRTVJUUV4OG4zOGJFT0oxNnIxOXBZNExvSU9ET0hnSW5idG4yY3F6c2M2YnVxdGlRSzNtNWtnZ2s2ZmhMVURNMGxsTzVSa3dSRklFY0Z0Sy11cC1mb1g3RDgtOFFaMHZyUnN0enNvR3oxV2t6WjNwd3ZZd3FmZmNFMlVWdA?oc=5",
-      "time": "22:08"
+      "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQcjJycXZIMFlpRlNjcldQNzhGS0Z2dmJpWkNpWXUxa0FtODlIbXdXajJQd2syOWpiOWYzX0RMT2NiaVhwSDlfVk5SQ0FuQU8zazJudnJoVjNBU1Jvck9zNGEyTnJCYS1rN3UzbXZSQm9JVUxBVUhCZURORGNSR1hUSFZ0UldfUDMtMVhIX3VfakhaY2dRa1RnOFM1NzlHUC1QNm1JaTB2aE43ekY0eU9qNThSYW9LWUJGV2xB?oc=5",
+      "time": "15:45"
     }
   ],
   "history": {
@@ -523,6 +523,11 @@
         "ts": "2026-12-29T11:00",
         "xau": 3585.29,
         "xag": 42.35
+      },
+      {
+        "ts": "2026-12-29T12:00",
+        "xau": 3592.04,
+        "xag": 42.44
       }
     ],
     "daily": [
@@ -553,8 +558,8 @@
       },
       {
         "date": "2026-12-29",
-        "xau": 3585.29,
-        "xag": 42.35
+        "xau": 3592.04,
+        "xag": 42.44
       }
     ],
     "monthly": [
@@ -735,8 +740,8 @@
       },
       {
         "month": "2026-12",
-        "xau": 3585.29,
-        "xag": 42.35
+        "xau": 3592.04,
+        "xag": 42.44
       }
     ]
   }
