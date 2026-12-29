@@ -1,12 +1,12 @@
 {
-  "updated": "29.12.2026 12:55",
+  "updated": "29.12.2026 13:45",
   "dealers": {
     "ah5": [
       {
         "id": "gaga",
         "name": "Gaga",
-        "sell": 68880,
-        "buy": 63455,
+        "sell": 68934,
+        "buy": 63534,
         "stale": false,
         "unavailable": false
       },
@@ -15,22 +15,22 @@
         "name": "Zlatni Standard",
         "sell": 68965,
         "buy": 64074,
-        "stale": false,
+        "stale": true,
         "unavailable": false
       },
       {
         "id": "tavex",
         "name": "Tavex",
-        "sell": 69321,
-        "buy": 65878,
+        "sell": 69386,
+        "buy": 65933,
         "stale": false,
         "unavailable": false
       },
       {
         "id": "as",
         "name": "Zlatara AS",
-        "sell": 68965,
-        "buy": 63450,
+        "sell": 69059,
+        "buy": 63550,
         "stale": false,
         "unavailable": false
       }
@@ -39,8 +39,8 @@
       {
         "id": "gaga",
         "name": "Gaga",
-        "sell": 133679,
-        "buy": 126910,
+        "sell": 133789,
+        "buy": 127068,
         "stale": false,
         "unavailable": false
       },
@@ -49,22 +49,22 @@
         "name": "Zlatni Standard",
         "sell": 134757,
         "buy": 126879,
-        "stale": false,
+        "stale": true,
         "unavailable": false
       },
       {
         "id": "tavex",
         "name": "Tavex",
-        "sell": 135092,
-        "buy": 129094,
+        "sell": 135217,
+        "buy": 129202,
         "stale": false,
         "unavailable": false
       },
       {
         "id": "as",
         "name": "Zlatara AS",
-        "sell": 133915,
-        "buy": 126900,
+        "sell": 134101,
+        "buy": 127100,
         "stale": false,
         "unavailable": false
       }
@@ -73,8 +73,8 @@
       {
         "id": "gaga",
         "name": "Gaga",
-        "sell": 410603,
-        "buy": 394733,
+        "sell": 410943,
+        "buy": 395227,
         "stale": false,
         "unavailable": false
       },
@@ -83,22 +83,22 @@
         "name": "Zlatni Standard",
         "sell": 413972,
         "buy": 393850,
-        "stale": false,
+        "stale": true,
         "unavailable": false
       },
       {
         "id": "tavex",
         "name": "Tavex",
-        "sell": 398762,
-        "buy": 398762,
+        "sell": 399094,
+        "buy": 399094,
         "stale": false,
         "unavailable": false
       },
       {
         "id": "as",
         "name": "Zlatara AS",
-        "sell": 411471,
-        "buy": 394659,
+        "sell": 412045,
+        "buy": 395281,
         "stale": false,
         "unavailable": false
       }
@@ -107,8 +107,8 @@
       {
         "id": "gaga",
         "name": "Gaga",
-        "sell": 6898,
-        "buy": 4667,
+        "sell": 6881,
+        "buy": 4653,
         "stale": false,
         "unavailable": false
       },
@@ -124,16 +124,16 @@
       {
         "id": "tavex",
         "name": "Tavex",
-        "sell": 6947,
-        "buy": 4992,
+        "sell": 6964,
+        "buy": 5000,
         "stale": false,
         "unavailable": false
       },
       {
         "id": "as",
         "name": "Zlatara AS",
-        "sell": 6913,
-        "buy": 4670,
+        "sell": 6902,
+        "buy": 4660,
         "stale": false,
         "unavailable": false
       }
@@ -163,7 +163,7 @@
     }
   },
   "spot": {
-    "xau": 3592.04,
+    "xau": 3589.9,
     "xag": 42.44,
     "eurUsd": 1.0679,
     "eurRsd": 117.53,
@@ -171,10 +171,16 @@
   },
   "news": [
     {
+      "title": "South Africa’s Rand Hits Record Correlation With Gold Prices",
+      "source": "Bloomberg",
+      "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQc09vMTZULXN2UVhqOXdRejhnekdDUXNmdERqRDNjNy1MMXQzcW9SN1JKTDVkYUpiYjVhS0tGcExQUi1hQzJNcFo5MHBKdkhFM2V3TUVoNko2aWhNXzJ2MDl1VHdpcnUyVG10bUtPeUR4WjEzNFhLbFNzalA5THRlVXVXcDBDN1NXS0M0Njd5ZWM0NlFIdVA3RDdHUE5IS0oydDVicDNaeEtXNVJldEJxSA?oc=5",
+      "time": "11:36"
+    },
+    {
       "title": "Gold Edges Higher as Traders Look Beyond US Airstrikes on Cuba",
       "source": "Bloomberg",
       "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQZjE1LVRXbTdCaF9YbFgzeXQ1YWRPX0dWMGF2UkFndGFZOGZYZjRsRFU0QjNrMzRaeXQ4b1pESXo1MGR3bVpiS3FSdjU0NndhNzNGZjFZWmJiaV9sejVXd1JKUjhidkNISk9ySTF0SkJUUjdScGNZeWFzeUNHNlJ3Y1k2V2RoempFTjZ6NnI4SWFzeU5CbnBTVXVmelY4X3hkYTJwYzZTR3RpeHhXanU1cHhBSQ?oc=5",
-      "time": "08:20"
+      "time": "13:19"
     },
     {
       "title": "Gold Edges Lower as Investors Assess Rising Mideast Tensions",
@@ -199,12 +205,6 @@
       "source": "Bloomberg",
       "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQeGJKNDhFR1NReEpINGF1RU5pNGpRRXJxNmFSWHlzRUhkQW5jd0MxYTY4WU5fZ3pFLTh6OWxNOXhsMDd6NzhsRzJHdkozeU50dGlFS0RsMFBjejZ3dXpYUzFmVkdwNEFfZWNGWkR2VlBraDV6VWY0cGF5YXpWcUktbkZyMHg4MVRwX2l4WktJSktvdUdOMWRGb0V4MVVRVXlLU0c3aXd1aUEzN1h6YTF3R3hn?oc=5",
       "time": "12:27"
-    },
-    {
-      "title": "India Nifty Looks to Beat Odds for 11th Straight Year of Gains",
-      "source": "Bloomberg",
-      "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQcjJycXZIMFlpRlNjcldQNzhGS0Z2dmJpWkNpWXUxa0FtODlIbXdXajJQd2syOWpiOWYzX0RMT2NiaVhwSDlfVk5SQ0FuQU8zazJudnJoVjNBU1Jvck9zNGEyTnJCYS1rN3UzbXZSQm9JVUxBVUhCZURORGNSR1hUSFZ0UldfUDMtMVhIX3VfakhaY2dRa1RnOFM1NzlHUC1QNm1JaTB2aE43ekY0eU9qNThSYW9LWUJGV2xB?oc=5",
-      "time": "15:45"
     }
   ],
   "history": {
@@ -528,6 +528,11 @@
         "ts": "2026-12-29T12:00",
         "xau": 3592.04,
         "xag": 42.44
+      },
+      {
+        "ts": "2026-12-29T13:00",
+        "xau": 3589.9,
+        "xag": 42.44
       }
     ],
     "daily": [
@@ -558,7 +563,7 @@
       },
       {
         "date": "2026-12-29",
-        "xau": 3592.04,
+        "xau": 3589.9,
         "xag": 42.44
       }
     ],
@@ -740,7 +745,7 @@
       },
       {
         "month": "2026-12",
-        "xau": 3592.04,
+        "xau": 3589.9,
         "xag": 42.44
       }
     ]
