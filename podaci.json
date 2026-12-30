@@ -1,36 +1,36 @@
 {
-  "updated": "30.12.2026 18:39",
+  "updated": "30.12.2026 19:38",
   "dealers": {
     "ah5": [
       {
         "id": "gaga",
         "name": "Gaga",
-        "sell": 68238,
-        "buy": 62648,
+        "sell": 68288,
+        "buy": 62718,
         "stale": false,
         "unavailable": false
       },
       {
         "id": "zs",
         "name": "Zlatni Standard",
-        "sell": 68094,
-        "buy": 63264,
+        "sell": 68176,
+        "buy": 63341,
         "stale": false,
         "unavailable": false
       },
       {
         "id": "tavex",
         "name": "Tavex",
-        "sell": 68443,
-        "buy": 65031,
+        "sell": 68498,
+        "buy": 65087,
         "stale": false,
         "unavailable": false
       },
       {
         "id": "as",
         "name": "Zlatara AS",
-        "sell": 68136,
-        "buy": 62650,
+        "sell": 68206,
+        "buy": 62750,
         "stale": false,
         "unavailable": false
       }
@@ -39,32 +39,32 @@
       {
         "id": "gaga",
         "name": "Gaga",
-        "sell": 132396,
-        "buy": 125296,
+        "sell": 132497,
+        "buy": 125435,
         "stale": false,
         "unavailable": false
       },
       {
         "id": "zs",
         "name": "Zlatni Standard",
-        "sell": 133056,
-        "buy": 125274,
+        "sell": 133216,
+        "buy": 125427,
         "stale": false,
         "unavailable": false
       },
       {
         "id": "tavex",
         "name": "Tavex",
-        "sell": 133380,
-        "buy": 127434,
+        "sell": 133486,
+        "buy": 127544,
         "stale": false,
         "unavailable": false
       },
       {
         "id": "as",
         "name": "Zlatara AS",
-        "sell": 132280,
-        "buy": 125300,
+        "sell": 132418,
+        "buy": 125500,
         "stale": false,
         "unavailable": false
       }
@@ -73,32 +73,32 @@
       {
         "id": "gaga",
         "name": "Gaga",
-        "sell": 406614,
-        "buy": 389713,
+        "sell": 406928,
+        "buy": 390148,
         "stale": false,
         "unavailable": false
       },
       {
         "id": "zs",
         "name": "Zlatni Standard",
-        "sell": 408746,
-        "buy": 388867,
+        "sell": 409238,
+        "buy": 389342,
         "stale": false,
         "unavailable": false
       },
       {
         "id": "tavex",
         "name": "Tavex",
-        "sell": 410176,
-        "buy": 393633,
+        "sell": 410504,
+        "buy": 393972,
         "stale": false,
         "unavailable": false
       },
       {
         "id": "as",
         "name": "Zlatara AS",
-        "sell": 406425,
-        "buy": 389683,
+        "sell": 406854,
+        "buy": 390305,
         "stale": false,
         "unavailable": false
       }
@@ -107,8 +107,8 @@
       {
         "id": "gaga",
         "name": "Gaga",
-        "sell": 7073,
-        "buy": 4475,
+        "sell": 7078,
+        "buy": 4481,
         "stale": false,
         "unavailable": false
       },
@@ -124,16 +124,16 @@
       {
         "id": "tavex",
         "name": "Tavex",
-        "sell": 6660,
-        "buy": 4785,
+        "sell": 6674,
+        "buy": 4793,
         "stale": false,
         "unavailable": false
       },
       {
         "id": "as",
         "name": "Zlatara AS",
-        "sell": 6660,
-        "buy": 4470,
+        "sell": 6671,
+        "buy": 4480,
         "stale": false,
         "unavailable": false
       }
@@ -163,8 +163,8 @@
     }
   },
   "spot": {
-    "xau": 3516.79,
-    "xag": 40.38,
+    "xau": 3521.71,
+    "xag": 40.46,
     "eurUsd": 1.0651,
     "eurRsd": 117.48,
     "usdRsd": 110.3
@@ -174,7 +174,7 @@
       "title": "Gold Holds Decline as Treasury Yields Climb on Inflation Risk",
       "source": "Bloomberg",
       "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQcER6SzdQVHR1N2NZY1FQOEdUX1hXVmNGWXdSNnEyQVctbXdES25Ga19ySF9hUzZaZzU2WnZRQW5MbjhRbDF5R0tSNVNtUmNNaTNVeDJ6djR5aEVWSHJxTnJoaUV1RU1TcjNHQkg4RzJZOWZZaEp1SUhseVVkRkk1Uzg3OV9GalZHN1BUU2xPdkJyV1dJNVdyX1A4WkQxajZRWlVzbGdiM3hCT2ozMUpiaVJR?oc=5",
-      "time": "12:42"
+      "time": "17:13"
     },
     {
       "title": "South Africa’s Rand Hits Record Correlation With Gold Prices",
@@ -209,11 +209,6 @@
   ],
   "history": {
     "hourly": [
-      {
-        "ts": "2026-12-25T15:00",
-        "xau": 3636.99,
-        "xag": 42.62
-      },
       {
         "ts": "2026-12-25T16:00",
         "xau": 3636.99,
@@ -568,6 +563,11 @@
         "ts": "2026-12-30T18:00",
         "xau": 3516.79,
         "xag": 40.38
+      },
+      {
+        "ts": "2026-12-30T19:00",
+        "xau": 3521.71,
+        "xag": 40.46
       }
     ],
     "daily": [
@@ -603,8 +603,8 @@
       },
       {
         "date": "2026-12-30",
-        "xau": 3516.79,
-        "xag": 40.38
+        "xau": 3521.71,
+        "xag": 40.46
       }
     ],
     "monthly": [
@@ -785,8 +785,8 @@
       },
       {
         "month": "2026-12",
-        "xau": 3516.79,
-        "xag": 40.38
+        "xau": 3521.71,
+        "xag": 40.46
       }
     ]
   }
