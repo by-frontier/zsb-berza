@@ -1,35 +1,35 @@
 {
-  "updated": "31.12.2026 09:01",
+  "updated": "31.12.2026 10:44",
   "dealers": {
     "ah5": [
       {
         "id": "gaga",
         "name": "Gaga",
-        "sell": 69273,
-        "buy": 63671,
+        "sell": 69168,
+        "buy": 63538,
         "stale": false,
         "unavailable": false
       },
       {
         "id": "zs",
         "name": "Zlatni Standard",
-        "sell": 68255,
-        "buy": 63414,
-        "stale": true,
+        "sell": 69103,
+        "buy": 64200,
+        "stale": false,
         "unavailable": false
       },
       {
         "id": "tavex",
         "name": "Tavex",
-        "sell": 69478,
-        "buy": 66019,
+        "sell": 69521,
+        "buy": 66061,
         "stale": false,
         "unavailable": false
       },
       {
         "id": "as",
         "name": "Zlatara AS",
-        "sell": 69106,
+        "sell": 69095,
         "buy": 63600,
         "stale": false,
         "unavailable": false
@@ -39,31 +39,31 @@
       {
         "id": "gaga",
         "name": "Gaga",
-        "sell": 134465,
-        "buy": 127342,
+        "sell": 134255,
+        "buy": 127075,
         "stale": false,
         "unavailable": false
       },
       {
         "id": "zs",
         "name": "Zlatni Standard",
-        "sell": 133370,
-        "buy": 125573,
-        "stale": true,
+        "sell": 135027,
+        "buy": 127128,
+        "stale": false,
         "unavailable": false
       },
       {
         "id": "tavex",
         "name": "Tavex",
-        "sell": 135397,
-        "buy": 129371,
+        "sell": 135481,
+        "buy": 129454,
         "stale": false,
         "unavailable": false
       },
       {
         "id": "as",
         "name": "Zlatara AS",
-        "sell": 134194,
+        "sell": 134172,
         "buy": 127200,
         "stale": false,
         "unavailable": false
@@ -73,31 +73,31 @@
       {
         "id": "gaga",
         "name": "Gaga",
-        "sell": 413048,
-        "buy": 396078,
+        "sell": 412393,
+        "buy": 395248,
         "stale": false,
         "unavailable": false
       },
       {
         "id": "zs",
         "name": "Zlatni Standard",
-        "sell": 409710,
-        "buy": 389795,
-        "stale": true,
+        "sell": 414799,
+        "buy": 394621,
+        "stale": false,
         "unavailable": false
       },
       {
         "id": "tavex",
         "name": "Tavex",
-        "sell": 416380,
-        "buy": 399616,
+        "sell": 416638,
+        "buy": 399872,
         "stale": false,
         "unavailable": false
       },
       {
         "id": "as",
         "name": "Zlatara AS",
-        "sell": 412332,
+        "sell": 412265,
         "buy": 395592,
         "stale": false,
         "unavailable": false
@@ -107,8 +107,8 @@
       {
         "id": "gaga",
         "name": "Gaga",
-        "sell": 7297,
-        "buy": 4695,
+        "sell": 7279,
+        "buy": 4680,
         "stale": false,
         "unavailable": false
       },
@@ -124,15 +124,15 @@
       {
         "id": "tavex",
         "name": "Tavex",
-        "sell": 6973,
-        "buy": 5009,
+        "sell": 6977,
+        "buy": 5013,
         "stale": false,
         "unavailable": false
       },
       {
         "id": "as",
         "name": "Zlatara AS",
-        "sell": 6927,
+        "sell": 6930,
         "buy": 4680,
         "stale": false,
         "unavailable": false
@@ -163,57 +163,52 @@
     }
   },
   "spot": {
-    "xau": 3563.93,
-    "xag": 42.1,
+    "xau": 3568.19,
+    "xag": 42.18,
     "eurUsd": 1.0603,
     "eurRsd": 117.43,
     "usdRsd": 110.75
   },
   "news": [
     {
-      "title": "Gold and silver extend losses as hawkish Fed minutes sink Wall Street, crude oil tumbles – Kitco PM Report",
-      "source": "Kitco",
-      "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPSC1XNFFvZ29FZE15a3FsUWpQeTI0VTBGTDZuaXRjUWpEOEx4NTV2S0QteXpNMGt3UzlGUmE2T1Blcms5ZWhGSjVrdzJWS25FbU5mY0dxMWR0REZlRF9TWmlrQ3BIaEJrN080U0Q5c2VVZTJ4UkpGQkFYZFlsRmRucmlZd1N5T3BYYVNrNkJYeG1wMEp0OEhLcmNudmZ3YThhc09OYmN5WUhCUUE2VTREbmJTZjFod24xTFE?oc=5",
-      "time": "22:43"
+      "title": "Gold Set for Worst Year Since 2013 as War and Rate Hikes Bite",
+      "source": "Bloomberg",
+      "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNSEJKZ2NwQ2Noem9aemlFOVN3M2ZlbkVXLVBYcU9Va3B2MDJnZXdHT0NmNHo4c2NnMkNTT2hiZkpGc0JPUTV6WlFlenlZNXF0UFVad2p1Wk9YLS1TUXNna2JsR1JfSUY1TjJSRGsxc2dhVUxwdXh6aE52SEw1WFQ4d2t4WTJ4TjRqVnRQa3VWaWR5elJielVvYUMtQ1RDdTNpYmFVeVUxWS1ZYUZDQ21SVXF3?oc=5",
+      "time": "08:51"
     },
     {
-      "title": "Gold price will reach $4,500/oz, copper will hit $14,500/t as structural demand for bullion and electricity...",
-      "source": "Kitco",
-      "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOZEtyeVZiMUFPdmE2Y0tveHhZNzdETDkxXzRya3pJejhTWDJibUtTX3ExVXI5S1lydUUwZnFIdDVtLTdGMk1ydU1TWEpWUTdKWFBGYjlVUG5MSmV0N0dtSkxUaXVtY0JyaWZ2ZFFwaWpPNDRHVlN3TjZwNXNHdDBDcVZvQWVvNWNydFNQSnM1Sjh6Y095Wmx6Nlo5aFoyOHZMM1JjQ1FCYlprYmFpUkJqdWJHc2s4dw?oc=5",
-      "time": "20:22"
+      "title": "Gold Holds Decline as Treasury Yields Climb on Inflation Risk",
+      "source": "Bloomberg",
+      "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQcER6SzdQVHR1N2NZY1FQOEdUX1hXVmNGWXdSNnEyQVctbXdES25Ga19ySF9hUzZaZzU2WnZRQW5MbjhRbDF5R0tSNVNtUmNNaTNVeDJ6djR5aEVWSHJxTnJoaUV1RU1TcjNHQkg4RzJZOWZZaEp1SUhseVVkRkk1Uzg3OV9GalZHN1BUU2xPdkJyV1dJNVdyX1A4WkQxajZRWlVzbGdiM3hCT2ozMUpiaVJR?oc=5",
+      "time": "20:50"
     },
     {
-      "title": "Truckloads of retirement silver were melted in 'the great meltdown,' and the selling has stopped – Scottsda...",
-      "source": "Kitco",
-      "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQXzdpT1dLOTlBbFBZOU5zSXdzYVU1RWhST0RUcFNyX1RGRlFaLTAyZ052WGRUNUxaUWZjWnZFdDk3aGxzVzhDZFgxbUJULUF4RUNnYlR3QVF5SXhVbUlTTFQxWVN2Z0lyRmRQX2tqdGlUUEdwaG1IZm9WUkpsU2s5VXNyVFJXazd3Sjc4MlZidGxFS0hpTW5hbmcwNjc0VldfVTUwZDVueVRVSkVuUFpiREFURFVCNzdW?oc=5",
-      "time": "23:26"
+      "title": "South Africa’s Rand Hits Record Correlation With Gold Prices",
+      "source": "Bloomberg",
+      "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQc09vMTZULXN2UVhqOXdRejhnekdDUXNmdERqRDNjNy1MMXQzcW9SN1JKTDVkYUpiYjVhS0tGcExQUi1hQzJNcFo5MHBKdkhFM2V3TUVoNko2aWhNXzJ2MDl1VHdpcnUyVG10bUtPeUR4WjEzNFhLbFNzalA5THRlVXVXcDBDN1NXS0M0Njd5ZWM0NlFIdVA3RDdHUE5IS0oydDVicDNaeEtXNVJldEJxSA?oc=5",
+      "time": "11:36"
     },
     {
-      "title": "Gold could reclaim $4,500 in 2027 even as silver’s recovery potential builds – Saxo Bank",
-      "source": "Kitco",
-      "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxOOVdQSzVxUHFZS2pUQjJHYTg5YTBGVEY2cnJzX3lCTWN2ZGNKZmRIZEszeTg5MWVYU2w2OHROcEFEV1YwYVk5Xy1DMkhKZFNuTFk4YUo3X3BZUV92X0FhaWJfTXhmSnpDMjk4WEFYRDVyb29uc1RNajBxVGZuY2xTWTJ0UmhKVVRubXlRTTdEQXFPemc4dEV0UzFOS3JnR0FtM3RJdzV5QzNxQlROdTUwWTIta05FRFZpYlE?oc=5",
-      "time": "17:00"
+      "title": "Gold Edges Higher as Traders Look Beyond US Airstrikes on Cuba",
+      "source": "Bloomberg",
+      "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQZjE1LVRXbTdCaF9YbFgzeXQ1YWRPX0dWMGF2UkFndGFZOGZYZjRsRFU0QjNrMzRaeXQ4b1pESXo1MGR3bVpiS3FSdjU0NndhNzNGZjFZWmJiaV9sejVXd1JKUjhidkNISk9ySTF0SkJUUjdScGNZeWFzeUNHNlJ3Y1k2V2RoempFTjZ6NnI4SWFzeU5CbnBTVXVmelY4X3hkYTJwYzZTR3RpeHhXanU1cHhBSQ?oc=5",
+      "time": "20:14"
     },
     {
-      "title": "Gold falls to five-week low, silver approaches $40 as investors await Fed minutes – Kitco AM Report",
-      "source": "Kitco",
-      "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNc3JleExURVF6cG9GTmJvQ3Rxd3JBTHhCQWZ4TGhqRUhHX254MmNTVV9QY0J0T2ptOHJadXVfVFBZRkF5M3l6bC1rWjNBLVZnalM0QWZmQWNtamJuWmhaQ2pPOWZNaW9qWW9uLU5paC0wSGlwN1JicEVtWUdQd0JvelRUSmJScGN0Y1dlSmNlc3BaWHk3U003aUF4V2ZZVVpqQTN3enZMLVBZX2l4eHJ2dy15OUdwUUJ2VklV?oc=5",
-      "time": "14:59"
+      "title": "Gold Edges Lower as Investors Assess Rising Mideast Tensions",
+      "source": "Bloomberg",
+      "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOazRxWjU0NXdxZW9wbVlESU1ZYS1mN0tzRjVRRXVjMmtLUW5lWmVOZEFpNEN1YjVVSHhmMUVyQm5FR29PSGJoQXpMcjBFeDI0WjJuQ2hXUkdjSktmTjBPZDRvcXBhYU1ublF2Y1pkZnZWZ3dpZ1hXZEo4WDR3aWlMdTJ2R3BTb2poNmlzRUt4ZVRZdGlXRDJ1ZlM5WXVMZEhIUWR3Wmt2cWMxVkVFYjIzeQ?oc=5",
+      "time": "20:42"
     },
     {
-      "title": "Gold and silver will gain in 2027 as economic weakness softens Fed hawks and the dollar – Trade Nation’s Mo...",
-      "source": "Kitco",
-      "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQem5nYm9Oa0hjbWI1UmRzbktGZlBJUGdfenMtUEdFbXN2TUVtcGFLeXBlRjdPX1NlVEVKN0hXVXg1MDctR2hOeTM5elMteGZPYzBuTUZKSjIxNDdJbTRpN2xwUjk1bmtUNmpkNFZ4X3NYOFdrWU5EZW1yOWxiczVrYVZRQkIxbDV0T05pczNBZjlQVFZrSGR6Mjd5SGJwZkNUdEctZzZaX096RDFnN2dhUlIyaE5ES2M?oc=5",
-      "time": "17:49"
+      "title": "Ghana Cedi Gains Most in Four Months; GoldBod Sells More Dollars",
+      "source": "Bloomberg",
+      "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOY29DQlV0bEpUeGl6cXYzemR4WlFkWHRJWVU1S0Q4MTJGRExCbXpneWpySUJzMmpaMkEwU01kUFktUFpDTlhrSTNEZ3gxa2htcWQwX0Vudzh2U2hkWDZEcHExNURwUFplSnpyalVXZ2lRTU9lY09LV1FLdkFydWd5NUhCbHFHSmpUTXlnSV9UMlFSdVlvVjZfdGJOak01MnVDcTk2UjNNcTYtMmFnZkJEZjBzRXE?oc=5",
+      "time": "17:24"
     }
   ],
   "history": {
     "hourly": [
-      {
-        "ts": "2026-12-25T19:00",
-        "xau": 3636.99,
-        "xag": 42.62
-      },
       {
         "ts": "2026-12-25T20:00",
         "xau": 3636.99,
@@ -568,6 +563,11 @@
         "ts": "2026-12-31T09:00",
         "xau": 3563.93,
         "xag": 42.1
+      },
+      {
+        "ts": "2026-12-31T10:00",
+        "xau": 3568.19,
+        "xag": 42.18
       }
     ],
     "daily": [
@@ -608,8 +608,8 @@
       },
       {
         "date": "2026-12-31",
-        "xau": 3563.93,
-        "xag": 42.1
+        "xau": 3568.19,
+        "xag": 42.18
       }
     ],
     "monthly": [
@@ -790,8 +790,8 @@
       },
       {
         "month": "2026-12",
-        "xau": 3563.93,
-        "xag": 42.1
+        "xau": 3568.19,
+        "xag": 42.18
       }
     ]
   }
