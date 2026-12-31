@@ -1,36 +1,36 @@
 {
-  "updated": "31.12.2026 18:38",
+  "updated": "31.12.2026 19:36",
   "dealers": {
     "ah5": [
       {
         "id": "gaga",
         "name": "Gaga",
-        "sell": 69523,
-        "buy": 63977,
+        "sell": 69751,
+        "buy": 64191,
         "stale": false,
         "unavailable": false
       },
       {
         "id": "zs",
         "name": "Zlatni Standard",
-        "sell": 69566,
-        "buy": 64612,
+        "sell": 69818,
+        "buy": 64865,
         "stale": false,
         "unavailable": false
       },
       {
         "id": "tavex",
         "name": "Tavex",
-        "sell": 69905,
-        "buy": 66413,
+        "sell": 70013,
+        "buy": 66525,
         "stale": false,
         "unavailable": false
       },
       {
         "id": "as",
         "name": "Zlatara AS",
-        "sell": 69520,
-        "buy": 64000,
+        "sell": 69788,
+        "buy": 64250,
         "stale": false,
         "unavailable": false
       }
@@ -39,32 +39,32 @@
       {
         "id": "gaga",
         "name": "Gaga",
-        "sell": 134966,
-        "buy": 127955,
+        "sell": 135423,
+        "buy": 128381,
         "stale": false,
         "unavailable": false
       },
       {
         "id": "zs",
         "name": "Zlatni Standard",
-        "sell": 135932,
-        "buy": 127945,
+        "sell": 136424,
+        "buy": 128445,
         "stale": false,
         "unavailable": false
       },
       {
         "id": "tavex",
         "name": "Tavex",
-        "sell": 136229,
-        "buy": 130144,
+        "sell": 136644,
+        "buy": 130535,
         "stale": false,
         "unavailable": false
       },
       {
         "id": "as",
         "name": "Zlatara AS",
-        "sell": 135010,
-        "buy": 128000,
+        "sell": 135540,
+        "buy": 128500,
         "stale": false,
         "unavailable": false
       }
@@ -73,32 +73,32 @@
       {
         "id": "gaga",
         "name": "Gaga",
-        "sell": 414605,
-        "buy": 397984,
+        "sell": 416025,
+        "buy": 399310,
         "stale": false,
         "unavailable": false
       },
       {
         "id": "zs",
         "name": "Zlatni Standard",
-        "sell": 417582,
-        "buy": 397156,
+        "sell": 419091,
+        "buy": 398709,
         "stale": false,
         "unavailable": false
       },
       {
         "id": "tavex",
         "name": "Tavex",
-        "sell": 418937,
-        "buy": 402002,
+        "sell": 420215,
+        "buy": 403210,
         "stale": false,
         "unavailable": false
       },
       {
         "id": "as",
         "name": "Zlatara AS",
-        "sell": 414850,
-        "buy": 398080,
+        "sell": 416484,
+        "buy": 399635,
         "stale": false,
         "unavailable": false
       }
@@ -107,8 +107,8 @@
       {
         "id": "gaga",
         "name": "Gaga",
-        "sell": 7255,
-        "buy": 4705,
+        "sell": 7287,
+        "buy": 4732,
         "stale": false,
         "unavailable": false
       },
@@ -124,16 +124,16 @@
       {
         "id": "tavex",
         "name": "Tavex",
-        "sell": 7012,
-        "buy": 5038,
+        "sell": 7046,
+        "buy": 5063,
         "stale": false,
         "unavailable": false
       },
       {
         "id": "as",
         "name": "Zlatara AS",
-        "sell": 6962,
-        "buy": 4700,
+        "sell": 7005,
+        "buy": 4730,
         "stale": false,
         "unavailable": false
       }
@@ -163,8 +163,8 @@
     }
   },
   "spot": {
-    "xau": 3573.43,
-    "xag": 42.28,
+    "xau": 3588.03,
+    "xag": 42.49,
     "eurUsd": 1.0603,
     "eurRsd": 117.43,
     "usdRsd": 110.75
@@ -174,7 +174,7 @@
       "title": "Gold Set for Worst Year Since 2013 as War and Rate Hikes Bite",
       "source": "Bloomberg",
       "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNSEJKZ2NwQ2Noem9aemlFOVN3M2ZlbkVXLVBYcU9Va3B2MDJnZXdHT0NmNHo4c2NnMkNTT2hiZkpGc0JPUTV6WlFlenlZNXF0UFVad2p1Wk9YLS1TUXNna2JsR1JfSUY1TjJSRGsxc2dhVUxwdXh6aE52SEw1WFQ4d2t4WTJ4TjRqVnRQa3VWaWR5elJielVvYUMtQ1RDdTNpYmFVeVUxWS1ZYUZDQ21SVXF3?oc=5",
-      "time": "12:45"
+      "time": "18:54"
     },
     {
       "title": "Gold Holds Decline as Treasury Yields Climb on Inflation Risk",
@@ -209,11 +209,6 @@
   ],
   "history": {
     "hourly": [
-      {
-        "ts": "2026-12-26T14:00",
-        "xau": 3636.99,
-        "xag": 42.62
-      },
       {
         "ts": "2026-12-26T15:00",
         "xau": 3636.99,
@@ -568,6 +563,11 @@
         "ts": "2026-12-31T18:00",
         "xau": 3573.43,
         "xag": 42.28
+      },
+      {
+        "ts": "2026-12-31T19:00",
+        "xau": 3588.03,
+        "xag": 42.49
       }
     ],
     "daily": [
@@ -608,8 +608,8 @@
       },
       {
         "date": "2026-12-31",
-        "xau": 3573.43,
-        "xag": 42.28
+        "xau": 3588.03,
+        "xag": 42.49
       }
     ],
     "monthly": [
@@ -790,8 +790,8 @@
       },
       {
         "month": "2026-12",
-        "xau": 3573.43,
-        "xag": 42.28
+        "xau": 3588.03,
+        "xag": 42.49
       }
     ]
   }
