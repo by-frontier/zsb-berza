@@ -1,36 +1,36 @@
 {
-  "updated": "31.12.2026 21:30",
+  "updated": "01.01.2027 09:05",
   "dealers": {
     "ah5": [
       {
         "id": "gaga",
         "name": "Gaga",
-        "sell": 69587,
-        "buy": 64059,
+        "sell": 69566,
+        "buy": 63749,
         "stale": false,
         "unavailable": false
       },
       {
         "id": "zs",
         "name": "Zlatni Standard",
-        "sell": 69620,
-        "buy": 64683,
+        "sell": 69713,
+        "buy": 64586,
         "stale": false,
         "unavailable": false
       },
       {
         "id": "tavex",
         "name": "Tavex",
-        "sell": 69929,
-        "buy": 66449,
+        "sell": 70009,
+        "buy": 66505,
         "stale": false,
         "unavailable": false
       },
       {
         "id": "as",
         "name": "Zlatara AS",
-        "sell": 69582,
-        "buy": 64050,
+        "sell": 69492,
+        "buy": 63950,
         "stale": false,
         "unavailable": false
       }
@@ -39,32 +39,32 @@
       {
         "id": "gaga",
         "name": "Gaga",
-        "sell": 135094,
-        "buy": 128118,
+        "sell": 135053,
+        "buy": 127498,
         "stale": false,
         "unavailable": false
       },
       {
         "id": "zs",
         "name": "Zlatni Standard",
-        "sell": 136038,
-        "buy": 128085,
+        "sell": 136219,
+        "buy": 127894,
         "stale": false,
         "unavailable": false
       },
       {
         "id": "tavex",
         "name": "Tavex",
-        "sell": 136277,
-        "buy": 130214,
+        "sell": 136432,
+        "buy": 130322,
         "stale": false,
         "unavailable": false
       },
       {
         "id": "as",
         "name": "Zlatara AS",
-        "sell": 135132,
-        "buy": 128100,
+        "sell": 134955,
+        "buy": 127900,
         "stale": false,
         "unavailable": false
       }
@@ -73,32 +73,32 @@
       {
         "id": "gaga",
         "name": "Gaga",
-        "sell": 415002,
-        "buy": 398492,
+        "sell": 414875,
+        "buy": 396563,
         "stale": false,
         "unavailable": false
       },
       {
         "id": "zs",
         "name": "Zlatni Standard",
-        "sell": 417905,
-        "buy": 397592,
+        "sell": 418462,
+        "buy": 396998,
         "stale": false,
         "unavailable": false
       },
       {
         "id": "tavex",
         "name": "Tavex",
-        "sell": 419084,
-        "buy": 402219,
+        "sell": 419561,
+        "buy": 402555,
         "stale": false,
         "unavailable": false
       },
       {
         "id": "as",
         "name": "Zlatara AS",
-        "sell": 415227,
-        "buy": 398391,
+        "sell": 414680,
+        "buy": 397769,
         "stale": false,
         "unavailable": false
       }
@@ -107,8 +107,8 @@
       {
         "id": "gaga",
         "name": "Gaga",
-        "sell": 7279,
-        "buy": 4730,
+        "sell": 7260,
+        "buy": 4684,
         "stale": false,
         "unavailable": false
       },
@@ -124,16 +124,16 @@
       {
         "id": "tavex",
         "name": "Tavex",
-        "sell": 7031,
-        "buy": 5053,
+        "sell": 7015,
+        "buy": 5037,
         "stale": false,
         "unavailable": false
       },
       {
         "id": "as",
         "name": "Zlatara AS",
-        "sell": 6988,
-        "buy": 4720,
+        "sell": 6965,
+        "buy": 4710,
         "stale": false,
         "unavailable": false
       }
@@ -163,11 +163,11 @@
     }
   },
   "spot": {
-    "xau": 3578.39,
-    "xag": 42.46,
-    "eurUsd": 1.0603,
-    "eurRsd": 117.43,
-    "usdRsd": 110.75
+    "xau": 3577.63,
+    "xag": 42.26,
+    "eurUsd": 1.0572,
+    "eurRsd": 117.42,
+    "usdRsd": 111.07
   },
   "news": [
     {
@@ -195,25 +195,20 @@
       "time": "20:14"
     },
     {
-      "title": "Gold Edges Lower as Investors Assess Rising Mideast Tensions",
-      "source": "Bloomberg",
-      "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOazRxWjU0NXdxZW9wbVlESU1ZYS1mN0tzRjVRRXVjMmtLUW5lWmVOZEFpNEN1YjVVSHhmMUVyQm5FR29PSGJoQXpMcjBFeDI0WjJuQ2hXUkdjSktmTjBPZDRvcXBhYU1ublF2Y1pkZnZWZ3dpZ1hXZEo4WDR3aWlMdTJ2R3BTb2poNmlzRUt4ZVRZdGlXRDJ1ZlM5WXVMZEhIUWR3Wmt2cWMxVkVFYjIzeQ?oc=5",
-      "time": "20:42"
-    },
-    {
       "title": "Ghana Cedi Gains Most in Four Months; GoldBod Sells More Dollars",
       "source": "Bloomberg",
       "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOY29DQlV0bEpUeGl6cXYzemR4WlFkWHRJWVU1S0Q4MTJGRExCbXpneWpySUJzMmpaMkEwU01kUFktUFpDTlhrSTNEZ3gxa2htcWQwX0Vudzh2U2hkWDZEcHExNURwUFplSnpyalVXZ2lRTU9lY09LV1FLdkFydWd5NUhCbHFHSmpUTXlnSV9UMlFSdVlvVjZfdGJOak01MnVDcTk2UjNNcTYtMmFnZkJEZjBzRXE?oc=5",
       "time": "17:24"
+    },
+    {
+      "title": "Gold Edges Lower as Investors Assess Rising Mideast Tensions",
+      "source": "Bloomberg",
+      "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOazRxWjU0NXdxZW9wbVlESU1ZYS1mN0tzRjVRRXVjMmtLUW5lWmVOZEFpNEN1YjVVSHhmMUVyQm5FR29PSGJoQXpMcjBFeDI0WjJuQ2hXUkdjSktmTjBPZDRvcXBhYU1ublF2Y1pkZnZWZ3dpZ1hXZEo4WDR3aWlMdTJ2R3BTb2poNmlzRUt4ZVRZdGlXRDJ1ZlM5WXVMZEhIUWR3Wmt2cWMxVkVFYjIzeQ?oc=5",
+      "time": "20:42"
     }
   ],
   "history": {
     "hourly": [
-      {
-        "ts": "2026-12-26T17:00",
-        "xau": 3636.99,
-        "xag": 42.62
-      },
       {
         "ts": "2026-12-26T18:00",
         "xau": 3636.99,
@@ -568,6 +563,11 @@
         "ts": "2026-12-31T21:00",
         "xau": 3578.39,
         "xag": 42.46
+      },
+      {
+        "ts": "2027-01-01T09:00",
+        "xau": 3577.63,
+        "xag": 42.26
       }
     ],
     "daily": [
@@ -610,14 +610,14 @@
         "date": "2026-12-31",
         "xau": 3578.39,
         "xag": 42.46
+      },
+      {
+        "date": "2027-01-01",
+        "xau": 3577.63,
+        "xag": 42.26
       }
     ],
     "monthly": [
-      {
-        "month": "2024-01",
-        "xau": 2053.25,
-        "xag": 23.09
-      },
       {
         "month": "2024-02",
         "xau": 2048.05,
@@ -792,6 +792,11 @@
         "month": "2026-12",
         "xau": 3578.39,
         "xag": 42.46
+      },
+      {
+        "month": "2027-01",
+        "xau": 3577.63,
+        "xag": 42.26
       }
     ]
   }
