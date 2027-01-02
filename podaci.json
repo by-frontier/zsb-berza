@@ -1,5 +1,5 @@
 {
-  "updated": "02.01.2027 10:29",
+  "updated": "02.01.2027 11:26",
   "dealers": {
     "ah5": [
       {
@@ -15,7 +15,7 @@
         "name": "Zlatni Standard",
         "sell": 69716,
         "buy": 64590,
-        "stale": false,
+        "stale": true,
         "unavailable": false
       },
       {
@@ -49,7 +49,7 @@
         "name": "Zlatni Standard",
         "sell": 136226,
         "buy": 127900,
-        "stale": false,
+        "stale": true,
         "unavailable": false
       },
       {
@@ -83,7 +83,7 @@
         "name": "Zlatni Standard",
         "sell": 418483,
         "buy": 397019,
-        "stale": false,
+        "stale": true,
         "unavailable": false
       },
       {
@@ -189,16 +189,16 @@
       "time": "20:14"
     },
     {
-      "title": "Gold Edges Lower as Investors Assess Rising Mideast Tensions",
-      "source": "Bloomberg",
-      "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOazRxWjU0NXdxZW9wbVlESU1ZYS1mN0tzRjVRRXVjMmtLUW5lWmVOZEFpNEN1YjVVSHhmMUVyQm5FR29PSGJoQXpMcjBFeDI0WjJuQ2hXUkdjSktmTjBPZDRvcXBhYU1ublF2Y1pkZnZWZ3dpZ1hXZEo4WDR3aWlMdTJ2R3BTb2poNmlzRUt4ZVRZdGlXRDJ1ZlM5WXVMZEhIUWR3Wmt2cWMxVkVFYjIzeQ?oc=5",
-      "time": "20:42"
-    },
-    {
       "title": "Alysa Liu Wins Athlete of the Year Amid Olympic Stardom",
       "source": "Bloomberg",
       "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPZmJYQVAtMXRMTjctZDVmczJocDB4TzlZWjdrcUFmZTlxajQ2Qzk0MGN5NVJ2SC1OWjg3Q18teXVkYjRtRURyVE9YcGlLdTZvUzRIMmNaM0pMZXRiWHhUSk5MckRsb2wtaU1FZE1mVWR3OHlkSno2MFBVV0Q5Rm1fZ0wtSnhFOFVfSkNCYzdHQ2Z1NVRmZmRDZ0Y0am9sWVN1UURKOUx3eklvQU02eXpqazQyUVU?oc=5",
       "time": "17:00"
+    },
+    {
+      "title": "Gold Edges Lower as Investors Assess Rising Mideast Tensions",
+      "source": "Bloomberg",
+      "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOazRxWjU0NXdxZW9wbVlESU1ZYS1mN0tzRjVRRXVjMmtLUW5lWmVOZEFpNEN1YjVVSHhmMUVyQm5FR29PSGJoQXpMcjBFeDI0WjJuQ2hXUkdjSktmTjBPZDRvcXBhYU1ublF2Y1pkZnZWZ3dpZ1hXZEo4WDR3aWlMdTJ2R3BTb2poNmlzRUt4ZVRZdGlXRDJ1ZlM5WXVMZEhIUWR3Wmt2cWMxVkVFYjIzeQ?oc=5",
+      "time": "20:42"
     },
     {
       "title": "South Africa’s Rand Hits Record Correlation With Gold Prices",
@@ -209,11 +209,6 @@
   ],
   "history": {
     "hourly": [
-      {
-        "ts": "2026-12-27T19:00",
-        "xau": 3636.99,
-        "xag": 42.62
-      },
       {
         "ts": "2026-12-27T20:00",
         "xau": 3636.99,
@@ -566,6 +561,11 @@
       },
       {
         "ts": "2027-01-02T10:00",
+        "xau": 3577.63,
+        "xag": 42.26
+      },
+      {
+        "ts": "2027-01-02T11:00",
         "xau": 3577.63,
         "xag": 42.26
       }
