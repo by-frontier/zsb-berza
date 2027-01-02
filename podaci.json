@@ -1,20 +1,20 @@
 {
-  "updated": "01.01.2027 21:29",
+  "updated": "02.01.2027 08:44",
   "dealers": {
     "ah5": [
       {
         "id": "gaga",
         "name": "Gaga",
         "sell": 69566,
-        "buy": 63749,
+        "buy": 64031,
         "stale": false,
         "unavailable": false
       },
       {
         "id": "zs",
         "name": "Zlatni Standard",
-        "sell": 69709,
-        "buy": 64583,
+        "sell": 69721,
+        "buy": 64594,
         "stale": false,
         "unavailable": false
       },
@@ -29,8 +29,8 @@
       {
         "id": "as",
         "name": "Zlatara AS",
-        "sell": 69501,
-        "buy": 63950,
+        "sell": 69548,
+        "buy": 64000,
         "stale": false,
         "unavailable": false
       }
@@ -40,15 +40,15 @@
         "id": "gaga",
         "name": "Gaga",
         "sell": 135053,
-        "buy": 127498,
+        "buy": 128061,
         "stale": false,
         "unavailable": false
       },
       {
         "id": "zs",
         "name": "Zlatni Standard",
-        "sell": 136211,
-        "buy": 127886,
+        "sell": 136235,
+        "buy": 127909,
         "stale": false,
         "unavailable": false
       },
@@ -63,8 +63,8 @@
       {
         "id": "as",
         "name": "Zlatara AS",
-        "sell": 134972,
-        "buy": 127900,
+        "sell": 135066,
+        "buy": 128000,
         "stale": false,
         "unavailable": false
       }
@@ -74,15 +74,15 @@
         "id": "gaga",
         "name": "Gaga",
         "sell": 414875,
-        "buy": 396563,
+        "buy": 398315,
         "stale": false,
         "unavailable": false
       },
       {
         "id": "zs",
         "name": "Zlatni Standard",
-        "sell": 418438,
-        "buy": 396976,
+        "sell": 418512,
+        "buy": 397046,
         "stale": false,
         "unavailable": false
       },
@@ -97,8 +97,8 @@
       {
         "id": "as",
         "name": "Zlatara AS",
-        "sell": 414733,
-        "buy": 397769,
+        "sell": 415021,
+        "buy": 398080,
         "stale": false,
         "unavailable": false
       }
@@ -108,7 +108,7 @@
         "id": "gaga",
         "name": "Gaga",
         "sell": 7260,
-        "buy": 4684,
+        "buy": 4710,
         "stale": false,
         "unavailable": false
       },
@@ -165,9 +165,9 @@
   "spot": {
     "xau": 3577.63,
     "xag": 42.26,
-    "eurUsd": 1.0572,
+    "eurUsd": 1.0561,
     "eurRsd": 117.42,
-    "usdRsd": 111.07
+    "usdRsd": 111.18
   },
   "news": [
     {
@@ -183,37 +183,32 @@
       "time": "20:50"
     },
     {
-      "title": "South Africa’s Rand Hits Record Correlation With Gold Prices",
-      "source": "Bloomberg",
-      "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQc09vMTZULXN2UVhqOXdRejhnekdDUXNmdERqRDNjNy1MMXQzcW9SN1JKTDVkYUpiYjVhS0tGcExQUi1hQzJNcFo5MHBKdkhFM2V3TUVoNko2aWhNXzJ2MDl1VHdpcnUyVG10bUtPeUR4WjEzNFhLbFNzalA5THRlVXVXcDBDN1NXS0M0Njd5ZWM0NlFIdVA3RDdHUE5IS0oydDVicDNaeEtXNVJldEJxSA?oc=5",
-      "time": "11:36"
-    },
-    {
       "title": "Gold Edges Higher as Traders Look Beyond US Airstrikes on Cuba",
       "source": "Bloomberg",
       "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQZjE1LVRXbTdCaF9YbFgzeXQ1YWRPX0dWMGF2UkFndGFZOGZYZjRsRFU0QjNrMzRaeXQ4b1pESXo1MGR3bVpiS3FSdjU0NndhNzNGZjFZWmJiaV9sejVXd1JKUjhidkNISk9ySTF0SkJUUjdScGNZeWFzeUNHNlJ3Y1k2V2RoempFTjZ6NnI4SWFzeU5CbnBTVXVmelY4X3hkYTJwYzZTR3RpeHhXanU1cHhBSQ?oc=5",
       "time": "20:14"
     },
     {
-      "title": "Ghana Cedi Gains Most in Four Months; GoldBod Sells More Dollars",
-      "source": "Bloomberg",
-      "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOY29DQlV0bEpUeGl6cXYzemR4WlFkWHRJWVU1S0Q4MTJGRExCbXpneWpySUJzMmpaMkEwU01kUFktUFpDTlhrSTNEZ3gxa2htcWQwX0Vudzh2U2hkWDZEcHExNURwUFplSnpyalVXZ2lRTU9lY09LV1FLdkFydWd5NUhCbHFHSmpUTXlnSV9UMlFSdVlvVjZfdGJOak01MnVDcTk2UjNNcTYtMmFnZkJEZjBzRXE?oc=5",
-      "time": "17:24"
-    },
-    {
       "title": "Gold Edges Lower as Investors Assess Rising Mideast Tensions",
       "source": "Bloomberg",
       "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOazRxWjU0NXdxZW9wbVlESU1ZYS1mN0tzRjVRRXVjMmtLUW5lWmVOZEFpNEN1YjVVSHhmMUVyQm5FR29PSGJoQXpMcjBFeDI0WjJuQ2hXUkdjSktmTjBPZDRvcXBhYU1ublF2Y1pkZnZWZ3dpZ1hXZEo4WDR3aWlMdTJ2R3BTb2poNmlzRUt4ZVRZdGlXRDJ1ZlM5WXVMZEhIUWR3Wmt2cWMxVkVFYjIzeQ?oc=5",
       "time": "20:42"
+    },
+    {
+      "title": "Alysa Liu Wins Athlete of the Year Amid Olympic Stardom",
+      "source": "Bloomberg",
+      "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPZmJYQVAtMXRMTjctZDVmczJocDB4TzlZWjdrcUFmZTlxajQ2Qzk0MGN5NVJ2SC1OWjg3Q18teXVkYjRtRURyVE9YcGlLdTZvUzRIMmNaM0pMZXRiWHhUSk5MckRsb2wtaU1FZE1mVWR3OHlkSno2MFBVV0Q5Rm1fZ0wtSnhFOFVfSkNCYzdHQ2Z1NVRmZmRDZ0Y0am9sWVN1UURKOUx3eklvQU02eXpqazQyUVU?oc=5",
+      "time": "17:00"
+    },
+    {
+      "title": "South Africa’s Rand Hits Record Correlation With Gold Prices",
+      "source": "Bloomberg",
+      "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQc09vMTZULXN2UVhqOXdRejhnekdDUXNmdERqRDNjNy1MMXQzcW9SN1JKTDVkYUpiYjVhS0tGcExQUi1hQzJNcFo5MHBKdkhFM2V3TUVoNko2aWhNXzJ2MDl1VHdpcnUyVG10bUtPeUR4WjEzNFhLbFNzalA5THRlVXVXcDBDN1NXS0M0Njd5ZWM0NlFIdVA3RDdHUE5IS0oydDVicDNaeEtXNVJldEJxSA?oc=5",
+      "time": "11:36"
     }
   ],
   "history": {
     "hourly": [
-      {
-        "ts": "2026-12-27T16:00",
-        "xau": 3636.99,
-        "xag": 42.62
-      },
       {
         "ts": "2026-12-27T17:00",
         "xau": 3636.99,
@@ -568,6 +563,11 @@
         "ts": "2027-01-01T21:00",
         "xau": 3577.63,
         "xag": 42.26
+      },
+      {
+        "ts": "2027-01-02T08:00",
+        "xau": 3577.63,
+        "xag": 42.26
       }
     ],
     "daily": [
@@ -613,6 +613,11 @@
       },
       {
         "date": "2027-01-01",
+        "xau": 3577.63,
+        "xag": 42.26
+      },
+      {
+        "date": "2027-01-02",
         "xau": 3577.63,
         "xag": 42.26
       }
